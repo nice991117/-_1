@@ -1,0 +1,12 @@
+[FilePath]
+0=../../../../../../Drivers/MS32C001_HAL_Driver/Src/ms32c001_ll_utils.c
+1=../../../../../../Drivers/MS32C001_HAL_Driver/Src/ms32c001_ll_gpio.c
+[FileName]
+0=ms32c001_ll_utils.c
+1=ms32c001_ll_gpio.c
+[Define]
+0=MS32C001x4
+1=USE_FULL_LL_DRIVER
+[User]
+0=../Src/main.c
+1=../Src/ms32c001_it.c

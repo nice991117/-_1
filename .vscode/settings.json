@@ -1,0 +1,12 @@
+{
+  "files.associations": {
+    "*.vue": "vue",
+    "*.wpy": "vue",
+    "*.wxml": "html",
+    "*.wxss": "css",
+    "system_ms32c0xx.h": "c",
+    "compare": "c",
+    "main.h": "c",
+    "core_cm0plus.h": "c"
+  }
+}
