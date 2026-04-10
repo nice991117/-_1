@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\Objects\Project.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\Project.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Fri Apr 10 17:21:56 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Fri Apr 10 17:23:56 2026
 <BR><P>
 <H3>Maximum Stack Usage =        172 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -44,7 +44,7 @@ Global Symbols
 <P><STRONG><a name="[12]"></a>__main</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry.o(.ARM.Collect$$$$00000000))
 <BR>[Address Reference Count : 1]<UL><LI> startup_ms32c001xx.o(.text)
 </UL>
-<P><STRONG><a name="[ad]"></a>_main_stk</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry2.o(.ARM.Collect$$$$00000001))
+<P><STRONG><a name="[aa]"></a>_main_stk</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry2.o(.ARM.Collect$$$$00000001))
 
 <P><STRONG><a name="[13]"></a>_main_scatterload</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry5.o(.ARM.Collect$$$$00000004))
 <BR><BR>[Calls]<UL><LI><a href="#[14]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__scatterload
@@ -54,15 +54,15 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[14]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__scatterload
 </UL>
 
-<P><STRONG><a name="[ae]"></a>_main_clock</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry7b.o(.ARM.Collect$$$$00000008))
+<P><STRONG><a name="[ab]"></a>_main_clock</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry7b.o(.ARM.Collect$$$$00000008))
 
-<P><STRONG><a name="[af]"></a>_main_cpp_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry8b.o(.ARM.Collect$$$$0000000A))
+<P><STRONG><a name="[ac]"></a>_main_cpp_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry8b.o(.ARM.Collect$$$$0000000A))
 
-<P><STRONG><a name="[b0]"></a>_main_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry9a.o(.ARM.Collect$$$$0000000B))
+<P><STRONG><a name="[ad]"></a>_main_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry9a.o(.ARM.Collect$$$$0000000B))
 
-<P><STRONG><a name="[b1]"></a>__rt_final_cpp</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry10a.o(.ARM.Collect$$$$0000000D))
+<P><STRONG><a name="[ae]"></a>__rt_final_cpp</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry10a.o(.ARM.Collect$$$$0000000D))
 
-<P><STRONG><a name="[b2]"></a>__rt_final_exit</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry11a.o(.ARM.Collect$$$$0000000F))
+<P><STRONG><a name="[af]"></a>__rt_final_exit</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry11a.o(.ARM.Collect$$$$0000000F))
 
 <P><STRONG><a name="[0]"></a>Reset_Handler</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, startup_ms32c001xx.o(.text))
 <BR>[Address Reference Count : 1]<UL><LI> startup_ms32c001xx.o(RESET)
@@ -83,7 +83,7 @@ Global Symbols
 <P><STRONG><a name="[d]"></a>TIM1_CC_IRQHandler</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, startup_ms32c001xx.o(.text))
 <BR>[Address Reference Count : 1]<UL><LI> startup_ms32c001xx.o(RESET)
 </UL>
-<P><STRONG><a name="[b3]"></a>__aeabi_uidiv</STRONG> (Thumb, 0 bytes, Stack size 12 bytes, uidiv.o(.text), UNUSED)
+<P><STRONG><a name="[b0]"></a>__aeabi_uidiv</STRONG> (Thumb, 0 bytes, Stack size 12 bytes, uidiv.o(.text), UNUSED)
 
 <P><STRONG><a name="[16]"></a>__aeabi_uidivmod</STRONG> (Thumb, 44 bytes, Stack size 12 bytes, uidiv.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = __aeabi_uidivmod
@@ -94,7 +94,7 @@ Global Symbols
 <LI><a href="#[15]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_idivmod
 </UL>
 
-<P><STRONG><a name="[b4]"></a>__aeabi_idiv</STRONG> (Thumb, 0 bytes, Stack size 16 bytes, idiv.o(.text), UNUSED)
+<P><STRONG><a name="[b1]"></a>__aeabi_idiv</STRONG> (Thumb, 0 bytes, Stack size 16 bytes, idiv.o(.text), UNUSED)
 
 <P><STRONG><a name="[15]"></a>__aeabi_idivmod</STRONG> (Thumb, 40 bytes, Stack size 16 bytes, idiv.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 28<LI>Call Chain = __aeabi_idivmod &rArr; __aeabi_uidivmod
@@ -111,20 +111,20 @@ Global Symbols
 <LI><a href="#[17]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr
 </UL>
 
-<P><STRONG><a name="[b5]"></a>__aeabi_memset4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
+<P><STRONG><a name="[b2]"></a>__aeabi_memset4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
 
-<P><STRONG><a name="[b6]"></a>__aeabi_memset8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
+<P><STRONG><a name="[b3]"></a>__aeabi_memset8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
 
 <P><STRONG><a name="[17]"></a>__aeabi_memclr</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
 <BR><BR>[Calls]<UL><LI><a href="#[18]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memset
 </UL>
 
-<P><STRONG><a name="[92]"></a>__aeabi_memclr4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text))
+<P><STRONG><a name="[94]"></a>__aeabi_memclr4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[32]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;timer14_init
 <LI><a href="#[4d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_ConfigWakeInput
 </UL>
 
-<P><STRONG><a name="[b7]"></a>__aeabi_memclr8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
+<P><STRONG><a name="[b4]"></a>__aeabi_memclr8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
 
 <P><STRONG><a name="[19]"></a>_memset$wrapper</STRONG> (Thumb, 18 bytes, Stack size 8 bytes, memseta.o(.text), UNUSED)
 <BR><BR>[Calls]<UL><LI><a href="#[18]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memset
@@ -136,7 +136,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[13]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_main_scatterload
 </UL>
 
-<P><STRONG><a name="[b8]"></a>__scatterload_rt2</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, init.o(.text), UNUSED)
+<P><STRONG><a name="[b5]"></a>__scatterload_rt2</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, init.o(.text), UNUSED)
 
 <P><STRONG><a name="[1b]"></a>APP_ConfigLptim</STRONG> (Thumb, 70 bytes, Stack size 8 bytes, lptim.o(i.APP_ConfigLptim))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = APP_ConfigLptim &rArr; NVIC_SetPriority
@@ -310,7 +310,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[4d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_ConfigWakeInput
 </UL>
-<BR>[Called By]<UL><LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Gpio
+<BR>[Called By]<UL><LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Gpio
 </UL>
 
 <P><STRONG><a name="[38]"></a>Clr_Data</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, boot_data.o(i.Clr_Data))
@@ -462,7 +462,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[4d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_ConfigWakeInput
 </UL>
-<BR>[Called By]<UL><LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Gpio
+<BR>[Called By]<UL><LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Gpio
 </UL>
 
 <P><STRONG><a name="[2]"></a>HardFault_Handler</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, ms32c001_it.o(i.HardFault_Handler))
@@ -482,7 +482,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[4d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_ConfigWakeInput
 </UL>
-<BR>[Called By]<UL><LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Gpio
+<BR>[Called By]<UL><LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Gpio
 </UL>
 
 <P><STRONG><a name="[6f]"></a>Key_Scan</STRONG> (Thumb, 106 bytes, Stack size 8 bytes, portscan.o(i.Key_Scan))
@@ -525,7 +525,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[4d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_ConfigWakeInput
 </UL>
 
-<P><STRONG><a name="[94]"></a>LL_GPIO_Init</STRONG> (Thumb, 250 bytes, Stack size 20 bytes, ms32c001_ll_gpio.o(i.LL_GPIO_Init))
+<P><STRONG><a name="[96]"></a>LL_GPIO_Init</STRONG> (Thumb, 250 bytes, Stack size 20 bytes, ms32c001_ll_gpio.o(i.LL_GPIO_Init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = LL_GPIO_Init
 </UL>
 <BR>[Called By]<UL><LI><a href="#[4d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_ConfigWakeInput
@@ -549,7 +549,7 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[28]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_SystemClockConfig
 </UL>
 
-<P><STRONG><a name="[ab]"></a>LL_TIM_Init</STRONG> (Thumb, 100 bytes, Stack size 8 bytes, ms32c001_ll_tim.o(i.LL_TIM_Init))
+<P><STRONG><a name="[a8]"></a>LL_TIM_Init</STRONG> (Thumb, 100 bytes, Stack size 8 bytes, ms32c001_ll_tim.o(i.LL_TIM_Init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = LL_TIM_Init
 </UL>
 <BR>[Called By]<UL><LI><a href="#[32]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;timer14_init
@@ -573,7 +573,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[4d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_ConfigWakeInput
 </UL>
-<BR>[Called By]<UL><LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Gpio
+<BR>[Called By]<UL><LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Gpio
 </UL>
 
 <P><STRONG><a name="[1]"></a>NMI_Handler</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, ms32c001_it.o(i.NMI_Handler))
@@ -680,16 +680,12 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[3b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AppTasks_Handle100ms
 </UL>
 
-<P><STRONG><a name="[96]"></a>Sleep_Gpio</STRONG> (Thumb, 780 bytes, Stack size 8 bytes, sleep.o(i.Sleep_Gpio))
+<P><STRONG><a name="[98]"></a>Sleep_Gpio</STRONG> (Thumb, 336 bytes, Stack size 8 bytes, sleep.o(i.Sleep_Gpio))
 <BR><BR>[Stack]<UL><LI>Max Depth = 132<LI>Call Chain = Sleep_Gpio &rArr; Swc_Weak_Init &rArr; Sleep_ConfigWakeInput &rArr; LL_GPIO_Init
 </UL>
-<BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_IOP_GRP1_EnableClock
-<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_GPIO_SetPinSpeed
-<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_GPIO_SetPinPull
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_GPIO_SetPinMode
-<LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_GPIO_SetOutputPin
-<LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_GPIO_ResetOutputPin
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Swc_Weak_Init
+<BR>[Calls]<UL><LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_ConfigLowPowerPin
+<LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_IOP_GRP1_EnableClock
+<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Swc_Weak_Init
 <LI><a href="#[7f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Mic_Weak_Init
 <LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;KEY_Weak_Init
 <LI><a href="#[68]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HEAT_Weak_Init
@@ -702,12 +698,12 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Out_HandleStartRequest
 </UL>
 
-<P><STRONG><a name="[9c]"></a>Swc_Weak_Init</STRONG> (Thumb, 48 bytes, Stack size 32 bytes, sleep.o(i.Swc_Weak_Init))
+<P><STRONG><a name="[99]"></a>Swc_Weak_Init</STRONG> (Thumb, 48 bytes, Stack size 32 bytes, sleep.o(i.Swc_Weak_Init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 124<LI>Call Chain = Swc_Weak_Init &rArr; Sleep_ConfigWakeInput &rArr; LL_GPIO_Init
 </UL>
 <BR>[Calls]<UL><LI><a href="#[4d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_ConfigWakeInput
 </UL>
-<BR>[Called By]<UL><LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Gpio
+<BR>[Called By]<UL><LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Gpio
 </UL>
 
 <P><STRONG><a name="[5]"></a>SysTick_Handler</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, ms32c001_it.o(i.SysTick_Handler))
@@ -727,7 +723,7 @@ Global Symbols
 <P><STRONG><a name="[11]"></a>SystemInit</STRONG> (Thumb, 60 bytes, Stack size 8 bytes, system_ms32c001.o(i.SystemInit))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = SystemInit &rArr; DelayTime
 </UL>
-<BR>[Calls]<UL><LI><a href="#[a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DelayTime
+<BR>[Calls]<UL><LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DelayTime
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_ms32c001xx.o(.text)
 </UL>
@@ -736,14 +732,14 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Disp_Driver
 <LI><a href="#[4a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Breath_Deal
-<LI><a href="#[a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_TIM_IsEnabledIT_UPDATE
+<LI><a href="#[9f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_TIM_IsEnabledIT_UPDATE
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_ms32c001xx.o(RESET)
 </UL>
 <P><STRONG><a name="[c]"></a>TIM1_BRK_UP_TRG_COM_IRQHandler</STRONG> (Thumb, 40 bytes, Stack size 8 bytes, ms32c001_it.o(i.TIM1_BRK_UP_TRG_COM_IRQHandler))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = TIM1_BRK_UP_TRG_COM_IRQHandler
 </UL>
-<BR>[Calls]<UL><LI><a href="#[a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_TIM_IsEnabledIT_UPDATE
+<BR>[Calls]<UL><LI><a href="#[9f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_TIM_IsEnabledIT_UPDATE
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_ms32c001xx.o(RESET)
 </UL>
@@ -755,16 +751,16 @@ Global Symbols
 <LI><a href="#[5d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_channel_config
 </UL>
 
-<P><STRONG><a name="[b9]"></a>__scatterload_copy</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_copy), UNUSED)
+<P><STRONG><a name="[b6]"></a>__scatterload_copy</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_copy), UNUSED)
 
-<P><STRONG><a name="[ba]"></a>__scatterload_null</STRONG> (Thumb, 2 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_null), UNUSED)
+<P><STRONG><a name="[b7]"></a>__scatterload_null</STRONG> (Thumb, 2 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_null), UNUSED)
 
-<P><STRONG><a name="[bb]"></a>__scatterload_zeroinit</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_zeroinit), UNUSED)
+<P><STRONG><a name="[b8]"></a>__scatterload_zeroinit</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_zeroinit), UNUSED)
 
 <P><STRONG><a name="[5d]"></a>adc_channel_config</STRONG> (Thumb, 150 bytes, Stack size 8 bytes, adc.o(i.adc_channel_config))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = adc_channel_config &rArr; __ARM_common_switch8
 </UL>
-<BR>[Calls]<UL><LI><a href="#[a3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_ADC_REG_SetSequencerChannels
+<BR>[Calls]<UL><LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_ADC_REG_SetSequencerChannels
 <LI><a href="#[53]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__ARM_common_switch8
 </UL>
 <BR>[Called By]<UL><LI><a href="#[49]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GetADCValue
@@ -804,23 +800,23 @@ Global Symbols
 <P><STRONG><a name="[8e]"></a>enter_stop</STRONG> (Thumb, 388 bytes, Stack size 8 bytes, sleep.o(i.enter_stop))
 <BR><BR>[Stack]<UL><LI>Max Depth = 140<LI>Call Chain = enter_stop &rArr; Sleep_Gpio &rArr; Swc_Weak_Init &rArr; Sleep_ConfigWakeInput &rArr; LL_GPIO_Init
 </UL>
-<BR>[Calls]<UL><LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_ShutdownStopWakeSources
+<BR>[Calls]<UL><LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_ShutdownStopWakeSources
 <LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_CheckWakeInputsBeforeStop
-<LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_TIM_EnableIT_UPDATE
-<LI><a href="#[aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_TIM_EnableCounter
-<LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_TIM_DisableIT_UPDATE
-<LI><a href="#[a4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_TIM_DisableCounter
-<LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_TIM_ClearFlag_UPDATE
-<LI><a href="#[9f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_LPTIM_ClearFLAG_ARRM
+<LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_TIM_EnableIT_UPDATE
+<LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_TIM_EnableCounter
+<LI><a href="#[a3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_TIM_DisableIT_UPDATE
+<LI><a href="#[a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_TIM_DisableCounter
+<LI><a href="#[a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_TIM_ClearFlag_UPDATE
+<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_LPTIM_ClearFLAG_ARRM
 <LI><a href="#[24]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_LPM_EnableSleep
-<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_IWDG_ReloadCounter
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_GPIO_SetPinMode
-<LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_APB1_GRP2_EnableClock
-<LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_APB1_GRP2_DisableClock
+<LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_IWDG_ReloadCounter
+<LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_GPIO_SetPinMode
+<LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_APB1_GRP2_EnableClock
+<LI><a href="#[a4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_APB1_GRP2_DisableClock
 <LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Get_Usb_Ad
 <LI><a href="#[1b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_ConfigLptim
 <LI><a href="#[5c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_disable
-<LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Gpio
+<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Gpio
 <LI><a href="#[23]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_EnterStop
 </UL>
 <BR>[Called By]<UL><LI><a href="#[3d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep
@@ -841,9 +837,9 @@ Global Symbols
 <P><STRONG><a name="[32]"></a>timer14_init</STRONG> (Thumb, 134 bytes, Stack size 32 bytes, time.o(i.timer14_init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 40<LI>Call Chain = timer14_init &rArr; LL_TIM_Init
 </UL>
-<BR>[Calls]<UL><LI><a href="#[ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_TIM_Init
-<LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NVIC_SetPriority
-<LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
+<BR>[Calls]<UL><LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_TIM_Init
+<LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NVIC_SetPriority
+<LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
 </UL>
 <BR>[Called By]<UL><LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sys_Init
 <LI><a href="#[2e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AppHardware_Init
@@ -852,7 +848,7 @@ Global Symbols
 <H3>
 Local Symbols
 </H3>
-<P><STRONG><a name="[a1]"></a>DelayTime</STRONG> (Thumb, 24 bytes, Stack size 8 bytes, system_ms32c001.o(i.DelayTime))
+<P><STRONG><a name="[9e]"></a>DelayTime</STRONG> (Thumb, 24 bytes, Stack size 8 bytes, system_ms32c001.o(i.DelayTime))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = DelayTime
 </UL>
 <BR>[Called By]<UL><LI><a href="#[11]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemInit
@@ -913,7 +909,7 @@ Local Symbols
 <LI><a href="#[8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;EXTI0_1_IRQHandler
 </UL>
 
-<P><STRONG><a name="[a2]"></a>LL_TIM_IsEnabledIT_UPDATE</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, ms32c001_it.o(i.LL_TIM_IsEnabledIT_UPDATE))
+<P><STRONG><a name="[9f]"></a>LL_TIM_IsEnabledIT_UPDATE</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, ms32c001_it.o(i.LL_TIM_IsEnabledIT_UPDATE))
 <BR><BR>[Called By]<UL><LI><a href="#[c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;TIM1_BRK_UP_TRG_COM_IRQHandler
 <LI><a href="#[f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;TIM14_IRQHandler
 </UL>
@@ -950,7 +946,7 @@ Local Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[49]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GetADCValue
 </UL>
 
-<P><STRONG><a name="[a3]"></a>LL_ADC_REG_SetSequencerChannels</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, adc.o(i.LL_ADC_REG_SetSequencerChannels))
+<P><STRONG><a name="[a0]"></a>LL_ADC_REG_SetSequencerChannels</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, adc.o(i.LL_ADC_REG_SetSequencerChannels))
 <BR><BR>[Called By]<UL><LI><a href="#[5d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_channel_config
 </UL>
 
@@ -958,7 +954,7 @@ Local Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[49]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GetADCValue
 </UL>
 
-<P><STRONG><a name="[ac]"></a>NVIC_SetPriority</STRONG> (Thumb, 110 bytes, Stack size 8 bytes, time.o(i.NVIC_SetPriority))
+<P><STRONG><a name="[a9]"></a>NVIC_SetPriority</STRONG> (Thumb, 110 bytes, Stack size 8 bytes, time.o(i.NVIC_SetPriority))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = NVIC_SetPriority
 </UL>
 <BR>[Called By]<UL><LI><a href="#[32]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;timer14_init
@@ -1163,11 +1159,11 @@ Local Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[40]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Port_Scan
 </UL>
 
-<P><STRONG><a name="[a7]"></a>LL_APB1_GRP2_DisableClock</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, sleep.o(i.LL_APB1_GRP2_DisableClock))
+<P><STRONG><a name="[a4]"></a>LL_APB1_GRP2_DisableClock</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, sleep.o(i.LL_APB1_GRP2_DisableClock))
 <BR><BR>[Called By]<UL><LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;enter_stop
 </UL>
 
-<P><STRONG><a name="[a8]"></a>LL_APB1_GRP2_EnableClock</STRONG> (Thumb, 24 bytes, Stack size 8 bytes, sleep.o(i.LL_APB1_GRP2_EnableClock))
+<P><STRONG><a name="[a5]"></a>LL_APB1_GRP2_EnableClock</STRONG> (Thumb, 24 bytes, Stack size 8 bytes, sleep.o(i.LL_APB1_GRP2_EnableClock))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = LL_APB1_GRP2_EnableClock
 </UL>
 <BR>[Called By]<UL><LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;enter_stop
@@ -1177,42 +1173,22 @@ Local Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_CheckWakeInputsBeforeStop
 </UL>
 
-<P><STRONG><a name="[97]"></a>LL_GPIO_ResetOutputPin</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, sleep.o(i.LL_GPIO_ResetOutputPin))
-<BR><BR>[Called By]<UL><LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Gpio
-</UL>
-
-<P><STRONG><a name="[9b]"></a>LL_GPIO_SetOutputPin</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, sleep.o(i.LL_GPIO_SetOutputPin))
-<BR><BR>[Called By]<UL><LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Gpio
-</UL>
-
-<P><STRONG><a name="[99]"></a>LL_GPIO_SetPinMode</STRONG> (Thumb, 26 bytes, Stack size 12 bytes, sleep.o(i.LL_GPIO_SetPinMode))
+<P><STRONG><a name="[93]"></a>LL_GPIO_SetPinMode</STRONG> (Thumb, 26 bytes, Stack size 12 bytes, sleep.o(i.LL_GPIO_SetPinMode))
 <BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = LL_GPIO_SetPinMode
 </UL>
-<BR>[Called By]<UL><LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;enter_stop
-<LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Gpio
+<BR>[Called By]<UL><LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_ConfigLowPowerPin
+<LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;enter_stop
 </UL>
 
-<P><STRONG><a name="[98]"></a>LL_GPIO_SetPinPull</STRONG> (Thumb, 26 bytes, Stack size 12 bytes, sleep.o(i.LL_GPIO_SetPinPull))
-<BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = LL_GPIO_SetPinPull
-</UL>
-<BR>[Called By]<UL><LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Gpio
-</UL>
-
-<P><STRONG><a name="[9a]"></a>LL_GPIO_SetPinSpeed</STRONG> (Thumb, 26 bytes, Stack size 12 bytes, sleep.o(i.LL_GPIO_SetPinSpeed))
-<BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = LL_GPIO_SetPinSpeed
-</UL>
-<BR>[Called By]<UL><LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Gpio
-</UL>
-
-<P><STRONG><a name="[93]"></a>LL_IOP_GRP1_EnableClock</STRONG> (Thumb, 24 bytes, Stack size 8 bytes, sleep.o(i.LL_IOP_GRP1_EnableClock))
+<P><STRONG><a name="[95]"></a>LL_IOP_GRP1_EnableClock</STRONG> (Thumb, 24 bytes, Stack size 8 bytes, sleep.o(i.LL_IOP_GRP1_EnableClock))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = LL_IOP_GRP1_EnableClock
 </UL>
 <BR>[Called By]<UL><LI><a href="#[4d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_ConfigWakeInput
-<LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Gpio
+<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Gpio
 </UL>
 
-<P><STRONG><a name="[9e]"></a>LL_IWDG_ReloadCounter</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, sleep.o(i.LL_IWDG_ReloadCounter))
-<BR><BR>[Called By]<UL><LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_ShutdownStopWakeSources
+<P><STRONG><a name="[9b]"></a>LL_IWDG_ReloadCounter</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, sleep.o(i.LL_IWDG_ReloadCounter))
+<BR><BR>[Called By]<UL><LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_ShutdownStopWakeSources
 <LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;enter_stop
 </UL>
 
@@ -1221,36 +1197,36 @@ Local Symbols
 <LI><a href="#[23]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_EnterStop
 </UL>
 
-<P><STRONG><a name="[9f]"></a>LL_LPTIM_ClearFLAG_ARRM</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, sleep.o(i.LL_LPTIM_ClearFLAG_ARRM))
-<BR><BR>[Called By]<UL><LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_ShutdownStopWakeSources
+<P><STRONG><a name="[9c]"></a>LL_LPTIM_ClearFLAG_ARRM</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, sleep.o(i.LL_LPTIM_ClearFLAG_ARRM))
+<BR><BR>[Called By]<UL><LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_ShutdownStopWakeSources
 <LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;enter_stop
 </UL>
 
-<P><STRONG><a name="[a5]"></a>LL_TIM_ClearFlag_UPDATE</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, sleep.o(i.LL_TIM_ClearFlag_UPDATE))
+<P><STRONG><a name="[a2]"></a>LL_TIM_ClearFlag_UPDATE</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, sleep.o(i.LL_TIM_ClearFlag_UPDATE))
 <BR><BR>[Called By]<UL><LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;enter_stop
 </UL>
 
-<P><STRONG><a name="[a4]"></a>LL_TIM_DisableCounter</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, sleep.o(i.LL_TIM_DisableCounter))
+<P><STRONG><a name="[a1]"></a>LL_TIM_DisableCounter</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, sleep.o(i.LL_TIM_DisableCounter))
 <BR><BR>[Called By]<UL><LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;enter_stop
 </UL>
 
-<P><STRONG><a name="[a6]"></a>LL_TIM_DisableIT_UPDATE</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, sleep.o(i.LL_TIM_DisableIT_UPDATE))
+<P><STRONG><a name="[a3]"></a>LL_TIM_DisableIT_UPDATE</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, sleep.o(i.LL_TIM_DisableIT_UPDATE))
 <BR><BR>[Called By]<UL><LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;enter_stop
 </UL>
 
-<P><STRONG><a name="[aa]"></a>LL_TIM_EnableCounter</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, sleep.o(i.LL_TIM_EnableCounter))
+<P><STRONG><a name="[a7]"></a>LL_TIM_EnableCounter</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, sleep.o(i.LL_TIM_EnableCounter))
 <BR><BR>[Called By]<UL><LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;enter_stop
 </UL>
 
-<P><STRONG><a name="[a9]"></a>LL_TIM_EnableIT_UPDATE</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, sleep.o(i.LL_TIM_EnableIT_UPDATE))
+<P><STRONG><a name="[a6]"></a>LL_TIM_EnableIT_UPDATE</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, sleep.o(i.LL_TIM_EnableIT_UPDATE))
 <BR><BR>[Called By]<UL><LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;enter_stop
 </UL>
 
-<P><STRONG><a name="[a0]"></a>NVIC_DisableIRQ</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, sleep.o(i.NVIC_DisableIRQ))
-<BR><BR>[Called By]<UL><LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_ShutdownStopWakeSources
+<P><STRONG><a name="[9d]"></a>NVIC_DisableIRQ</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, sleep.o(i.NVIC_DisableIRQ))
+<BR><BR>[Called By]<UL><LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_ShutdownStopWakeSources
 </UL>
 
-<P><STRONG><a name="[95]"></a>NVIC_SetPriority</STRONG> (Thumb, 110 bytes, Stack size 8 bytes, sleep.o(i.NVIC_SetPriority))
+<P><STRONG><a name="[97]"></a>NVIC_SetPriority</STRONG> (Thumb, 110 bytes, Stack size 8 bytes, sleep.o(i.NVIC_SetPriority))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = NVIC_SetPriority
 </UL>
 <BR>[Called By]<UL><LI><a href="#[4d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_ConfigWakeInput
@@ -1264,28 +1240,36 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;enter_stop
 </UL>
 
+<P><STRONG><a name="[92]"></a>Sleep_ConfigLowPowerPin</STRONG> (Thumb, 94 bytes, Stack size 24 bytes, sleep.o(i.Sleep_ConfigLowPowerPin))
+<BR><BR>[Stack]<UL><LI>Max Depth = 36<LI>Call Chain = Sleep_ConfigLowPowerPin &rArr; LL_GPIO_SetPinMode
+</UL>
+<BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_GPIO_SetPinMode
+</UL>
+<BR>[Called By]<UL><LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Gpio
+</UL>
+
 <P><STRONG><a name="[4d]"></a>Sleep_ConfigWakeInput</STRONG> (Thumb, 148 bytes, Stack size 72 bytes, sleep.o(i.Sleep_ConfigWakeInput))
 <BR><BR>[Stack]<UL><LI>Max Depth = 92<LI>Call Chain = Sleep_ConfigWakeInput &rArr; LL_GPIO_Init
 </UL>
-<BR>[Calls]<UL><LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NVIC_SetPriority
-<LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_IOP_GRP1_EnableClock
-<LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_GPIO_Init
+<BR>[Calls]<UL><LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NVIC_SetPriority
+<LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_IOP_GRP1_EnableClock
+<LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_GPIO_Init
 <LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_EXTI_Init
-<LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
+<LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
 </UL>
-<BR>[Called By]<UL><LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Swc_Weak_Init
+<BR>[Called By]<UL><LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Swc_Weak_Init
 <LI><a href="#[7f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Mic_Weak_Init
 <LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;KEY_Weak_Init
 <LI><a href="#[68]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HEAT_Weak_Init
 <LI><a href="#[4c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Chrg_Weak_Init
 </UL>
 
-<P><STRONG><a name="[9d]"></a>Sleep_ShutdownStopWakeSources</STRONG> (Thumb, 94 bytes, Stack size 8 bytes, sleep.o(i.Sleep_ShutdownStopWakeSources))
+<P><STRONG><a name="[9a]"></a>Sleep_ShutdownStopWakeSources</STRONG> (Thumb, 94 bytes, Stack size 8 bytes, sleep.o(i.Sleep_ShutdownStopWakeSources))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = Sleep_ShutdownStopWakeSources
 </UL>
-<BR>[Calls]<UL><LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NVIC_DisableIRQ
-<LI><a href="#[9f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_LPTIM_ClearFLAG_ARRM
-<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_IWDG_ReloadCounter
+<BR>[Calls]<UL><LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NVIC_DisableIRQ
+<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_LPTIM_ClearFLAG_ARRM
+<LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_IWDG_ReloadCounter
 </UL>
 <BR>[Called By]<UL><LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;enter_stop
 </UL>

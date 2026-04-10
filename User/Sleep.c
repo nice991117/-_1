@@ -13,6 +13,8 @@ volatile uint8_t   Weak_Atuo_Flag;
 
 #define SLEEP_WAKE_EXTI_LINES  (LL_EXTI_LINE_0 | LL_EXTI_LINE_1 | LL_EXTI_LINE_2 | LL_EXTI_LINE_3 | \
                                 LL_EXTI_LINE_4 | LL_EXTI_LINE_5 | LL_EXTI_LINE_6 | LL_EXTI_LINE_7)
+#define SLEEP_GPIO_RESET       0U
+#define SLEEP_GPIO_SET         1U
 
 __STATIC_INLINE void Sleep_ConfigWakeInput(GPIO_TypeDef *gpio,
                                            uint32_t gpio_clock,
@@ -45,6 +47,26 @@ __STATIC_INLINE void Sleep_ConfigWakeInput(GPIO_TypeDef *gpio,
 
   NVIC_SetPriority(irq, priority);
   NVIC_EnableIRQ(irq);
+}
+
+__STATIC_INLINE void Sleep_ConfigLowPowerPin(GPIO_TypeDef *gpio,
+                                             uint32_t pin,
+                                             uint32_t output_state,
+                                             uint32_t pull,
+                                             uint32_t mode)
+{
+  if(output_state == SLEEP_GPIO_SET)
+  {
+    LL_GPIO_SetOutputPin(gpio, pin);
+  }
+  else
+  {
+    LL_GPIO_ResetOutputPin(gpio, pin);
+  }
+
+  LL_GPIO_SetPinPull(gpio, pin, pull);
+  LL_GPIO_SetPinMode(gpio, pin, mode);
+  LL_GPIO_SetPinSpeed(gpio, pin, LL_GPIO_SPEED_FREQ_VERY_HIGH);
 }
 
 	//PA3  PA6  PA0
@@ -129,136 +151,33 @@ void   Swc_Weak_Init(void)
 
 void   Sleep_Gpio(void)
 {
-    LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_ALL);//开启  GPIO ABC全部时钟
-//PC1  
-	   LL_GPIO_ResetOutputPin(GPIOC,LL_GPIO_PIN_1);             
-	   LL_GPIO_SetPinPull(GPIOC,LL_GPIO_PIN_1,LL_GPIO_PULL_DOWN);
-  	 LL_GPIO_SetPinMode(GPIOC,LL_GPIO_PIN_1,LL_GPIO_MODE_INPUT);		
-	   LL_GPIO_SetPinSpeed(GPIOC,LL_GPIO_PIN_1,LL_GPIO_SPEED_FREQ_VERY_HIGH);
-	
-//PB7  
-		 LL_GPIO_ResetOutputPin(GPIOB,LL_GPIO_PIN_7);             
-	   LL_GPIO_SetPinPull(GPIOB,LL_GPIO_PIN_7,LL_GPIO_PULL_DOWN);
-  	 LL_GPIO_SetPinMode(GPIOB,LL_GPIO_PIN_7,LL_GPIO_MODE_INPUT);	
-	   LL_GPIO_SetPinSpeed(GPIOB,LL_GPIO_PIN_7,LL_GPIO_SPEED_FREQ_VERY_HIGH);
-		 
-		 
-//PB6   SWD		 
-#if 1
-		 LL_GPIO_ResetOutputPin(GPIOB,LL_GPIO_PIN_6);             
-	   LL_GPIO_SetPinPull(GPIOB,LL_GPIO_PIN_6,LL_GPIO_PULL_NO);
-  	 LL_GPIO_SetPinMode(GPIOB,LL_GPIO_PIN_6,LL_GPIO_MODE_INPUT);	
-	   LL_GPIO_SetPinSpeed(GPIOB,LL_GPIO_PIN_6,LL_GPIO_SPEED_FREQ_VERY_HIGH);
-#endif
+  LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_ALL);
 
-//PB5 
-	   LL_GPIO_ResetOutputPin(GPIOB,LL_GPIO_PIN_5);             
-		 LL_GPIO_SetPinPull(GPIOB,LL_GPIO_PIN_5,LL_GPIO_PULL_NO);
-  	 LL_GPIO_SetPinMode(GPIOB,LL_GPIO_PIN_5,LL_GPIO_MODE_OUTPUT);	
-     LL_GPIO_SetPinSpeed(GPIOB,LL_GPIO_PIN_5,LL_GPIO_SPEED_FREQ_VERY_HIGH);
+  Sleep_ConfigLowPowerPin(GPIOC, LL_GPIO_PIN_1, SLEEP_GPIO_RESET, LL_GPIO_PULL_DOWN, LL_GPIO_MODE_INPUT);
+  Sleep_ConfigLowPowerPin(GPIOB, LL_GPIO_PIN_7, SLEEP_GPIO_RESET, LL_GPIO_PULL_DOWN, LL_GPIO_MODE_INPUT);
+  Sleep_ConfigLowPowerPin(GPIOB, LL_GPIO_PIN_6, SLEEP_GPIO_RESET, LL_GPIO_PULL_NO, LL_GPIO_MODE_INPUT);
+  Sleep_ConfigLowPowerPin(GPIOB, LL_GPIO_PIN_5, SLEEP_GPIO_RESET, LL_GPIO_PULL_NO, LL_GPIO_MODE_OUTPUT);
+  Sleep_ConfigLowPowerPin(GPIOA, LL_GPIO_PIN_2, SLEEP_GPIO_RESET, LL_GPIO_PULL_NO, LL_GPIO_MODE_INPUT);
+  Sleep_ConfigLowPowerPin(GPIOB, LL_GPIO_PIN_3, SLEEP_GPIO_RESET, LL_GPIO_PULL_UP, LL_GPIO_MODE_INPUT);
+  Sleep_ConfigLowPowerPin(GPIOB, LL_GPIO_PIN_4, SLEEP_GPIO_RESET, LL_GPIO_PULL_NO, LL_GPIO_MODE_OUTPUT);
+  Sleep_ConfigLowPowerPin(GPIOB, LL_GPIO_PIN_2, SLEEP_GPIO_RESET, LL_GPIO_PULL_NO, LL_GPIO_MODE_OUTPUT);
+  Sleep_ConfigLowPowerPin(GPIOA, LL_GPIO_PIN_6, SLEEP_GPIO_RESET, LL_GPIO_PULL_NO, LL_GPIO_MODE_ANALOG);
+  Sleep_ConfigLowPowerPin(GPIOA, LL_GPIO_PIN_5, SLEEP_GPIO_SET, LL_GPIO_PULL_NO, LL_GPIO_MODE_OUTPUT);
+  Sleep_ConfigLowPowerPin(GPIOA, LL_GPIO_PIN_7, SLEEP_GPIO_RESET, LL_GPIO_PULL_UP, LL_GPIO_MODE_INPUT);
+  Sleep_ConfigLowPowerPin(GPIOC, LL_GPIO_PIN_0, SLEEP_GPIO_RESET, LL_GPIO_PULL_NO, LL_GPIO_MODE_INPUT);
+  Sleep_ConfigLowPowerPin(GPIOA, LL_GPIO_PIN_4, SLEEP_GPIO_RESET, LL_GPIO_PULL_DOWN, LL_GPIO_MODE_INPUT);
+  Sleep_ConfigLowPowerPin(GPIOA, LL_GPIO_PIN_3, SLEEP_GPIO_RESET, LL_GPIO_PULL_NO, LL_GPIO_MODE_OUTPUT);
+  Sleep_ConfigLowPowerPin(GPIOA, LL_GPIO_PIN_1, SLEEP_GPIO_RESET, LL_GPIO_PULL_NO, LL_GPIO_MODE_OUTPUT);
+  Sleep_ConfigLowPowerPin(GPIOA, LL_GPIO_PIN_0, SLEEP_GPIO_SET, LL_GPIO_PULL_NO, LL_GPIO_MODE_OUTPUT);
+  Sleep_ConfigLowPowerPin(GPIOB, LL_GPIO_PIN_0, SLEEP_GPIO_RESET, LL_GPIO_PULL_NO, LL_GPIO_MODE_OUTPUT);
+  Sleep_ConfigLowPowerPin(GPIOB, LL_GPIO_PIN_1, SLEEP_GPIO_RESET, LL_GPIO_PULL_DOWN, LL_GPIO_MODE_INPUT);
 
-
-//PA2    SWDC	 
-#if 1
-		 LL_GPIO_ResetOutputPin(GPIOA,LL_GPIO_PIN_2);             
-	   LL_GPIO_SetPinPull(GPIOA,LL_GPIO_PIN_2,LL_GPIO_PULL_NO);
-  	 LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_2,LL_GPIO_MODE_INPUT);	
-	   LL_GPIO_SetPinSpeed(GPIOA,LL_GPIO_PIN_2,LL_GPIO_SPEED_FREQ_VERY_HIGH);
-#endif
-
-	
-//PB3 KEY
-	   LL_GPIO_ResetOutputPin(GPIOB,LL_GPIO_PIN_3);             
-	   LL_GPIO_SetPinPull(GPIOB,LL_GPIO_PIN_3,LL_GPIO_PULL_UP);
-  	 LL_GPIO_SetPinMode(GPIOB,LL_GPIO_PIN_3,LL_GPIO_MODE_INPUT);	
-     LL_GPIO_SetPinSpeed(GPIOB,LL_GPIO_PIN_3,LL_GPIO_SPEED_FREQ_VERY_HIGH);
-		 
-//PB4 
-	   LL_GPIO_ResetOutputPin(GPIOB,LL_GPIO_PIN_4);             
-	   LL_GPIO_SetPinPull(GPIOB,LL_GPIO_PIN_4,LL_GPIO_PULL_NO);
-  	 LL_GPIO_SetPinMode(GPIOB,LL_GPIO_PIN_4,LL_GPIO_MODE_OUTPUT);	
-     LL_GPIO_SetPinSpeed(GPIOB,LL_GPIO_PIN_4,LL_GPIO_SPEED_FREQ_VERY_HIGH);		 
-		 
-		 
-//PB2
-	   LL_GPIO_ResetOutputPin(GPIOB,LL_GPIO_PIN_2);             
-	   LL_GPIO_SetPinPull(GPIOB,LL_GPIO_PIN_2,LL_GPIO_PULL_NO);
-  	 LL_GPIO_SetPinMode(GPIOB,LL_GPIO_PIN_2,LL_GPIO_MODE_OUTPUT);			 
-		 LL_GPIO_SetPinSpeed(GPIOB,LL_GPIO_PIN_2,LL_GPIO_SPEED_FREQ_VERY_HIGH);
-
-//PA6	
-	   LL_GPIO_ResetOutputPin(GPIOA,LL_GPIO_PIN_6);             
-	   LL_GPIO_SetPinPull(GPIOA,LL_GPIO_PIN_6,LL_GPIO_PULL_NO);
-  	 LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_6,LL_GPIO_MODE_ANALOG);			 
-		 LL_GPIO_SetPinSpeed(GPIOA,LL_GPIO_PIN_6,LL_GPIO_SPEED_FREQ_VERY_HIGH);	 		
-		 
-//PA5 
-     LL_GPIO_SetOutputPin(GPIOA,LL_GPIO_PIN_5);              
-	   LL_GPIO_SetPinPull(GPIOA,LL_GPIO_PIN_5,LL_GPIO_PULL_NO);
-  	 LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_5,LL_GPIO_MODE_OUTPUT);			 
-		 LL_GPIO_SetPinSpeed(GPIOA,LL_GPIO_PIN_5,LL_GPIO_SPEED_FREQ_VERY_HIGH);	 
- 
-//PA7 CHRG
-	   LL_GPIO_ResetOutputPin(GPIOA,LL_GPIO_PIN_7);             
-	   LL_GPIO_SetPinPull(GPIOA,LL_GPIO_PIN_7,LL_GPIO_PULL_UP);
-  	 LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_7,LL_GPIO_MODE_INPUT);			 
-		 LL_GPIO_SetPinSpeed(GPIOA,LL_GPIO_PIN_7,LL_GPIO_SPEED_FREQ_VERY_HIGH);	 			 
-		 
-		 
-//PC0 
-	   LL_GPIO_ResetOutputPin(GPIOC,LL_GPIO_PIN_0);
-	   LL_GPIO_SetPinPull(GPIOC,LL_GPIO_PIN_0,LL_GPIO_PULL_NO);
-  	 LL_GPIO_SetPinMode(GPIOC,LL_GPIO_PIN_0,LL_GPIO_MODE_INPUT);
-		 LL_GPIO_SetPinSpeed(GPIOC,LL_GPIO_PIN_0,LL_GPIO_SPEED_FREQ_VERY_HIGH);
-
-//PA4  
-	   LL_GPIO_ResetOutputPin(GPIOA,LL_GPIO_PIN_4);             
-	   LL_GPIO_SetPinPull(GPIOA,LL_GPIO_PIN_4,LL_GPIO_PULL_DOWN);
-  	 LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_4,LL_GPIO_MODE_INPUT);			 
-		 LL_GPIO_SetPinSpeed(GPIOA,LL_GPIO_PIN_4,LL_GPIO_SPEED_FREQ_VERY_HIGH);	 	
-
-//PA3  
-	   LL_GPIO_ResetOutputPin(GPIOA,LL_GPIO_PIN_3);             
-	   LL_GPIO_SetPinPull(GPIOA,LL_GPIO_PIN_3,LL_GPIO_PULL_NO);
-  	 LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_3,LL_GPIO_MODE_OUTPUT);			 
-		 LL_GPIO_SetPinSpeed(GPIOA,LL_GPIO_PIN_3,LL_GPIO_SPEED_FREQ_VERY_HIGH);	 
-		 
-//PA1  
-	   LL_GPIO_ResetOutputPin(GPIOA,LL_GPIO_PIN_1);     //LL_GPIO_SetOutputPin      
-	   LL_GPIO_SetPinPull(GPIOA,LL_GPIO_PIN_1,LL_GPIO_PULL_NO);
-  	 LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_1,LL_GPIO_MODE_OUTPUT);			 
-		 LL_GPIO_SetPinSpeed(GPIOA,LL_GPIO_PIN_1,LL_GPIO_SPEED_FREQ_VERY_HIGH);	 			 
-		 
-		 
-//PA0  
-	   LL_GPIO_SetOutputPin(GPIOA,LL_GPIO_PIN_0);           
-	   LL_GPIO_SetPinPull(GPIOA,LL_GPIO_PIN_0,LL_GPIO_PULL_NO);
-  	 LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_0,LL_GPIO_MODE_OUTPUT);			 
-		 LL_GPIO_SetPinSpeed(GPIOA,LL_GPIO_PIN_0,LL_GPIO_SPEED_FREQ_VERY_HIGH);			 
-		 
-//PB0  
-	   LL_GPIO_ResetOutputPin(GPIOB,LL_GPIO_PIN_0);           
-	   LL_GPIO_SetPinPull(GPIOB,LL_GPIO_PIN_0,LL_GPIO_PULL_NO);
-  	 LL_GPIO_SetPinMode(GPIOB,LL_GPIO_PIN_0,LL_GPIO_MODE_OUTPUT);			 
-		 LL_GPIO_SetPinSpeed(GPIOB,LL_GPIO_PIN_0,LL_GPIO_SPEED_FREQ_VERY_HIGH);				 
-
-//PB1  USB
-	   LL_GPIO_ResetOutputPin(GPIOB,LL_GPIO_PIN_1);           
-	   LL_GPIO_SetPinPull(GPIOB,LL_GPIO_PIN_1,LL_GPIO_PULL_DOWN);
-  	 LL_GPIO_SetPinMode(GPIOB,LL_GPIO_PIN_1,LL_GPIO_MODE_INPUT);			 
-		 LL_GPIO_SetPinSpeed(GPIOB,LL_GPIO_PIN_1,LL_GPIO_SPEED_FREQ_VERY_HIGH);	
-
-	
-	
-     Chrg_Weak_Init();
-     HEAT_Weak_Init();
-     KEY_Weak_Init();
-     Mic_Weak_Init();
-     Swc_Weak_Init();
-	
-
+  Chrg_Weak_Init();
+  HEAT_Weak_Init();
+  KEY_Weak_Init();
+  Mic_Weak_Init();
+  Swc_Weak_Init();
 }
-
 /**
   * @brief  进入STOP模式
   * @param  无
