@@ -48,6 +48,115 @@ static void Wake_HandleExtiLine(uint32_t line)
   }
 }
 
+__STATIC_INLINE u8 Tim14_StepDivider(volatile u8 *counter, u8 limit)
+{
+  if(*counter < limit)
+  {
+    (*counter)++;
+    return 0;
+  }
+
+  *counter = 1;
+  return 1;
+}
+
+__STATIC_INLINE void Tim14_UpdateDisplayScan(void)
+{
+  Breath_Deal();
+  Disp_Driver();
+}
+
+__STATIC_INLINE void Tim14_UpdateOutputPwm(void)
+{
+  if(!OutInfo.Out_Mos_Interrup_Ctr_Flag)
+  {
+    return;
+  }
+
+  if(OutInfo.Out_Pwm_Cycle < DUTY_MAX_VOLT)
+  {
+    OutInfo.Out_Pwm_Cycle++;
+  }
+  else
+  {
+    OutInfo.Out_Pwm_Cycle = 0;
+  }
+
+  if(OutInfo.Out_Pwm_Cycle <= OutInfo.Out1_Pwm_Duty)
+  {
+    MOS1_ON;
+    if(OutInfo.R_Mos1_Time < 10)
+    {
+      OutInfo.R_Mos1_Time++;
+    }
+  }
+  else
+  {
+    MOS1_OFF;
+    OutInfo.R_Mos1_Time = 0;
+  }
+
+  if(OutInfo.Out_Pwm_Cycle == 20)
+  {
+    OutInfo.Out_Duty_Main_Deal_Flag = 1;
+  }
+}
+
+__STATIC_INLINE void Tim14_Handle100msTasks(void)
+{
+  SysInfo._100ms_Flag = 1;
+
+  if(OUTLOAD && OutInfo.Smok_Time)
+  {
+    OutInfo.Smok_Time--;
+  }
+
+  if(SysInfo.Sleep_Time)
+  {
+    SysInfo.Sleep_Time--;
+  }
+}
+
+__STATIC_INLINE void Tim14_Handle10msTasks(void)
+{
+  SysInfo._10ms_Flag = 1;
+
+  if(Tim14_StepDivider(&SysInfo.Time_100ms, 10))
+  {
+    Tim14_Handle100msTasks();
+  }
+}
+
+__STATIC_INLINE void Tim14_Handle1msTasks(void)
+{
+  SysInfo._1ms_Flag = 1;
+
+  if(R3_Ms)
+  {
+    R3_Ms--;
+  }
+
+  if(Tim14_StepDivider(&SysInfo.Time_10ms, 10))
+  {
+    Tim14_Handle10msTasks();
+  }
+}
+
+__STATIC_INLINE void Tim14_HandlePeriodicTicks(void)
+{
+  if(!Tim14_StepDivider(&SysInfo.Time_100us, 1))
+  {
+    return;
+  }
+
+  Tim14_UpdateOutputPwm();
+
+  if(Tim14_StepDivider(&SysInfo.Time_1ms, 10))
+  {
+    Tim14_Handle1msTasks();
+  }
+}
+
 /* External variables --------------------------------------------------------*/
 
 /******************************************************************************/
@@ -128,61 +237,8 @@ void TIM14_IRQHandler(void)
 	if((LL_TIM_ReadReg(TIM14,SR) & LL_TIM_SR_UIF) == 1 && LL_TIM_IsEnabledIT_UPDATE(TIM14))
   {
     LL_TIM_ClearFlag_UPDATE(TIM14);
-		Breath_Deal();
-		Disp_Driver();
-		if(SysInfo.Time_100us < 1){SysInfo.Time_100us++;}
-		else
-		{	
-		   SysInfo.Time_100us = 1;
-			 if(OutInfo.Out_Mos_Interrup_Ctr_Flag)
-			 {
-					if(OutInfo.Out_Pwm_Cycle < DUTY_MAX_VOLT){OutInfo.Out_Pwm_Cycle++;}
-					else{OutInfo.Out_Pwm_Cycle  = 0;}
-					
-					if(OutInfo.Out_Pwm_Cycle <= OutInfo.Out1_Pwm_Duty){MOS1_ON;if(OutInfo.R_Mos1_Time < 10){OutInfo.R_Mos1_Time++;}}
-					else{MOS1_OFF;OutInfo.R_Mos1_Time = 0;}
-
-					if(OutInfo.Out_Pwm_Cycle == 20)
-					{OutInfo.Out_Duty_Main_Deal_Flag = 1;}
-					
-			}
-			if(SysInfo.Time_1ms < 10){SysInfo.Time_1ms++;}
-			else
-			{
-				SysInfo.Time_1ms = 1;
-				SysInfo._1ms_Flag = 1;
-				if(R3_Ms){R3_Ms--;}
-
-				if(SysInfo.Time_10ms < 10){SysInfo.Time_10ms++;}
-				else
-				{
-					SysInfo.Time_10ms = 1;
-					SysInfo._10ms_Flag = 1;
-					if(SysInfo.Time_100ms < 10){SysInfo.Time_100ms++;}
-					else
-					{
-						SysInfo.Time_100ms = 1;
-						SysInfo._100ms_Flag = 1;
-						if(OUTLOAD)
-						{
-							if(OutInfo.Smok_Time)
-							{
-								OutInfo.Smok_Time--;
-							}
-					  }
-						if(SysInfo.Sleep_Time){SysInfo.Sleep_Time--;}
-					}
-				} 
-
-
-
-}   
-
-}
-		
-
-		
-		
+		Tim14_UpdateDisplayScan();
+		Tim14_HandlePeriodicTicks();
   }
 }
 
