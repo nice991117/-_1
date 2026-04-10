@@ -115,6 +115,7 @@
 - Added `Inc/base_types.h` as the shared base type definition layer.
 - Added `Inc/app_internal.h` so new framework modules no longer depend directly on `user.h`.
 - Reduced `Src/main.c` to `App_Init()` + `App_Run()`.
+- Refactored `Src/Lptim.c` to centralize LSI/LPTIM clock setup and name LPTIM timing constants.
 - Keil target was updated to compile `Src/app.c`.
 - Keil target was updated to compile `Src/app_state.c`.
 - Keil target was updated to compile `Src/app_tasks.c`.
