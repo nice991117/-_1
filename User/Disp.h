@@ -369,58 +369,72 @@ extern const u32   Smoke_Paoma_List[];
 extern const u32   Oil_Paoma_List[];
 extern const u32   Oil_Paoma_1_List[];
 extern const u32   Battery_Level[];
+void OutOffDeal(void);
+
+__STATIC_INLINE void Disp_SetWarningEvent(uint8_t task)
+{
+	Dispinfo.Disp_Task = task;
+	Dispinfo.Disp_Warning_En = 1;
+	OutOffDeal();
+}
+
+__STATIC_INLINE void Disp_SetEvent(uint8_t task)
+{
+	Dispinfo.Disp_Task = task;
+	Dispinfo.Disp_Warning_En = 1;
+}
+
 
 
 
 //涓婄數绌洪棽鐘舵€?
-#define    Disp_Power_Fast         { Dispinfo.Disp_Task = PowerOnFast;  Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}
+#define    Disp_Power_Fast         Disp_SetWarningEvent(PowerOnFast)
 
 //涓婄數 
-#define    Disp_Power_Rest         { Dispinfo.Disp_Task = PowerOnReset;  Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}
+#define    Disp_Power_Rest         Disp_SetWarningEvent(PowerOnReset)
 //浣庣數
-#define    Disp_Bat_Low            { Dispinfo.Disp_Task = LowVol;        Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}  
+#define    Disp_Bat_Low            Disp_SetWarningEvent(LowVol)
 //绌鸿浇
-#define    Disp_No_Heat            { Dispinfo.Disp_Task = HighRes;       Dispinfo.Disp_Warning_En = 1;   OutOffDeal(); }
+#define    Disp_No_Heat            Disp_SetWarningEvent(HighRes)
 //浣庨樆
-#define    Disp_Low_Heat           { Dispinfo.Disp_Task = LowRes;        Dispinfo.Disp_Warning_En = 1;   OutOffDeal(); }
+#define    Disp_Low_Heat           Disp_SetWarningEvent(LowRes)
 
 //瓒呮椂
-#define    Disp_SmokOver           { Dispinfo.Disp_Task = OverTime;      Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}    
+#define    Disp_SmokOver           Disp_SetWarningEvent(OverTime)
 
 //OVP淇濇姢
-#define    Disp_Ovp_EN             { Dispinfo.Disp_Task = Dis_Ovp;       Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}    
+#define    Disp_Ovp_EN             Disp_SetWarningEvent(Dis_Ovp)
 
 //USB鎺ュ叆
-#define    Disp_Usb_In             { Dispinfo.Disp_Task = UsbIn;         Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}    
+#define    Disp_Usb_In             Disp_SetWarningEvent(UsbIn)
 
 //USB鎷斿嚭
-#define    Disp_Usb_Out            { Dispinfo.Disp_Task = UsbOut;        Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}    
+#define    Disp_Usb_Out            Disp_SetWarningEvent(UsbOut)
 
 //鎹㈡尅
-#define    Disp_Gear               { Dispinfo.Disp_Task = VoutGearSet;   Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}   
+#define    Disp_Gear               Disp_SetWarningEvent(VoutGearSet)
 
 //鍚哥儫缁撴潫
-#define    Disp_Smok_Stop          { Dispinfo.Disp_Task = SmokStop;      Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}   
+#define    Disp_Smok_Stop          Disp_SetWarningEvent(SmokStop)
 
-#define    Disp_PreheatOver        { Dispinfo.Disp_Task = PreheatStop;   Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}   
+#define    Disp_PreheatOver        Disp_SetWarningEvent(PreheatStop)
 //褰撳墠鐘舵€佹煡鐪?
-#define    Disp_NowStar_Data       { Dispinfo.Disp_Task = Dis_Start;     Dispinfo.Disp_Warning_En = 1;   OutOffDeal();} 
+#define    Disp_NowStar_Data       Disp_SetWarningEvent(Dis_Start)
 
 //寮€鏈?
-#define    Disp_HEAT_IN_Even       { Dispinfo.Disp_Task = RL_In;       Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}   
+#define    Disp_HEAT_IN_Even       Disp_SetWarningEvent(RL_In)
 //鍏虫満
-#define    Disp_HEAT_OUT_Even      { Dispinfo.Disp_Task = RL_Out;      Dispinfo.Disp_Warning_En = 1;   OutOffDeal();} //OutOffDeal();
+#define    Disp_HEAT_OUT_Even      Disp_SetWarningEvent(RL_Out) //OutOffDeal();
 
 
 //鍚哥儫
-#define    Disp_Smok_Even          { Dispinfo.Disp_Task = Dis_Smok;      Dispinfo.Disp_Warning_En = 1;   }   
+#define    Disp_Smok_Even          Disp_SetEvent(Dis_Smok)
 
-#define    Disp_NoHeat_Even       { Dispinfo.Disp_Task = Dis_Noheat;   Dispinfo.Disp_Warning_En = 1;   } 
+#define    Disp_NoHeat_Even        Disp_SetEvent(Dis_Noheat)
 
 
 
 #endif
-
 
 
 
