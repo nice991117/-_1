@@ -11,6 +11,9 @@ u16   Atuo_Poweroff_Time;
 volatile uint8_t   Weak_Atuo_Flag;
 
 
+#define SLEEP_WAKE_EXTI_LINES  (LL_EXTI_LINE_0 | LL_EXTI_LINE_1 | LL_EXTI_LINE_2 | LL_EXTI_LINE_3 | \
+                                LL_EXTI_LINE_4 | LL_EXTI_LINE_5 | LL_EXTI_LINE_6 | LL_EXTI_LINE_7)
+
 	//PA3  PA6  PA0
 		 
 
@@ -476,19 +479,12 @@ void enter_stop(void)
 	LL_LPTIM_Disable(LPTIM);	//禁用 LPTIM	
 	
 	
-	LL_EXTI_DisableFallingTrig(LL_EXTI_LINE_0); 	
-  LL_EXTI_DisableFallingTrig(LL_EXTI_LINE_1); 	
-	LL_EXTI_DisableFallingTrig(LL_EXTI_LINE_2);	
-  LL_EXTI_DisableFallingTrig(LL_EXTI_LINE_3); 	 	
-  LL_EXTI_DisableFallingTrig(LL_EXTI_LINE_4);
-	LL_EXTI_DisableFallingTrig(LL_EXTI_LINE_5);
-  LL_EXTI_DisableFallingTrig(LL_EXTI_LINE_6);		
-  LL_EXTI_DisableFallingTrig(LL_EXTI_LINE_7);	
- 
- 
-	LL_EXTI_DisableIT(EXTI0_1_IRQn);
-	LL_EXTI_DisableIT(EXTI2_3_IRQn);
-	LL_EXTI_DisableIT(EXTI4_15_IRQn); 
+	LL_EXTI_DisableFallingTrig(SLEEP_WAKE_EXTI_LINES);
+  LL_EXTI_DisableRisingTrig(SLEEP_WAKE_EXTI_LINES);
+	LL_EXTI_DisableIT(SLEEP_WAKE_EXTI_LINES);
+  NVIC_DisableIRQ(EXTI0_1_IRQn);
+	NVIC_DisableIRQ(EXTI2_3_IRQn);
+	NVIC_DisableIRQ(EXTI4_15_IRQn);
 
 	
 
