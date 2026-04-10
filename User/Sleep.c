@@ -283,137 +283,181 @@ u8 usb_ad_bit_temp1 = 0;
 u8 usb_ad_bit_temp = 0;
 
 
-void enter_stop(void)
-{	
-	LL_TIM_DisableCounter(TIM1);
-	LL_TIM_DisableCounter(TIM14);
-	
+__STATIC_INLINE void Sleep_PrepareRuntimeTimersForStop(void)
+{
+  LL_TIM_DisableCounter(TIM1);
+  LL_TIM_DisableCounter(TIM14);
+
   LL_TIM_ClearFlag_UPDATE(TIM1);
   LL_TIM_DisableIT_UPDATE(TIM1);
 
   LL_TIM_ClearFlag_UPDATE(TIM14);
   LL_TIM_DisableIT_UPDATE(TIM14);
-	
-	LL_APB1_GRP2_DisableClock(RCC_APBENR2_TIM1EN);
-	LL_APB1_GRP2_DisableClock(RCC_APBENR2_TIM14EN);
-	
-	
-	Sleep_Error = 0;
-	
-	LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_6,LL_GPIO_MODE_ANALOG);
-	Get_Usb_Ad();
-	LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_6,LL_GPIO_MODE_INPUT);
 
-  if(BatInfo.Usb_Ad_Volt >= 300)
-	{
-		if(!USBIN){Sleep_Error = 1;}
-		usb_ad_bit_temp = 1;
-	}
-	else
-	{
-		usb_ad_bit_temp = 0;;
-	}
-	adc_disable();
-	LL_IWDG_ReloadCounter(IWDG);	//喂狗
-	
-	Sleep_Gpio();
+  LL_APB1_GRP2_DisableClock(RCC_APBENR2_TIM1EN);
+  LL_APB1_GRP2_DisableClock(RCC_APBENR2_TIM14EN);
+}
 
-	Wake_Interrupt_Flag = 0;
-	Atuo_Poweroff_Time = 0;
-  Weak_Atuo_Flag = 0;
-	
-	
-	
-	if(MIC_IO){ if(!ScanInfo.Mic_En){Sleep_Error = 1;} }
-	
-	if(!KEY_IO){ if(!ScanInfo.Key_En){Sleep_Error = 1;}}
-	
-	if(!CHRG_IO){ if(!USBIN){ Sleep_Error = 1;} }
-	 
-	if(!HEAT_1_IO) {if(!ScanInfo.Heat_En){ Sleep_Error = 1;}}
-	
+__STATIC_INLINE void Sleep_RestoreRuntimeTimers(void)
+{
+  LL_APB1_GRP2_EnableClock(RCC_APBENR2_TIM1EN);
+  LL_APB1_GRP2_EnableClock(RCC_APBENR2_TIM14EN);
 
-	
-  CLEAR_BIT(SysTick->CTRL, SysTick_CTRL_TICKINT_Msk);
-	
-	if(!Sleep_Error)
-	{
-		LPTIM_SLEEP:
-		  adc_disable();
-			LL_IWDG_ReloadCounter(IWDG);		
-	    APP_ConfigLptim();
-	    LL_LPTIM_ClearFLAG_ARRM(LPTIM);
-		
-		  APP_EnterStop();                                //进入STOP模式
-	    LL_LPTIM_ClearFLAG_ARRM(LPTIM);
-	    LL_IWDG_ReloadCounter(IWDG);
-		  LL_LPM_EnableSleep();
-		
-		
-		
-		  if(!Wake_Interrupt_Flag&&Weak_Atuo_Flag)
-		  {
-			   Wake_Interrupt_Flag = 0;
-				 Weak_Atuo_Flag = 0;
-				 Get_Usb_Ad();
-		     if (BatInfo.Usb_Ad_Volt >= 300)
-		     {
-			     usb_ad_bit_temp1 = 1;
-		      }
-		      else
-		      {
-		      	usb_ad_bit_temp1 = 0;
-		      }
-					if((usb_ad_bit_temp != usb_ad_bit_temp1))
-					{
-						;
-					}
-					else
-					{
-				     //  if(SysInfo.Power_On_Flag)
-				     //  {
-				     // 	  if(Atuo_Poweroff_Time < 64){Atuo_Poweroff_Time++;}
-				     // 	  else{Atuo_Poweroff_Time = 0;SysInfo.Power_On_Flag = 0;}
-				     //  }
-				      goto LPTIM_SLEEP;
-			    }
-			}
-		
-		}
-		
-		
-	LL_IWDG_ReloadCounter(IWDG);
-	LL_LPTIM_ClearFLAG_ARRM(LPTIM);
-	LL_LPTIM_Disable(LPTIM);	//禁用 LPTIM	
-	
-	
-	LL_EXTI_DisableFallingTrig(SLEEP_WAKE_EXTI_LINES);
-  LL_EXTI_DisableRisingTrig(SLEEP_WAKE_EXTI_LINES);
-	LL_EXTI_DisableIT(SLEEP_WAKE_EXTI_LINES);
-  NVIC_DisableIRQ(EXTI0_1_IRQn);
-	NVIC_DisableIRQ(EXTI2_3_IRQn);
-	NVIC_DisableIRQ(EXTI4_15_IRQn);
-
-	
-
-	// 开启定时器时钟
-	LL_APB1_GRP2_EnableClock(RCC_APBENR2_TIM1EN);
-	LL_APB1_GRP2_EnableClock(RCC_APBENR2_TIM14EN);
-
-	// 开启定时器中断
   LL_TIM_ClearFlag_UPDATE(TIM1);
   LL_TIM_EnableIT_UPDATE(TIM1);
 
   LL_TIM_ClearFlag_UPDATE(TIM14);
   LL_TIM_EnableIT_UPDATE(TIM14);
 
-	// 使能定时器
-	LL_TIM_EnableCounter(TIM1);
-	LL_TIM_EnableCounter(TIM14);
-	
+  LL_TIM_EnableCounter(TIM1);
+  LL_TIM_EnableCounter(TIM14);
+}
+
+__STATIC_INLINE void Sleep_SampleUsbBeforeStop(void)
+{
+  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_6, LL_GPIO_MODE_ANALOG);
+  Get_Usb_Ad();
+  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_6, LL_GPIO_MODE_INPUT);
+
+  if(BatInfo.Usb_Ad_Volt >= 300)
+  {
+    if(!USBIN)
+    {
+      Sleep_Error = 1;
+    }
+    usb_ad_bit_temp = 1;
+  }
+  else
+  {
+    usb_ad_bit_temp = 0;
+  }
+}
+
+__STATIC_INLINE void Sleep_ResetWakeState(void)
+{
+  Wake_Interrupt_Flag = 0;
+  Atuo_Poweroff_Time = 0;
+  Weak_Atuo_Flag = 0;
+}
+
+__STATIC_INLINE void Sleep_CheckWakeInputsBeforeStop(void)
+{
+  if(MIC_IO)
+  {
+    if(!ScanInfo.Mic_En)
+    {
+      Sleep_Error = 1;
+    }
+  }
+
+  if(!KEY_IO)
+  {
+    if(!ScanInfo.Key_En)
+    {
+      Sleep_Error = 1;
+    }
+  }
+
+  if(!CHRG_IO)
+  {
+    if(!USBIN)
+    {
+      Sleep_Error = 1;
+    }
+  }
+
+  if(!HEAT_1_IO)
+  {
+    if(!ScanInfo.Heat_En)
+    {
+      Sleep_Error = 1;
+    }
+  }
+}
+
+__STATIC_INLINE void Sleep_RunLptimStopCycle(void)
+{
+  adc_disable();
+  LL_IWDG_ReloadCounter(IWDG);
+  APP_ConfigLptim();
+  LL_LPTIM_ClearFLAG_ARRM(LPTIM);
+
+  APP_EnterStop();
+
+  LL_LPTIM_ClearFLAG_ARRM(LPTIM);
+  LL_IWDG_ReloadCounter(IWDG);
+  LL_LPM_EnableSleep();
+}
+
+__STATIC_INLINE u8 Sleep_ShouldContinueLptimSleep(void)
+{
+  if(Wake_Interrupt_Flag || !Weak_Atuo_Flag)
+  {
+    return 0;
+  }
+
+  Wake_Interrupt_Flag = 0;
+  Weak_Atuo_Flag = 0;
+  Get_Usb_Ad();
+
+  if(BatInfo.Usb_Ad_Volt >= 300)
+  {
+    usb_ad_bit_temp1 = 1;
+  }
+  else
+  {
+    usb_ad_bit_temp1 = 0;
+  }
+
+  if(usb_ad_bit_temp != usb_ad_bit_temp1)
+  {
+    return 0;
+  }
+
+  return 1;
+}
+
+__STATIC_INLINE void Sleep_ShutdownStopWakeSources(void)
+{
+  LL_IWDG_ReloadCounter(IWDG);
+  LL_LPTIM_ClearFLAG_ARRM(LPTIM);
+  LL_LPTIM_Disable(LPTIM);
+
+  LL_EXTI_DisableFallingTrig(SLEEP_WAKE_EXTI_LINES);
+  LL_EXTI_DisableRisingTrig(SLEEP_WAKE_EXTI_LINES);
+  LL_EXTI_DisableIT(SLEEP_WAKE_EXTI_LINES);
+  NVIC_DisableIRQ(EXTI0_1_IRQn);
+  NVIC_DisableIRQ(EXTI2_3_IRQn);
+  NVIC_DisableIRQ(EXTI4_15_IRQn);
 }
 
 
+void enter_stop(void)
+{
+  Sleep_PrepareRuntimeTimersForStop();
+
+  Sleep_Error = 0;
+  Sleep_SampleUsbBeforeStop();
+  adc_disable();
+  LL_IWDG_ReloadCounter(IWDG);
+
+  Sleep_Gpio();
+  Sleep_ResetWakeState();
+  Sleep_CheckWakeInputsBeforeStop();
+
+  CLEAR_BIT(SysTick->CTRL, SysTick_CTRL_TICKINT_Msk);
+
+  if(!Sleep_Error)
+  {
+    do
+    {
+      Sleep_RunLptimStopCycle();
+    } while(Sleep_ShouldContinueLptimSleep());
+  }
+
+  Sleep_ShutdownStopWakeSources();
+  Sleep_RestoreRuntimeTimers();
+}
 
 
 

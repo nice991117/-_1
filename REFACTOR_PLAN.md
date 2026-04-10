@@ -111,6 +111,7 @@
 - Centralized display event macros in `User/Disp.h` behind inline helpers while preserving existing call sites such as `Disp_Bat_Low;`.
 - Checked `XinLing-MS32C001.pdf` low-power notes and fixed Stop-exit EXTI cleanup to use EXTI line masks instead of NVIC IRQ numbers.
 - Refactored `User/Sleep.c` wake-source GPIO/EXTI setup through a shared internal helper, keeping the existing wake-source entry functions for readability.
+- Refactored `User/Sleep.c` stop entry flow into named internal steps and replaced the LPTIM sleep `goto` with an equivalent loop.
 - Added `Src/boot_data.c` and `Inc/boot_data.h` to isolate retained startup data handling.
 - Added `Inc/base_types.h` as the shared base type definition layer.
 - Added `Inc/app_internal.h` so new framework modules no longer depend directly on `user.h`.
