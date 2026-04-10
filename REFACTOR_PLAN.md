@@ -107,6 +107,7 @@
 - Removed thin wrapper modules for legacy business entry points; `app_foreground.c` and `app_tasks.c` now call active business modules directly to reduce call depth.
 - Refactored `User/out.c` internally so output start, initial load check, running heat check, smoke timeout, and duty update are separated into private steps while keeping the public `Out_Deal()` entry.
 - Refactored `User/portscan.c` USB handling so plug-in and plug-out debounce paths are isolated from the main `Port_Scan()` flow.
+- Refactored `User/portscan.c` key handling so press debounce, release debounce, long press, mode change, and clear-window updates are separated into private steps.
 - Added `Src/boot_data.c` and `Inc/boot_data.h` to isolate retained startup data handling.
 - Added `Inc/base_types.h` as the shared base type definition layer.
 - Added `Inc/app_internal.h` so new framework modules no longer depend directly on `user.h`.

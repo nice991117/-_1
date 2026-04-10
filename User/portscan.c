@@ -6,6 +6,12 @@ volatile ScanInfoTypedef  ScanInfo;
 
 #define PORTSCAN_USB_PRESENT_MV       500U
 #define PORTSCAN_USB_DEBOUNCE_TICKS   10U
+#define PORTSCAN_KEY_DEBOUNCE_TICKS   2U
+#define PORTSCAN_KEY_LONG_TICKS       200U
+#define PORTSCAN_KEY_CLEAR_TICKS      30U
+#define PORTSCAN_KEY_RELEASE_TICKS    1U
+#define PORTSCAN_OUT_MODE_MAX         19U
+#define PORTSCAN_OUT_MODE_RESET       7U
 
 
 
@@ -66,134 +72,162 @@ void   Power_Rest_Scan(void)
 
 }
 
+__STATIC_INLINE void Key_ChangeOutputModeIfNeeded(void)
+{
+  if(Dispinfo.Disp_Task == Dis_Start && Need_Change_Flag)
+  {
+    if(Out_Mode < PORTSCAN_OUT_MODE_MAX)
+    {
+      Out_Mode++;
+    }
+    else
+    {
+      Out_Mode = PORTSCAN_OUT_MODE_RESET;
+    }
+    Disp_NowStar_Data;
+  }
+}
+
+__STATIC_INLINE void Key_HandleReleaseConfirmed(void)
+{
+  ScanInfo.Key_Up_Cnt = 0;
+  if(!ScanInfo.Key_Long_Flag)
+  {
+    Key_ChangeOutputModeIfNeeded();
+  }
+
+  ScanInfo.Key_En = 0;
+  if(Need_Change_Flag)
+  {
+    ScanInfo.Key_Clear_Cnt = PORTSCAN_KEY_CLEAR_TICKS;
+  }
+  else
+  {
+    ScanInfo.Key_Clear_Cnt = PORTSCAN_KEY_RELEASE_TICKS;
+  }
+  ScanInfo.Key_Long_Cnt = 0;
+  ScanInfo.Key_Long_Flag = 0;
+}
+
+__STATIC_INLINE void Key_HandleLongPress(void)
+{
+  if(!ScanInfo.Key_Long_Flag)
+  {
+    if(ScanInfo.Key_Long_Cnt < PORTSCAN_KEY_LONG_TICKS)
+    {
+      ScanInfo.Key_Long_Cnt++;
+    }
+    else
+    {
+      ScanInfo.Key_Long_Flag = 1;
+      if(POWER_STATE)
+      {
+        CLR_POWEROFF;
+      }
+      else
+      {
+        SET_POWERON;
+      }
+      Disp_NowStar_Data;
+      ScanInfo.Key_Num = 0;
+      ScanInfo.Key_Clear_Cnt = 0;
+    }
+  }
+}
+
+__STATIC_INLINE void Key_HandlePressedState(void)
+{
+  if(KEY_IO)
+  {
+    if(ScanInfo.Key_Up_Cnt < PORTSCAN_KEY_DEBOUNCE_TICKS)
+    {
+      ScanInfo.Key_Up_Cnt++;
+    }
+    else
+    {
+      Key_HandleReleaseConfirmed();
+    }
+  }
+  else
+  {
+    ScanInfo.Key_Down_Cnt = 0;
+    Key_HandleLongPress();
+  }
+}
+
+__STATIC_INLINE void Key_HandlePressConfirmed(void)
+{
+  ScanInfo.Key_Down_Cnt = 0;
+  ScanInfo.Key_En = 1;
+  if(Dispinfo.Disp_Task == Dis_Start)
+  {
+    Need_Change_Flag = 1;
+  }
+  Disp_NowStar_Data;
+
+  if(ScanInfo.Key_Num < 1)
+  {
+    ScanInfo.Key_Num++;
+  }
+  ScanInfo.Key_Clear_Cnt = PORTSCAN_KEY_CLEAR_TICKS;
+}
+
+__STATIC_INLINE void Key_HandleIdleState(void)
+{
+  if(!KEY_IO)
+  {
+    if(ScanInfo.Key_Down_Cnt < PORTSCAN_KEY_DEBOUNCE_TICKS)
+    {
+      ScanInfo.Key_Down_Cnt++;
+    }
+    else
+    {
+      Key_HandlePressConfirmed();
+    }
+  }
+  else
+  {
+    ScanInfo.Key_Up_Cnt = 0;
+
+    if(!ScanInfo.Key_Clear_Cnt)
+    {
+      if((!ScanInfo.Key_Long_Flag) && (ScanInfo.Key_Num == 1))
+      {
+        if(Need_Change_Flag)
+        {
+          Need_Change_Flag = 0;
+          Disp_NowStar_Data;
+        }
+      }
+    }
+  }
+}
+
+__STATIC_INLINE void Key_UpdateClearWindow(void)
+{
+  if(ScanInfo.Key_Clear_Cnt)
+  {
+    ScanInfo.Key_Clear_Cnt--;
+    SysInfo.Sleep_Time = 30;
+  }
+  else
+  {
+    ScanInfo.Key_Num = 0;
+  }
+}
+
 void Key_Scan(void)
 {
-		if(ScanInfo.Key_En)
-		{
-		   if(KEY_IO)
-			 {
-				 if(ScanInfo.Key_Up_Cnt < 2)
-				 {
-					ScanInfo.Key_Up_Cnt++;
-				 }
-				 else
-				 {
-					ScanInfo.Key_Up_Cnt = 0;
-          if(!ScanInfo.Key_Long_Flag)
-          {
-            if(Dispinfo.Disp_Task == Dis_Start && Need_Change_Flag)
-            {
-               if(Out_Mode < 19) {Out_Mode++;}
-               else {Out_Mode = 7;}
-               Disp_NowStar_Data;
-            }
-          }
-					ScanInfo.Key_En = 0;
-					if(Need_Change_Flag)
-					{
-						ScanInfo.Key_Clear_Cnt = 30;
-					}
-					else
-					{
-						ScanInfo.Key_Clear_Cnt = 1;
-					}
-					ScanInfo.Key_Long_Cnt = 0;
-					ScanInfo.Key_Long_Flag = 0;
-				 }
-			 }
-       else
-       {
-			   ScanInfo.Key_Down_Cnt = 0; 
-				         /* ===== ?????? ===== */
-        if(!ScanInfo.Key_Long_Flag)
-        {
-            if(ScanInfo.Key_Long_Cnt < 200)
-            {
-                ScanInfo.Key_Long_Cnt++;
-            }
-            else
-            {
-                ScanInfo.Key_Long_Flag = 1;
+  if(ScanInfo.Key_En)
+  {
+    Key_HandlePressedState();
+  }
+  else
+  {
+    Key_HandleIdleState();
+  }
 
-                /* >>> 3????? ?/?? <<< */
-                if(POWER_STATE)
-                {
-                    CLR_POWEROFF;
-                }
-                else
-                {
-                    SET_POWERON;
-                }
-								Disp_NowStar_Data;
-								ScanInfo.Key_Num = 0;
-								ScanInfo.Key_Clear_Cnt = 0;
-            }
-        }
-        /* ===== ?????? ===== */
-			 }
-		}
-		else
-		{
-		   if(!KEY_IO)
-			 {
-			   if(ScanInfo.Key_Down_Cnt < 2){ScanInfo.Key_Down_Cnt++;}
-				 else
-				 {
-					 ScanInfo.Key_Down_Cnt = 0;
-					 ScanInfo.Key_En = 1;
-           //if(POWER_STATE)
-					 {
-						 if(Dispinfo.Disp_Task == Dis_Start)
-						 {
-							Need_Change_Flag = 1;
-						 }
-						 Disp_NowStar_Data;
-					 }
-						
-
-					 if(ScanInfo.Key_Num < 1){ScanInfo.Key_Num++;}					 
-					 ScanInfo.Key_Clear_Cnt = 30;       
-
-				  }
-			 }
-			 else
-			 {
-			    ScanInfo.Key_Up_Cnt = 0;
-
-          if(!ScanInfo.Key_Clear_Cnt)   
-		      {
-						if((!ScanInfo.Key_Long_Flag) && (ScanInfo.Key_Num == 1))
-						{
-							if(Need_Change_Flag)//&& (ScanInfo.Key_Num == 0) && (POWER_STATE) && (ScanInfo.Key_Num != 1)(Dispinfo.Disp_Task == Dis_Start) && (ScanInfo.Key_Num != 2)
-							{
-								Need_Change_Flag = 0;
-//								if(Out_Mode <19)
-//								{
-//									Out_Mode++;
-//								}
-//								else
-//								{
-//									Out_Mode = 7;
-//								}
-								//if(POWER_STATE)
-								{
-										Disp_NowStar_Data;
-								}
-							}
-						}
-		      }
-			 }
-		}
-		
-		if(ScanInfo.Key_Clear_Cnt)
-		{
-			ScanInfo.Key_Clear_Cnt--;
-			SysInfo.Sleep_Time = 30;
-		}
-		else
-		{
-			ScanInfo.Key_Num = 0;
-		}
+  Key_UpdateClearWindow();
 }
 
 void  Mic_Scan(void)
