@@ -115,6 +115,8 @@
 - Refactored `User/Sleep.c` GPIO sleep setup into a shared low-power pin helper while preserving each pin's configured level, pull, and mode.
 - Refactored `Src/ms32c001_it.c` wake EXTI handlers through a shared helper so all sleep wake interrupts clear flags and set the wake marker consistently.
 - Refactored `Src/ms32c001_it.c` TIM14 interrupt flow into display scan, PWM update, and divider-step helpers to prepare later ISR boundary review without changing the timer cadence.
+- Moved the 100ms sleep countdown update from `Src/ms32c001_it.c` into `Src/app_tasks.c` so `Sleep_Time` is maintained in foreground task dispatch instead of the timer ISR.
+- Replaced the duplicated wake-source init wrappers in `User/Sleep.c` with a shared wake-source configuration table and loop.
 - Added `Src/boot_data.c` and `Inc/boot_data.h` to isolate retained startup data handling.
 - Added `Inc/base_types.h` as the shared base type definition layer.
 - Added `Inc/app_internal.h` so new framework modules no longer depend directly on `user.h`.

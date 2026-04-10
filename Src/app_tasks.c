@@ -30,6 +30,10 @@ static void AppTasks_Handle100ms(void)
   if(SysInfo._100ms_Flag)
   {
     SysInfo._100ms_Flag = 0;
+    if(SysInfo.Sleep_Time)
+    {
+      SysInfo.Sleep_Time--;
+    }
     Get_Bat_Leve();
     Sleep();
   }

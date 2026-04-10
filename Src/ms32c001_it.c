@@ -110,11 +110,6 @@ __STATIC_INLINE void Tim14_Handle100msTasks(void)
   {
     OutInfo.Smok_Time--;
   }
-
-  if(SysInfo.Sleep_Time)
-  {
-    SysInfo.Sleep_Time--;
-  }
 }
 
 __STATIC_INLINE void Tim14_Handle10msTasks(void)

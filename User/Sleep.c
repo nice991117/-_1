@@ -16,6 +16,20 @@ volatile uint8_t   Weak_Atuo_Flag;
 #define SLEEP_GPIO_RESET       0U
 #define SLEEP_GPIO_SET         1U
 
+typedef struct
+{
+  GPIO_TypeDef *gpio;
+  uint32_t gpio_clock;
+  uint32_t pin;
+  uint32_t pull;
+  uint32_t exti_port;
+  uint32_t exti_config_line;
+  uint32_t exti_line;
+  uint32_t exti_trigger;
+  IRQn_Type irq;
+  uint32_t priority;
+} SleepWakeSourceConfig;
+
 __STATIC_INLINE void Sleep_ConfigWakeInput(GPIO_TypeDef *gpio,
                                            uint32_t gpio_clock,
                                            uint32_t pin,
@@ -69,82 +83,32 @@ __STATIC_INLINE void Sleep_ConfigLowPowerPin(GPIO_TypeDef *gpio,
   LL_GPIO_SetPinSpeed(gpio, pin, LL_GPIO_SPEED_FREQ_VERY_HIGH);
 }
 
-	//PA3  PA6  PA0
-
-//CHRG
-void   Chrg_Weak_Init(void)
+static const SleepWakeSourceConfig g_sleep_wake_sources[] =
 {
-  Sleep_ConfigWakeInput(GPIOA,
-                        LL_IOP_GRP1_PERIPH_GPIOA,
-                        LL_GPIO_PIN_7,
-                        LL_GPIO_PULL_UP,
-                        LL_EXTI_CONFIG_PORTA,
-                        LL_EXTI_CONFIG_LINE7,
-                        LL_EXTI_LINE_7,
-                        LL_EXTI_TRIGGER_RISING_FALLING,
-                        EXTI4_15_IRQn,
-                        0);
-}	
+  { GPIOA, LL_IOP_GRP1_PERIPH_GPIOA, LL_GPIO_PIN_7, LL_GPIO_PULL_UP,   LL_EXTI_CONFIG_PORTA, LL_EXTI_CONFIG_LINE7, LL_EXTI_LINE_7, LL_EXTI_TRIGGER_RISING_FALLING, EXTI4_15_IRQn, 0 },
+  { GPIOC, LL_IOP_GRP1_PERIPH_GPIOC, LL_GPIO_PIN_0, LL_GPIO_PULL_NO,   LL_EXTI_CONFIG_PORTC, LL_EXTI_CONFIG_LINE0, LL_EXTI_LINE_0, LL_EXTI_TRIGGER_FALLING,        EXTI0_1_IRQn,  0 },
+  { GPIOA, LL_IOP_GRP1_PERIPH_GPIOA, LL_GPIO_PIN_4, LL_GPIO_PULL_DOWN, LL_EXTI_CONFIG_PORTA, LL_EXTI_CONFIG_LINE4, LL_EXTI_LINE_4, LL_EXTI_TRIGGER_RISING,         EXTI4_15_IRQn, 0 },
+  { GPIOB, LL_IOP_GRP1_PERIPH_GPIOB, LL_GPIO_PIN_3, LL_GPIO_PULL_UP,   LL_EXTI_CONFIG_PORTB, LL_EXTI_CONFIG_LINE3, LL_EXTI_LINE_3, LL_EXTI_TRIGGER_RISING_FALLING, EXTI2_3_IRQn,  0 },
+  { GPIOA, LL_IOP_GRP1_PERIPH_GPIOA, LL_GPIO_PIN_2, LL_GPIO_PULL_NO,   LL_EXTI_CONFIG_PORTA, LL_EXTI_CONFIG_LINE2, LL_EXTI_LINE_2, LL_EXTI_TRIGGER_RISING_FALLING, EXTI2_3_IRQn,  2 }
+};
 
-//Heat
-void   HEAT_Weak_Init(void)
+__STATIC_INLINE void Sleep_InitWakeSources(void)
 {
-  Sleep_ConfigWakeInput(GPIOC,
-                        LL_IOP_GRP1_PERIPH_GPIOC,
-                        LL_GPIO_PIN_0,
-                        LL_GPIO_PULL_NO,
-                        LL_EXTI_CONFIG_PORTC,
-                        LL_EXTI_CONFIG_LINE0,
-                        LL_EXTI_LINE_0,
-                        LL_EXTI_TRIGGER_FALLING,
-                        EXTI0_1_IRQn,
-                        0);
-}
+  u8 i;
 
-//MIC  PA5
-void   Mic_Weak_Init(void)
-{
-  Sleep_ConfigWakeInput(GPIOA,
-                        LL_IOP_GRP1_PERIPH_GPIOA,
-                        LL_GPIO_PIN_4,
-                        LL_GPIO_PULL_DOWN,
-                        LL_EXTI_CONFIG_PORTA,
-                        LL_EXTI_CONFIG_LINE4,
-                        LL_EXTI_LINE_4,
-                        LL_EXTI_TRIGGER_RISING,
-                        EXTI4_15_IRQn,
-                        0);
-}
-
-
-//PA7 Key
-void   KEY_Weak_Init(void)
-{
-  Sleep_ConfigWakeInput(GPIOB,
-                        LL_IOP_GRP1_PERIPH_GPIOB,
-                        LL_GPIO_PIN_3,
-                        LL_GPIO_PULL_UP,
-                        LL_EXTI_CONFIG_PORTB,
-                        LL_EXTI_CONFIG_LINE3,
-                        LL_EXTI_LINE_3,
-                        LL_EXTI_TRIGGER_RISING_FALLING,
-                        EXTI2_3_IRQn,
-                        0);
-}
-
-//PA2  SWC
-void   Swc_Weak_Init(void)
-{
-  Sleep_ConfigWakeInput(GPIOA,
-                        LL_IOP_GRP1_PERIPH_GPIOA,
-                        LL_GPIO_PIN_2,
-                        LL_GPIO_PULL_NO,
-                        LL_EXTI_CONFIG_PORTA,
-                        LL_EXTI_CONFIG_LINE2,
-                        LL_EXTI_LINE_2,
-                        LL_EXTI_TRIGGER_RISING_FALLING,
-                        EXTI2_3_IRQn,
-                        2);
+  for(i = 0; i < (sizeof(g_sleep_wake_sources) / sizeof(g_sleep_wake_sources[0])); i++)
+  {
+    Sleep_ConfigWakeInput(g_sleep_wake_sources[i].gpio,
+                          g_sleep_wake_sources[i].gpio_clock,
+                          g_sleep_wake_sources[i].pin,
+                          g_sleep_wake_sources[i].pull,
+                          g_sleep_wake_sources[i].exti_port,
+                          g_sleep_wake_sources[i].exti_config_line,
+                          g_sleep_wake_sources[i].exti_line,
+                          g_sleep_wake_sources[i].exti_trigger,
+                          g_sleep_wake_sources[i].irq,
+                          g_sleep_wake_sources[i].priority);
+  }
 }
 
 
@@ -172,11 +136,7 @@ void   Sleep_Gpio(void)
   Sleep_ConfigLowPowerPin(GPIOB, LL_GPIO_PIN_0, SLEEP_GPIO_RESET, LL_GPIO_PULL_NO, LL_GPIO_MODE_OUTPUT);
   Sleep_ConfigLowPowerPin(GPIOB, LL_GPIO_PIN_1, SLEEP_GPIO_RESET, LL_GPIO_PULL_DOWN, LL_GPIO_MODE_INPUT);
 
-  Chrg_Weak_Init();
-  HEAT_Weak_Init();
-  KEY_Weak_Init();
-  Mic_Weak_Init();
-  Swc_Weak_Init();
+  Sleep_InitWakeSources();
 }
 /**
   * @brief  进入STOP模式
