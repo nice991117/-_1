@@ -9,9 +9,9 @@
 #define HAL_VREF_INT    (*(uint8_t *)(0x1fff0023))
 #define HAL_VREF_DEC    (*(uint8_t *)(0x1fff0022))
 
-//#define vref_int        (*(uint8_t *)(HAL_VREF_INT))        //´æ·Å²Î¿¼µçÑ¹ÕûÊı²¿·Ö
-//#define vref_dec        (*(uint8_t *)(HAL_VREF_DEC))        //´æ·Å²Î¿¼µçÑ¹Ğ¡Êı²¿·Ö
-float vref;               //²Î¿¼µçÑ¹Öµ
+//#define vref_int        (*(uint8_t *)(HAL_VREF_INT))        //å­˜æ”¾å‚è€ƒç”µå‹æ•´æ•°éƒ¨åˆ†
+//#define vref_dec        (*(uint8_t *)(HAL_VREF_DEC))        //å­˜æ”¾å‚è€ƒç”µå‹å°æ•°éƒ¨åˆ†
+float vref;               //å‚è€ƒç”µå‹å€¼
 uint16_t	vref_LDO;
 
 uint8_t Bcd2ToByte(uint8_t Value)
@@ -28,8 +28,8 @@ uint16_t Adc_CalBatRef(void)
 
     data_vref_int = Bcd2ToByte(HAL_VREF_INT);
     data_vref_dec = Bcd2ToByte(HAL_VREF_DEC);
-	//³õÊ¼»¯ËùÓĞÍâÉè£¬flash½Ó¿Ú£¬systick
-    vref = data_vref_int/10;     //¼ÆËã²Î¿¼µçÑ¹
+	//åˆå§‹åŒ–æ‰€æœ‰å¤–è®¾ï¼Œflashæ¥å£ï¼Œsystick
+    vref = data_vref_int/10;     //è®¡ç®—å‚è€ƒç”µå‹
     vref = vref + ((data_vref_int%10)*0.1 + data_vref_dec*0.001);
 		vref = vref*1000;
 		vref_LDO = (uint16_t)vref;
@@ -45,7 +45,7 @@ uint16_t Adc_CalBatRef(void)
 
 void adc_init(void)
 {
-    //Ê¹ÄÜADCÊ±ÖÓ
+    //ä½¿èƒ½ADCæ—¶é’Ÿ
     LL_APB1_GRP2_EnableClock(LL_APB1_GRP2_PERIPH_ADC1);
     
     __IO uint32_t wait_loop_index = 0;
@@ -53,22 +53,22 @@ void adc_init(void)
     LL_ADC_REG_InitTypeDef LL_ADC_REG_InitType= {0};
     ADC_Common_TypeDef ADC_Common_Type= {0};
 
-    //ÉèÖÃADCÆµÂÊ£¨24M/4£©,ÓÒ¶ÔÆë£¬ÎŞµÍ¹¦ºÄÄ£Ê½£¬12Î»¾«¶È
+    //è®¾ç½®ADCé¢‘ç‡ï¼ˆ24M/4ï¼‰,å³å¯¹é½ï¼Œæ— ä½åŠŸè€—æ¨¡å¼ï¼Œ12ä½ç²¾åº¦
     ADC_Init.Clock=LL_ADC_CLOCK_SYNC_PCLK_DIV4;
     ADC_Init.DataAlignment=LL_ADC_DATA_ALIGN_RIGHT;
     ADC_Init.LowPowerMode=LL_ADC_LP_MODE_NONE;
     ADC_Init.Resolution=LL_ADC_RESOLUTION_12B;
     LL_ADC_Init(ADC1,&ADC_Init);
-    //²ÉÑù×ª»¯ÖÜÆÚ
+    //é‡‡æ ·è½¬åŒ–å‘¨æœŸ
     LL_ADC_SetSamplingTimeCommonChannels(ADC1, LL_ADC_SAMPLINGTIME_239CYCLES_5);
-    //²ÉÑùÄ£Ê½
+    //é‡‡æ ·æ¨¡å¼
     LL_ADC_REG_InitType.ContinuousMode=LL_ADC_REG_CONV_SINGLE;
     LL_ADC_REG_InitType.Overrun=LL_ADC_REG_OVR_DATA_OVERWRITTEN;
     LL_ADC_REG_InitType.SequencerDiscont=LL_ADC_REG_SEQ_DISCONT_DISABLE;
     LL_ADC_REG_InitType.TriggerSource=LL_ADC_REG_TRIG_SOFTWARE;
     LL_ADC_REG_Init(ADC1,&LL_ADC_REG_InitType);
 #if 0
-    //Ñ¡Ôñ1.5V×÷ÎªADC²Î¿¼Ô´
+    //é€‰æ‹©1.5Vä½œä¸ºADCå‚è€ƒæº
     LL_ADC_SetCommonPathInternalCh(__LL_ADC_COMMON_INSTANCE(ADC1),LL_ADC_PATH_INTERNAL_VREFINT);
     LL_ADC_SetVrefBufferVoltage(ADC1,LL_ADC_VREFBUF_1P5V);
     LL_ADC_EnableVrefBufferVoltage(ADC1);
@@ -78,7 +78,7 @@ void adc_init(void)
         wait_loop_index--;
     }
 #endif
-		//ADCĞ£×¼
+		//ADCæ ¡å‡†
     if (LL_ADC_IsEnabled(ADC1) == 0)
     {
         LL_ADC_StartCalibration(ADC1);
@@ -94,12 +94,12 @@ void adc_init(void)
 
 void adc_enable(void)
 {
-    //Ê¹ÄÜADC
+    //ä½¿èƒ½ADC
     LL_ADC_Enable(ADC1);
     delay_us(10);
 }
 
-//µ¥Í¨µÀ£¬ÅäÖÃÍ¨µÀÇ°²»ÄÜÊ¹ÄÜADC
+//å•é€šé“ï¼Œé…ç½®é€šé“å‰ä¸èƒ½ä½¿èƒ½ADC
 void adc_channel_config(uint8_t channel)
 {
     switch (channel)
@@ -148,7 +148,7 @@ void adc_channel_config(uint8_t channel)
     }
 
 }
-//¿ªÆô×ª»»
+//å¼€å¯è½¬æ¢
 void adc_start(void)
 {
     LL_ADC_REG_StartConversion(ADC1);
@@ -157,7 +157,7 @@ void adc_disable(void)
 {
     LL_ADC_Disable(ADC1);
 }
-//¶àÍ¨µÀ
+//å¤šé€šé“
 void adc_channels_config(uint8_t *channel,uint8_t num)
 {
     ADC1->CHSELR=0;
@@ -202,7 +202,7 @@ void adc_channels_config(uint8_t *channel,uint8_t num)
     }
 	}       
 }
-//»ñÈ¡ADÖµ
+//è·å–ADå€¼
 uint16_t adc_dr(void)
 {
     uint16_t dr=0;
@@ -211,7 +211,7 @@ uint16_t adc_dr(void)
     dr=	LL_ADC_REG_ReadConversionData12(ADC1);
     return dr;
 }
-//Ñ¡ÔñÍ¨µÀ12£¬Í¨¹ı1.2V·´ÍÆVCC
+//é€‰æ‹©é€šé“12ï¼Œé€šè¿‡1.2Våæ¨VCC
 uint16_t adc_vcc(void)
 {
     uint16_t vcc=0;
@@ -221,18 +221,27 @@ uint16_t adc_vcc(void)
 uint16_t GetADCValue(uint32_t ADC_Channel)//
 {
 	uint16_t return_adValue=0;
+	uint32_t timeout = 50000U;
 	
 	adc_disable();
 	CLEAR_BIT(ADC1->CR, ADC_CR_VREF_BUFFERE);
-	/* Éè¶¨ADCµÄ²ÉÑùÍ¨µÀ*/
+	/* è®¾å®šADCçš„é‡‡æ ·é€šé“*/
   
 	adc_channel_config(ADC_Channel);
-	/* ADCÊ¹ÄÜ*/
+	/* ADCä½¿èƒ½*/
 	adc_enable();
-	/* ADC ¿ªÊ¼×ª»» */
+	/* ADC å¼€å§‹è½¬æ¢ */
 	LL_ADC_REG_StartConversion(ADC1);
 	
-	while(LL_ADC_IsActiveFlag_EOC(ADC1) != 1);
+	while((LL_ADC_IsActiveFlag_EOC(ADC1) != 1U) && timeout)
+	{
+		timeout--;
+	}
+	if(timeout == 0U)
+	{
+		adc_disable();
+		return 0U;
+	}
 	
 	LL_ADC_ClearFlag_EOC(ADC1);
 

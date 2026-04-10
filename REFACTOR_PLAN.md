@@ -1,0 +1,118 @@
+# 项目重构实施计划
+
+## 1. 当前基线
+- 基线提交：`1f46ff0`（2026-04-10）
+- 当前工作区状态：干净
+- 主构建入口：`MDK-ARM/Project.uvprojx`
+- 目标芯片：`MS32C001x4`
+- 当前有效源码范围：
+  - `Src/`：系统初始化、中断、底层驱动入口
+  - `User/`：应用逻辑、显示、电池、输出、休眠
+  - `Inc/`：公共头文件
+  - `Drivers/`：厂商 BSP / HAL
+
+## 2. 当前已确认的问题
+### 高风险
+- `Inc/user.h` 中 `u16` 定义错误，当前实际为 `unsigned int`，会影响结构体布局和变量宽度。
+- 中断与主循环共享状态大量缺少 `volatile`，包括 `SysInfo`、唤醒标志、输出控制标志等。
+- ADC 和部分等待逻辑存在无超时阻塞，异常时可能卡死主循环。
+- 电池电压计算缺少除零保护。
+
+### 结构问题
+- 工程内存在重复实现和未接入构建的平行文件，如 `User/ADC.c`、`User/GPIO.c`、`Src/Scan.c`。
+- `Inc/typedef.h` 与 `User/typedef.h` 存在冲突映射，容易误改。
+- 生成文件、IDE 状态文件与源码混杂，review 噪音高。
+
+## 3. 分阶段推进
+### 阶段 0：冻结基线
+目标：确认唯一构建入口、唯一真源码范围、当前可回退版本。
+验收：基线提交已确认，重构路线已落地文档。
+
+### 阶段 1：修复运行风险
+目标：先消除明显不稳定因素，不做大规模结构调整。
+范围：
+- 标准化基础类型
+- 修复 ISR 共享变量声明
+- 给 ADC / 忙等待补超时
+- 补除零保护和边界保护
+验收：
+- Keil 可正常编译
+- 不新增功能，仅提升稳定性
+- 每项改动能说明对应风险来源
+
+### 阶段 2：清理代码源头
+目标：收口重复文件和冲突头文件，只保留唯一主线。
+范围：
+- 明确参与构建与不参与构建的文件
+- 统一 `typedef.h` / 端口映射来源
+- 归档或移除历史残留实现
+验收：开发者可以明确知道“改哪个文件才会生效”。
+
+当前进展：
+- 已将未参与当前 Keil 目标构建、且与主线重复或明显残留的文件归档到 `legacy/unused-source/`
+- 已消除活动包含路径中的重复头文件名冲突
+- 已补充 `ACTIVE_MODULES.md`，用于标记当前活动源码范围与构建入口
+- 已新增 `.gitignore`，约束后续新产生的构建产物和本地 IDE 状态文件
+- 归档后已通过一次 Keil 构建验证
+
+### 阶段 3：重建模块边界
+目标：把驱动、服务、业务流程分层。
+范围：
+- 精简 `main.c`
+- 拆分显示、按键、电池、输出、休眠接口
+- 减少 `user.h` 式总包头依赖
+验收：主流程可读，模块职责清楚，跨模块依赖下降。
+
+### 阶段 4：抽离状态机
+目标：明确系统状态与状态迁移。
+范围：
+- 定义系统状态枚举
+- 统一状态切换入口
+- 限制全局标志随意修改
+验收：开机、空闲、输出、充电、故障、休眠等状态可追踪。
+
+### 阶段 5：配置集中化
+目标：让硬件映射、阈值、时序参数从业务逻辑中分离。
+范围：
+- 建立 `board_config`、`app_config` 等配置头文件
+- 收敛魔法数字
+验收：改板级参数不需要全局搜索源码。
+
+### 阶段 6：工程规范收尾
+目标：补齐长期维护能力。
+范围：
+- 增加 `.gitignore`
+- 约束生成物提交策略
+- 补充测试清单和版本记录
+验收：日常开发、联调、发布有固定流程可遵循。
+
+## 4. 执行规则
+- 每个阶段单独提交，避免把结构调整和功能修复混在一起。
+- 每次修改后先检查构建，再进入下一轮。
+- 不在同一阶段顺手做无关重构。
+- `Drivers/` 默认不动，除非确认是厂商代码问题。
+
+## 5. 当前下一步
+下一步继续推进“阶段 2：清理代码源头”，重点处理：
+- 决定是否将已被 Git 跟踪的 `MDK-ARM/Objects/`、`MDK-ARM/Listings/`、本地 IDE 状态文件移出版本管理
+- 准备进入阶段 3，开始梳理模块边界与主循环职责
+
+## Phase 3 Progress
+- Added `Src/app.c` and `Inc/app.h` to hold application startup and periodic dispatch.
+- Added `Src/app_foreground.c` and `Inc/app_foreground.h` to separate foreground processing from app orchestration.
+- Added `Src/app_hw.c` and `Inc/app_hw.h` to separate hardware init orchestration.
+- Added `Src/app_startup.c` and `Inc/app_startup.h` to separate startup recovery flow.
+- Added `Src/app_state.c` and `Inc/app_state.h` to centralize runtime state.
+- Added `Src/app_tasks.c` and `Inc/app_tasks.h` to separate periodic task dispatch from app startup.
+- Removed thin wrapper modules for legacy business entry points; `app_foreground.c` and `app_tasks.c` now call active business modules directly to reduce call depth.
+- Refactored `User/out.c` internally so output start, initial load check, running heat check, smoke timeout, and duty update are separated into private steps while keeping the public `Out_Deal()` entry.
+- Refactored `User/portscan.c` USB handling so plug-in and plug-out debounce paths are isolated from the main `Port_Scan()` flow.
+- Added `Src/boot_data.c` and `Inc/boot_data.h` to isolate retained startup data handling.
+- Added `Inc/base_types.h` as the shared base type definition layer.
+- Added `Inc/app_internal.h` so new framework modules no longer depend directly on `user.h`.
+- Reduced `Src/main.c` to `App_Init()` + `App_Run()`.
+- Keil target was updated to compile `Src/app.c`.
+- Keil target was updated to compile `Src/app_state.c`.
+- Keil target was updated to compile `Src/app_tasks.c`.
+- Keil target was updated to compile `Src/boot_data.c`.
+- Refactor was verified with a clean Keil build.

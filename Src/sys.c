@@ -10,7 +10,7 @@
   */
 void APP_SystemClockConfig(void)
 {
-	//Ê¹ÄÜÏà¹ØÊ±ÖÓ
+	//ä½¿èƒ½ç›¸å…³æ—¶é’Ÿ
   LL_APB1_GRP2_EnableClock(LL_APB1_GRP2_PERIPH_SYSCFG);
   LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_PWR);
   LL_RCC_HSI_Enable();
@@ -23,17 +23,17 @@ void APP_SystemClockConfig(void)
   {
   }
   LL_RCC_SetAPB1Prescaler(LL_RCC_APB1_DIV_1);
-	//³õÊ¼»¯1msµÄµÎ´ð¼ÆÊ±Æ÷
+	//åˆå§‹åŒ–1msçš„æ»´ç­”è®¡æ—¶å™¨
   LL_Init1msTick(24000000);
-	//¿ªÆôµÎ´ðÖÐ¶Ï
+	//å¼€å¯æ»´ç­”ä¸­æ–­
 	SET_BIT(SysTick->CTRL, SysTick_CTRL_TICKINT_Msk);
-	//ÉèÖÃÏµÍ³Ê±¼ä
+	//è®¾ç½®ç³»ç»Ÿæ—¶é—´
   LL_SetSystemCoreClock(24000000);
 }
 
 
 
-SysInfoTypedef  SysInfo;
+volatile SysInfoTypedef  SysInfo;
 
 
 

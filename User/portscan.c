@@ -2,7 +2,10 @@
 
 
 
-ScanInfoTypedef  ScanInfo;
+volatile ScanInfoTypedef  ScanInfo;
+
+#define PORTSCAN_USB_PRESENT_MV       500U
+#define PORTSCAN_USB_DEBOUNCE_TICKS   10U
 
 
 
@@ -30,7 +33,7 @@ void   Power_Rest_Scan(void)
 {
 		 //u8 i;
   	 Get_Usb_Ad();
-		 if(BatInfo.Usb_Ad_Volt > 500)
+		 if(BatInfo.Usb_Ad_Volt > PORTSCAN_USB_PRESENT_MV)
 		 {
 				ScanInfo.Usb_En = 1; 
 				SET_USBIN;
@@ -267,6 +270,81 @@ void  Heat_Scan(void)
   }
 }
 
+__STATIC_INLINE void Usb_Scan_WhenConnected(void)
+{
+  if(BatInfo.Usb_Ad_Volt < PORTSCAN_USB_PRESENT_MV)
+  {
+    if(ScanInfo.UsbOut_Delay_Cnt < PORTSCAN_USB_DEBOUNCE_TICKS)
+    {
+      ScanInfo.UsbOut_Delay_Cnt++;
+    }
+    else
+    {
+      ScanInfo.UsbOut_Delay_Cnt = 0;
+      ScanInfo.Usb_En = 0;
+      CLR_USBIN;
+      BatInfo.Usb_Full_Flag = 0;
+      BatInfo.Usb_Full_Flag_Cnt = 0;
+      BatInfo.Usb_Led_Twinkle_Cnt = 0;
+      BatInfo.Bat_ChargeIc_Up_Cnt = 0;
+      BatInfo.Bat_Charge_Up_Cnt = 0;
+      BatInfo.Bat_Charge_Error_Up_Cnt = 0;
+      BatInfo.Bat_Leve_Cnt = 0;
+      Disp_Usb_Out;
+      BatInfo.Ovp_En = 0;
+    }
+  }
+  else
+  {
+    ScanInfo.UsbOut_Delay_Cnt = 0;
+  }
+}
+
+__STATIC_INLINE void Usb_Scan_WhenDisconnected(void)
+{
+  if(BatInfo.Usb_Ad_Volt >= PORTSCAN_USB_PRESENT_MV)
+  {
+    if(ScanInfo.UsbIn_Delay_Cnt < PORTSCAN_USB_DEBOUNCE_TICKS)
+    {
+      ScanInfo.UsbIn_Delay_Cnt++;
+      SysInfo.Sleep_Time = 30;
+    }
+    else
+    {
+      ScanInfo.UsbIn_Delay_Cnt = 0;
+      ScanInfo.Usb_En = 1;
+      SET_USBIN;
+      BatInfo.Usb_Full_Flag = 0;
+      BatInfo.Usb_Full_Flag_Cnt = 0;
+      BatInfo.Usb_Led_Twinkle_Cnt = 0;
+      BatInfo.Ovp_En = 0;
+      BatInfo.Bat_ChargeIc_Up_Cnt = 0;
+      BatInfo.Bat_Charge_Up_Cnt = 0;
+      BatInfo.Bat_Charge_Error_Up_Cnt = 0;
+      BatInfo.Bat_Leve_Cnt = 0;
+      BatInfo.Charge_Disp_Flg = 1;
+    }
+  }
+  else
+  {
+    ScanInfo.UsbIn_Delay_Cnt = 0;
+  }
+}
+
+__STATIC_INLINE void Usb_Scan(void)
+{
+  Get_Usb_Ad();
+
+  if(ScanInfo.Usb_En)
+  {
+    Usb_Scan_WhenConnected();
+  }
+  else
+  {
+    Usb_Scan_WhenDisconnected();
+  }
+}
+
 
 
 
@@ -283,63 +361,7 @@ void  Port_Scan(void)
 		}
 
 
-#if 1
-     Get_Usb_Ad();
-#endif		 
-		 
-    if(ScanInfo.Usb_En)
-		{    
-			#if 1
-		    if(BatInfo.Usb_Ad_Volt < 500)
-			#else
-        if(!USB_IO)
-      #endif				
-				{   
-					  if(ScanInfo.UsbOut_Delay_Cnt < 10){ScanInfo.UsbOut_Delay_Cnt++;}
-						else
-						{ 	
-							ScanInfo.UsbOut_Delay_Cnt = 0;
-							ScanInfo.Usb_En = 0;
-							CLR_USBIN;
-						  BatInfo.Usb_Full_Flag = 0;
-							BatInfo.Usb_Full_Flag_Cnt = 0;
-						  BatInfo.Usb_Led_Twinkle_Cnt = 0;		
-							BatInfo.Bat_ChargeIc_Up_Cnt = 0;
-					    BatInfo.Bat_Charge_Up_Cnt = 0;
-							BatInfo.Bat_Charge_Error_Up_Cnt = 0;
-							BatInfo.Bat_Leve_Cnt = 0;
-							Disp_Usb_Out;
-					    BatInfo.Ovp_En = 0;
-						}
-				}else{ScanInfo.UsbOut_Delay_Cnt = 0;}
-		}
-		else
-		{
-		   #if 1
-		    if(BatInfo.Usb_Ad_Volt >= 500)
-			#else
-        if(USB_IO)
-      #endif
-			 {
-			   if(ScanInfo.UsbIn_Delay_Cnt < 10){ScanInfo.UsbIn_Delay_Cnt++;SysInfo.Sleep_Time = 30;}
-				 else
-				 {
-					  ScanInfo.UsbIn_Delay_Cnt = 0; 
-					  ScanInfo.Usb_En = 1; 
-				    SET_USBIN;
-				    BatInfo.Usb_Full_Flag = 0;
-					  BatInfo.Usb_Full_Flag_Cnt = 0;
-					  BatInfo.Usb_Led_Twinkle_Cnt = 0;	
-					  BatInfo.Ovp_En = 0;
-					  BatInfo.Bat_ChargeIc_Up_Cnt = 0;
-					  BatInfo.Bat_Charge_Up_Cnt = 0;
-					  BatInfo.Bat_Charge_Error_Up_Cnt = 0;
-					  BatInfo.Bat_Leve_Cnt = 0;
-						BatInfo.Charge_Disp_Flg = 1;
-				 }
-			 }
-			 else{ScanInfo.UsbIn_Delay_Cnt = 0;}
-		}
+    Usb_Scan();
 }
 
 

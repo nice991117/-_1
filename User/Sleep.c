@@ -3,12 +3,12 @@
 #include "ms32c001_ll_bus.h"
 
 u8 Sleep_Error;
-u8 Wake_Interrupt_Flag= 0;
+volatile u8 Wake_Interrupt_Flag= 0;
 
 
 u16   Atuo_Poweroff_Time;
 
-uint8_t   Weak_Atuo_Flag;
+volatile uint8_t   Weak_Atuo_Flag;
 
 
 	//PA3  PA6  PA0
@@ -29,7 +29,7 @@ void   Chrg_Weak_Init(void)
   /* Choose input mode */
   GPIO_InitStruct.Mode = LL_GPIO_MODE_INPUT;
   /* Choose pull up */
-  GPIO_InitStruct.Pull = LL_GPIO_PULL_UP;    //“˝Ω≈œ¬¿≠
+  GPIO_InitStruct.Pull = LL_GPIO_PULL_UP;    //ÂºïËÑö‰∏ãÊãâ
   /* Initialze GPIOC */
   LL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
@@ -44,7 +44,7 @@ void   Chrg_Weak_Init(void)
   /* Interrupt Mode */
   EXTI_InitStruct.Mode = LL_EXTI_MODE_IT;
   /* Trigger Falling Mode */
-  EXTI_InitStruct.Trigger = LL_EXTI_TRIGGER_RISING_FALLING; //…œ…˝—ÿ¥•∑¢
+  EXTI_InitStruct.Trigger = LL_EXTI_TRIGGER_RISING_FALLING; //‰∏äÂçáÊ≤øËß¶Âèë
   /* Initialize the EXTI registers according to the specified parameters in EXTI_InitStruct */
   LL_EXTI_Init(&EXTI_InitStruct);
 
@@ -107,7 +107,7 @@ void   Mic_Weak_Init(void)
   /* Choose input mode */
   GPIO_InitStruct.Mode = LL_GPIO_MODE_INPUT;
   /* Choose pull up */
-  GPIO_InitStruct.Pull = LL_GPIO_PULL_DOWN;    //“˝Ω≈œ¬¿≠
+  GPIO_InitStruct.Pull = LL_GPIO_PULL_DOWN;    //ÂºïËÑö‰∏ãÊãâ
   /* Initialze GPIOC */
   LL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
@@ -122,7 +122,7 @@ void   Mic_Weak_Init(void)
   /* Interrupt Mode */
   EXTI_InitStruct.Mode = LL_EXTI_MODE_IT;
   /* Trigger Falling Mode */
-  EXTI_InitStruct.Trigger = LL_EXTI_TRIGGER_RISING; //…œ…˝—ÿ¥•∑¢
+  EXTI_InitStruct.Trigger = LL_EXTI_TRIGGER_RISING; //‰∏äÂçáÊ≤øËß¶Âèë
   /* Initialize the EXTI registers according to the specified parameters in EXTI_InitStruct */
   LL_EXTI_Init(&EXTI_InitStruct);
 
@@ -147,7 +147,7 @@ void   KEY_Weak_Init(void)
   /* Choose input mode */
   GPIO_InitStruct.Mode = LL_GPIO_MODE_INPUT;
   /* Choose pull up */
-  GPIO_InitStruct.Pull = LL_GPIO_PULL_UP;    //“˝Ω≈œ¬¿≠
+  GPIO_InitStruct.Pull = LL_GPIO_PULL_UP;    //ÂºïËÑö‰∏ãÊãâ
   /* Initialze GPIOC */
   LL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
@@ -162,7 +162,7 @@ void   KEY_Weak_Init(void)
   /* Interrupt Mode */
   EXTI_InitStruct.Mode = LL_EXTI_MODE_IT;
   /* Trigger Falling Mode */
-  EXTI_InitStruct.Trigger = LL_EXTI_TRIGGER_RISING_FALLING; //…œ…˝—ÿ¥•∑¢
+  EXTI_InitStruct.Trigger = LL_EXTI_TRIGGER_RISING_FALLING; //‰∏äÂçáÊ≤øËß¶Âèë
   /* Initialize the EXTI registers according to the specified parameters in EXTI_InitStruct */
   LL_EXTI_Init(&EXTI_InitStruct);
 
@@ -185,7 +185,7 @@ void   Swc_Weak_Init(void)
   /* Choose input mode */
   GPIO_InitStruct.Mode = LL_GPIO_MODE_INPUT;
   /* Choose pull up */
-  GPIO_InitStruct.Pull = LL_GPIO_PULL_NO;    //“˝Ω≈œ¬¿≠
+  GPIO_InitStruct.Pull = LL_GPIO_PULL_NO;    //ÂºïËÑö‰∏ãÊãâ
   /* Initialze GPIOC */
   LL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
@@ -200,7 +200,7 @@ void   Swc_Weak_Init(void)
   /* Interrupt Mode */
   EXTI_InitStruct.Mode = LL_EXTI_MODE_IT;
   /* Trigger Falling Mode */
-  EXTI_InitStruct.Trigger = LL_EXTI_TRIGGER_RISING_FALLING; //…œ…˝—ÿ¥•∑¢
+  EXTI_InitStruct.Trigger = LL_EXTI_TRIGGER_RISING_FALLING; //‰∏äÂçáÊ≤øËß¶Âèë
   /* Initialize the EXTI registers according to the specified parameters in EXTI_InitStruct */
   LL_EXTI_Init(&EXTI_InitStruct);
 
@@ -218,7 +218,7 @@ void   Swc_Weak_Init(void)
 
 void   Sleep_Gpio(void)
 {
-    LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_ALL);//ø™∆Ù  GPIO ABC»´≤ø ±÷”
+    LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_ALL);//ÂºÄÂêØ  GPIO ABCÂÖ®ÈÉ®Êó∂Èíü
 //PC1  
 	   LL_GPIO_ResetOutputPin(GPIOC,LL_GPIO_PIN_1);             
 	   LL_GPIO_SetPinPull(GPIOC,LL_GPIO_PIN_1,LL_GPIO_PULL_DOWN);
@@ -349,9 +349,9 @@ void   Sleep_Gpio(void)
 }
 
 /**
-  * @brief  Ω¯»ÎSTOPƒ£ Ω
-  * @param  Œﬁ
-  * @retval Œﬁ
+  * @brief  ËøõÂÖ•STOPÊ®°Âºè
+  * @param  Êó†
+  * @retval Êó†
   */
 void APP_EnterStop(void)
 {
@@ -403,7 +403,7 @@ void enter_stop(void)
 		usb_ad_bit_temp = 0;;
 	}
 	adc_disable();
-	LL_IWDG_ReloadCounter(IWDG);	//Œππ∑
+	LL_IWDG_ReloadCounter(IWDG);	//ÂñÇÁãó
 	
 	Sleep_Gpio();
 
@@ -433,7 +433,7 @@ void enter_stop(void)
 	    APP_ConfigLptim();
 	    LL_LPTIM_ClearFLAG_ARRM(LPTIM);
 		
-		  APP_EnterStop();                                //Ω¯»ÎSTOPƒ£ Ω
+		  APP_EnterStop();                                //ËøõÂÖ•STOPÊ®°Âºè
 	    LL_LPTIM_ClearFLAG_ARRM(LPTIM);
 	    LL_IWDG_ReloadCounter(IWDG);
 		  LL_LPM_EnableSleep();
@@ -473,7 +473,7 @@ void enter_stop(void)
 		
 	LL_IWDG_ReloadCounter(IWDG);
 	LL_LPTIM_ClearFLAG_ARRM(LPTIM);
-	LL_LPTIM_Disable(LPTIM);	//Ω˚”√ LPTIM	
+	LL_LPTIM_Disable(LPTIM);	//Á¶ÅÁî® LPTIM	
 	
 	
 	LL_EXTI_DisableFallingTrig(LL_EXTI_LINE_0); 	
@@ -492,18 +492,18 @@ void enter_stop(void)
 
 	
 
-	// ø™∆Ù∂® ±∆˜ ±÷”
+	// ÂºÄÂêØÂÆöÊó∂Âô®Êó∂Èíü
 	LL_APB1_GRP2_EnableClock(RCC_APBENR2_TIM1EN);
 	LL_APB1_GRP2_EnableClock(RCC_APBENR2_TIM14EN);
 
-	// ø™∆Ù∂® ±∆˜÷–∂œ
+	// ÂºÄÂêØÂÆöÊó∂Âô®‰∏≠Êñ≠
   LL_TIM_ClearFlag_UPDATE(TIM1);
   LL_TIM_EnableIT_UPDATE(TIM1);
 
   LL_TIM_ClearFlag_UPDATE(TIM14);
   LL_TIM_EnableIT_UPDATE(TIM14);
 
-	//  πƒ‹∂® ±∆˜
+	// ‰ΩøËÉΩÂÆöÊó∂Âô®
 	LL_TIM_EnableCounter(TIM1);
 	LL_TIM_EnableCounter(TIM14);
 	

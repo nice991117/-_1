@@ -11,8 +11,8 @@
 
 #define     OUT_RMS_EN                  0
 
-extern u8   R3_Ms;
-extern u8   Out_Mode;//1:×ó¿ÚÎ¶  2£ºÓÒ¿ÚÎ¶ 3£ºË«¿ÚÎ¶
+extern volatile u8   R3_Ms;
+extern u8   Out_Mode;//1:å·¦å£å‘³  2ï¼šå³å£å‘³ 3ï¼šåŒå£å‘³
 extern u8   Need_Change_Flag;
 extern uint8_t Out_Led_Disp_En ;
 
@@ -40,9 +40,9 @@ typedef  struct
   uint8_t   R_Mos1_Time;
   uint8_t   R_Mos2_Time;	
   
-	uint8_t   Preath_Lm;//Ô¤ÈÈÅÜÂí·½Ïò
-	uint8_t   Preath_Paoma_Time;//Ô¤ÈÈÅÜÂíÊ±¼ä
-	uint8_t   Preath_Paoma_Cnt; //Ô¤ÈÈÅÜÂí´ÎÊı
+	uint8_t   Preath_Lm;//é¢„çƒ­è·‘é©¬æ–¹å‘
+	uint8_t   Preath_Paoma_Time;//é¢„çƒ­è·‘é©¬æ—¶é—´
+	uint8_t   Preath_Paoma_Cnt; //é¢„çƒ­è·‘é©¬æ¬¡æ•°
 	
 	uint8_t   Puff_Record_Flag;
 }OutInfoTypedef;
@@ -50,7 +50,7 @@ typedef  struct
 
 
 
-extern  OutInfoTypedef    OutInfo;
+extern volatile OutInfoTypedef    OutInfo;
 void    Get_Oil_Map(void);
 void    Out_Deal(void);
 void    Short(void);

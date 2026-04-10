@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Keil Build",
+      "type": "shell",
+      "command": "C:\\Keil_v5\\UV4\\UV4.exe",
+      "args": [
+        "-b",
+        "${workspaceFolder}\\MDK-ARM\\Project.uvprojx",
+        "-t",
+        "Project"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Keil Rebuild",
+      "type": "shell",
+      "command": "C:\\Keil_v5\\UV4\\UV4.exe",
+      "args": [
+        "-r",
+        "${workspaceFolder}\\MDK-ARM\\Project.uvprojx",
+        "-t",
+        "Project"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

@@ -7,6 +7,7 @@
     "system_ms32c0xx.h": "c",
     "compare": "c",
     "main.h": "c",
-    "core_cm0plus.h": "c"
+    "core_cm0plus.h": "c",
+    "ms32c001xx_ll_start_kit.h": "c"
   }
 }

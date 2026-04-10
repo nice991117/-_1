@@ -18,8 +18,8 @@
 
 void   Sleep(void);
 
-extern u8 Wake_Interrupt_Flag;
-extern uint8_t   Weak_Atuo_Flag;
+extern volatile u8 Wake_Interrupt_Flag;
+extern volatile uint8_t   Weak_Atuo_Flag;
 
 
 

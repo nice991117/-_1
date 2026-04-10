@@ -1,6 +1,6 @@
 #include "user.h"
 
-// µç³ØµçÑ¹ãĞÖµ±í£¨Ê¾ÀıÖµ£¬Ğè¸ù¾İÊµ¼ÊĞ£×¼£©
+// ç”µæ± ç”µå‹é˜ˆå€¼è¡¨ï¼ˆç¤ºä¾‹å€¼ï¼Œéœ€æ ¹æ®å®é™…æ ¡å‡†ï¼‰
 static const u16 bat_thresholds[] = {
    3300,3350,3400,3430,3443,3454,3465,3474,3484,3492,
    3500,3508,3517,3525,3533,3540,3549,3557,3567,3575,
@@ -58,6 +58,11 @@ void     BatVoltage(void)
 #else
 
   BatInfo.adc_value= GetADCValue(BAT_CHANNEL);//sample vfent
+  if(BatInfo.adc_value == 0)
+  {
+    BatInfo.Bat_Volt = 0;
+    return;
+  }
   BatInfo.Bat_Volt =  (u32)BatInfo.test_value_1v2*4096ul/BatInfo.adc_value;
 
 #endif	
@@ -98,7 +103,7 @@ void Get_Power_Rest_BatLeve(void)
     if(BatInfo.Bat_Volt <= 3300)
     {
       BatInfo.Bat_Leve_Last = 0;
-    }/* ±ß½ç±£»¤ */
+    }/* è¾¹ç•Œä¿æŠ¤ */
     else if(BatInfo.Bat_Volt >= 4100)
     {
       BatInfo.Bat_Leve_Last = 99;

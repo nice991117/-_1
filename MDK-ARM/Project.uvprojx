@@ -404,6 +404,41 @@
               <FilePath>..\Src\main.c</FilePath>
             </File>
             <File>
+              <FileName>boot_data.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Src\boot_data.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_foreground.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Src\app_foreground.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_hw.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Src\app_hw.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_startup.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Src\app_startup.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_state.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Src\app_state.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_tasks.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Src\app_tasks.c</FilePath>
+            </File>
+            <File>
+              <FileName>app.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Src\app.c</FilePath>
+            </File>
+            <File>
               <FileName>ms32c001_it.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Src\ms32c001_it.c</FilePath>

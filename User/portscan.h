@@ -45,7 +45,7 @@ typedef struct
 
 
 
-extern    ScanInfoTypedef  ScanInfo;
+extern volatile ScanInfoTypedef  ScanInfo;
 
 
 

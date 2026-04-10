@@ -46,7 +46,7 @@
 
 
 /**********************************************************************************************************************************************************************************************/
-//PA口电平低
+//PA鍙ｇ數骞充綆
 #define          PA0_L                {  WRITE_REG(GPIOA->BRR,LL_GPIO_PIN_0);       }
 #define          PA1_L                {  WRITE_REG(GPIOA->BRR,LL_GPIO_PIN_1);       } 
 #define          PA2_L                {  WRITE_REG(GPIOA->BRR,LL_GPIO_PIN_2);       }
@@ -55,7 +55,7 @@
 #define          PA5_L                {  WRITE_REG(GPIOA->BRR,LL_GPIO_PIN_5);       }
 #define          PA6_L                {  WRITE_REG(GPIOA->BRR,LL_GPIO_PIN_6);       }
 #define          PA7_L                {  WRITE_REG(GPIOA->BRR,LL_GPIO_PIN_7);       }  
-//PB口电平低                                        
+//PB鍙ｇ數骞充綆                                        
 #define          PB0_L               {  WRITE_REG(GPIOB->BRR,LL_GPIO_PIN_0);        }
 #define          PB1_L               {  WRITE_REG(GPIOB->BRR,LL_GPIO_PIN_1);        } 
 #define          PB2_L               {  WRITE_REG(GPIOB->BRR,LL_GPIO_PIN_2);        }
@@ -64,7 +64,7 @@
 #define          PB5_L               {  WRITE_REG(GPIOB->BRR,LL_GPIO_PIN_5);        }
 #define          PB6_L               {  WRITE_REG(GPIOB->BRR,LL_GPIO_PIN_6);        }
 #define          PB7_L               {  WRITE_REG(GPIOB->BRR,LL_GPIO_PIN_7);        }
-//PC口电平低                                         
+//PC鍙ｇ數骞充綆                                         
 #define          PC0_L               {  WRITE_REG(GPIOC->BRR,LL_GPIO_PIN_0);       }
 #define          PC1_L               {  WRITE_REG(GPIOC->BRR,LL_GPIO_PIN_1);       } 
 #define          PC2_L               {  WRITE_REG(GPIOC->BRR,LL_GPIO_PIN_2);       }
@@ -75,7 +75,7 @@
 #define          PC7_L               {  WRITE_REG(GPIOC->BRR,LL_GPIO_PIN_7);       }
 
 
-//PA口电平高
+//PA鍙ｇ數骞抽珮
 #define          PA0_H                {  WRITE_REG(GPIOA->BSRR,LL_GPIO_PIN_0);       }
 #define          PA1_H                {  WRITE_REG(GPIOA->BSRR,LL_GPIO_PIN_1);       } 
 #define          PA2_H                {  WRITE_REG(GPIOA->BSRR,LL_GPIO_PIN_2);       }
@@ -84,7 +84,7 @@
 #define          PA5_H                {  WRITE_REG(GPIOA->BSRR,LL_GPIO_PIN_5);       }
 #define          PA6_H                {  WRITE_REG(GPIOA->BSRR,LL_GPIO_PIN_6);       }
 #define          PA7_H                {  WRITE_REG(GPIOA->BSRR,LL_GPIO_PIN_7);       }  
-//PB口电平高                                        
+//PB鍙ｇ數骞抽珮                                        
 #define          PB0_H                {  WRITE_REG(GPIOB->BSRR,LL_GPIO_PIN_0);        }
 #define          PB1_H                {  WRITE_REG(GPIOB->BSRR,LL_GPIO_PIN_1);        } 
 #define          PB2_H                {  WRITE_REG(GPIOB->BSRR,LL_GPIO_PIN_2);        }
@@ -93,7 +93,7 @@
 #define          PB5_H                {  WRITE_REG(GPIOB->BSRR,LL_GPIO_PIN_5);        }
 #define          PB6_H                {  WRITE_REG(GPIOB->BSRR,LL_GPIO_PIN_6);        }
 #define          PB7_H                {  WRITE_REG(GPIOB->BSRR,LL_GPIO_PIN_7);        }
-//PC口电平高                                         
+//PC鍙ｇ數骞抽珮                                         
 #define          PC0_H               {  WRITE_REG(GPIOC->BSRR,LL_GPIO_PIN_0);       }
 #define          PC1_H               {  WRITE_REG(GPIOC->BSRR,LL_GPIO_PIN_1);       } 
 #define          PC2_H               {  WRITE_REG(GPIOC->BSRR,LL_GPIO_PIN_2);       }
@@ -104,12 +104,12 @@
 #define          PC7_H               {  WRITE_REG(GPIOC->BSRR,LL_GPIO_PIN_7);       }
 
 
-/*****************************************************************************************MODER IO模式寄存器***************************************************************************************************************/ 
+/*****************************************************************************************MODER IO妯″紡瀵勫瓨鍣?**************************************************************************************************************/ 
 
-//00 输入  
-//01 输出
-//10 复用
-//11 模拟
+//00 杈撳叆  
+//01 杈撳嚭
+//10 澶嶇敤
+//11 妯℃嫙
 
 #define    PA0_OUT       GPIOA->MODER |= 0X00000001;
 #define    PA1_OUT       GPIOA->MODER |= 0X00000004; 
@@ -201,30 +201,30 @@
 #define   PIN2_H 		PA0_H; PA0_OUT;
 #define   PIN1_H 		PA1_H; PA1_OUT;
 
-//-------------------------- 运行事件枚举 -----------------------------------------
+//-------------------------- 杩愯浜嬩欢鏋氫妇 -----------------------------------------
 #if 1
 typedef enum{
-    Idle=0,         //空闲
-	  PowerOnFast,    //上电搞一下 
-    PowerOnReset, 	//上电
-    PowerOff,     	//关机
-    PowerOn,      	//开机	
-	  HeatShort,			//短路
-    LowVol,       	//低电
-    LowRes,       	//低阻
-    HighRes,      	//高阻或开路
-    OverTime,     	//超时    
-    UsbIn,          //USB接入
-    UsbOut,     	  //USB拔掉
-    RL_In,          //接入负载
-    RL_Out,         //移除负载
-  	SmokStop,       //吸烟结束
+    Idle=0,         //绌洪棽
+	  PowerOnFast,    //涓婄數鎼炰竴涓?
+    PowerOnReset, 	//涓婄數
+    PowerOff,     	//鍏虫満
+    PowerOn,      	//寮€鏈?
+	  HeatShort,			//鐭矾
+    LowVol,       	//浣庣數
+    LowRes,       	//浣庨樆
+    HighRes,      	//楂橀樆鎴栧紑璺?
+    OverTime,     	//瓒呮椂    
+    UsbIn,          //USB鎺ュ叆
+    UsbOut,     	  //USB鎷旀帀
+    RL_In,          //鎺ュ叆璐熻浇
+    RL_Out,         //绉婚櫎璐熻浇
+  	SmokStop,       //鍚哥儫缁撴潫
 	  PreheatStop,
-    VoutGearSet,    //档位
+    VoutGearSet,    //妗ｄ綅
 	  Dis_Bat,
 	  Dis_Ovp,
 	  Dis_Start,
-	  Dis_Smok,      //吸烟
+	  Dis_Smok,      //鍚哥儫
 		Dis_Noheat,   
 }EmRunEvent;
 #endif
@@ -234,10 +234,10 @@ typedef enum{
 typedef   struct 
 {
 	uint8_t   No_Disp_En;
-	uint8_t   No_Disp_State;//这玩意置位的时候不能进中断扫描显示
+	uint8_t   No_Disp_State;//杩欑帺鎰忕疆浣嶇殑鏃跺€欎笉鑳借繘涓柇鎵弿鏄剧ず
 	uint8_t   Disp_EN;
   uint8_t   Disp_Breath_En;
-	uint8_t   Disp_Dis;   //关闭显示  为了采集时候保证AD值是对的
+	uint8_t   Disp_Dis;   //鍏抽棴鏄剧ず  涓轰簡閲囬泦鏃跺€欎繚璇丄D鍊兼槸瀵圭殑
 	uint8_t   Disp_offset;
   uint8_t   sys_led_display_isr_cnt;
   uint8_t   sys_Display_Cnt;
@@ -254,8 +254,8 @@ typedef   struct
   uint32_t   Disp_Data_1;
 	uint32_t   Disp_Out_Data;
 	uint32_t   Disp_OutGear_Data;
-	uint8_t    Disp_Warning_En;  //亮灯警告使能
-	uint8_t    Disp_Error_En;    //显示报警使能
+	uint8_t    Disp_Warning_En;  //浜伅璀﹀憡浣胯兘
+	uint8_t    Disp_Error_En;    //鏄剧ず鎶ヨ浣胯兘
 	
 	uint32_t   Disp_Oil_Data;
 	uint32_t   Disp_Usb_Data;
@@ -265,7 +265,7 @@ typedef   struct
 	uint8_t    Breath_Cycle;
 	uint8_t    Breath_Duty;
 	uint8_t    Breath_LM;
-	uint8_t    Breath_Const;//常亮时间
+	uint8_t    Breath_Const;//甯镐寒鏃堕棿
 	uint8_t    Breath_Num;
 	
 	uint32_t   Breath_Data;
@@ -276,7 +276,7 @@ typedef   struct
 	uint8_t    Breath1_Cycle;
 	uint8_t    Breath1_Duty;
 	uint16_t    Breath1_LM;
-	uint16_t    Breath1_Const;//常亮时间
+	uint16_t    Breath1_Const;//甯镐寒鏃堕棿
 	uint8_t    Breath1_Num;
 	
 	uint32_t   Breath1_Data;
@@ -317,8 +317,8 @@ enum
 
 
 
-extern Dispinfotypedef    Dispinfo;
-extern Ledinfotypedef     Ledinfo;
+extern volatile Dispinfotypedef    Dispinfo;
+extern volatile Ledinfotypedef     Ledinfo;
 
 
 
@@ -346,13 +346,13 @@ void   Get_OutGear_Data(void);
 void   IIC_Send_Deal(void);
 
 void   Lcd_Data_Conversion(void);
-//全亮
+//鍏ㄤ寒
 #define     DISP_ALL                    0XFFFFFFFFul
 
-//闪电
+//闂數
 #define     DISP_LIGHT_LOG              c_bit_9
 
-//百分号
+//鐧惧垎鍙?
 #define     DISP_PERCENT_LOGO           c_bit_16
 
 //LOGO
@@ -372,47 +372,47 @@ extern const u32   Battery_Level[];
 
 
 
-//上电空闲状态
+//涓婄數绌洪棽鐘舵€?
 #define    Disp_Power_Fast         { Dispinfo.Disp_Task = PowerOnFast;  Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}
 
-//上电 
+//涓婄數 
 #define    Disp_Power_Rest         { Dispinfo.Disp_Task = PowerOnReset;  Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}
-//低电
+//浣庣數
 #define    Disp_Bat_Low            { Dispinfo.Disp_Task = LowVol;        Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}  
-//空载
+//绌鸿浇
 #define    Disp_No_Heat            { Dispinfo.Disp_Task = HighRes;       Dispinfo.Disp_Warning_En = 1;   OutOffDeal(); }
-//低阻
+//浣庨樆
 #define    Disp_Low_Heat           { Dispinfo.Disp_Task = LowRes;        Dispinfo.Disp_Warning_En = 1;   OutOffDeal(); }
 
-//超时
+//瓒呮椂
 #define    Disp_SmokOver           { Dispinfo.Disp_Task = OverTime;      Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}    
 
-//OVP保护
+//OVP淇濇姢
 #define    Disp_Ovp_EN             { Dispinfo.Disp_Task = Dis_Ovp;       Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}    
 
-//USB接入
+//USB鎺ュ叆
 #define    Disp_Usb_In             { Dispinfo.Disp_Task = UsbIn;         Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}    
 
-//USB拔出
+//USB鎷斿嚭
 #define    Disp_Usb_Out            { Dispinfo.Disp_Task = UsbOut;        Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}    
 
-//换挡
+//鎹㈡尅
 #define    Disp_Gear               { Dispinfo.Disp_Task = VoutGearSet;   Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}   
 
-//吸烟结束
+//鍚哥儫缁撴潫
 #define    Disp_Smok_Stop          { Dispinfo.Disp_Task = SmokStop;      Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}   
 
 #define    Disp_PreheatOver        { Dispinfo.Disp_Task = PreheatStop;   Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}   
-//当前状态查看
+//褰撳墠鐘舵€佹煡鐪?
 #define    Disp_NowStar_Data       { Dispinfo.Disp_Task = Dis_Start;     Dispinfo.Disp_Warning_En = 1;   OutOffDeal();} 
 
-//开机
+//寮€鏈?
 #define    Disp_HEAT_IN_Even       { Dispinfo.Disp_Task = RL_In;       Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}   
-//关机
+//鍏虫満
 #define    Disp_HEAT_OUT_Even      { Dispinfo.Disp_Task = RL_Out;      Dispinfo.Disp_Warning_En = 1;   OutOffDeal();} //OutOffDeal();
 
 
-//吸烟
+//鍚哥儫
 #define    Disp_Smok_Even          { Dispinfo.Disp_Task = Dis_Smok;      Dispinfo.Disp_Warning_En = 1;   }   
 
 #define    Disp_NoHeat_Even       { Dispinfo.Disp_Task = Dis_Noheat;   Dispinfo.Disp_Warning_En = 1;   } 

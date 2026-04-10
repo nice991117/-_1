@@ -25,7 +25,7 @@ typedef   struct
 
 
 
-extern SysInfoTypedef  SysInfo;
+extern volatile SysInfoTypedef  SysInfo;
 
 
 void APP_SystemClockConfig(void);

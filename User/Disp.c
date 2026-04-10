@@ -1,9 +1,9 @@
 #include "user.h"
 
 
-Dispinfotypedef    Dispinfo;
+volatile Dispinfotypedef    Dispinfo;
 
-Ledinfotypedef     Ledinfo;
+volatile Ledinfotypedef     Ledinfo;
 
 #define   PREATH_PAOMA_MAX      11
 
@@ -349,7 +349,7 @@ void   Disp_Waring_Deal(void)
 				break;
 				
 				
-				case  LowRes:  //短路  口味闪烁三次
+				case  LowRes:  //鐭矾  鍙ｅ懗闂儊涓夋
 					    Dispinfo.Disp_Error_En = 1;
 				      Set_Disp_Num(3,25,50,DISP_ALL,DISP_ALL);
 
