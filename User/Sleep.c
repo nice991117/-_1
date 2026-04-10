@@ -14,208 +14,116 @@ volatile uint8_t   Weak_Atuo_Flag;
 #define SLEEP_WAKE_EXTI_LINES  (LL_EXTI_LINE_0 | LL_EXTI_LINE_1 | LL_EXTI_LINE_2 | LL_EXTI_LINE_3 | \
                                 LL_EXTI_LINE_4 | LL_EXTI_LINE_5 | LL_EXTI_LINE_6 | LL_EXTI_LINE_7)
 
-	//PA3  PA6  PA0
-		 
-
-
-	
-//CHRG	
-void   Chrg_Weak_Init(void)
+__STATIC_INLINE void Sleep_ConfigWakeInput(GPIO_TypeDef *gpio,
+                                           uint32_t gpio_clock,
+                                           uint32_t pin,
+                                           uint32_t pull,
+                                           uint32_t exti_port,
+                                           uint32_t exti_config_line,
+                                           uint32_t exti_line,
+                                           uint32_t exti_trigger,
+                                           IRQn_Type irq,
+                                           uint32_t priority)
 {
+  LL_GPIO_InitTypeDef GPIO_InitStruct = {0};
+  LL_EXTI_InitTypeDef EXTI_InitStruct = {0};
 
-     /* Enable GPIOA clock */
-  LL_IOP_GRP1_EnableClock (LL_IOP_GRP1_PERIPH_GPIOA);
+  LL_IOP_GRP1_EnableClock(gpio_clock);
 
-  LL_GPIO_InitTypeDef GPIO_InitStruct;
-  /* Choose PC1 Pin */
-  GPIO_InitStruct.Pin = LL_GPIO_PIN_7;
-  /* Choose input mode */
+  GPIO_InitStruct.Pin = pin;
   GPIO_InitStruct.Mode = LL_GPIO_MODE_INPUT;
-  /* Choose pull up */
-  GPIO_InitStruct.Pull = LL_GPIO_PULL_UP;    //引脚下拉
-  /* Initialze GPIOC */
-  LL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+  GPIO_InitStruct.Pull = pull;
+  LL_GPIO_Init(gpio, &GPIO_InitStruct);
 
-  /* Configure PA5 as the EXTI5 interrupt input */
-  LL_EXTI_SetEXTISource(LL_EXTI_CONFIG_PORTA,LL_EXTI_CONFIG_LINE7);
+  LL_EXTI_SetEXTISource(exti_port, exti_config_line);
 
-  LL_EXTI_InitTypeDef EXTI_InitStruct;
-  /* Enable EXTI6 */
-  EXTI_InitStruct.Line = LL_EXTI_LINE_7;
-
+  EXTI_InitStruct.Line = exti_line;
   EXTI_InitStruct.LineCommand = ENABLE;
-  /* Interrupt Mode */
   EXTI_InitStruct.Mode = LL_EXTI_MODE_IT;
-  /* Trigger Falling Mode */
-  EXTI_InitStruct.Trigger = LL_EXTI_TRIGGER_RISING_FALLING; //上升沿触发
-  /* Initialize the EXTI registers according to the specified parameters in EXTI_InitStruct */
+  EXTI_InitStruct.Trigger = exti_trigger;
   LL_EXTI_Init(&EXTI_InitStruct);
 
-  /* Set Interrupt Priority  */
-  NVIC_SetPriority(EXTI4_15_IRQn,0);
-  /* Enable interrupt */
-  NVIC_EnableIRQ(EXTI4_15_IRQn);
+  NVIC_SetPriority(irq, priority);
+  NVIC_EnableIRQ(irq);
+}
 
+	//PA3  PA6  PA0
+
+//CHRG
+void   Chrg_Weak_Init(void)
+{
+  Sleep_ConfigWakeInput(GPIOA,
+                        LL_IOP_GRP1_PERIPH_GPIOA,
+                        LL_GPIO_PIN_7,
+                        LL_GPIO_PULL_UP,
+                        LL_EXTI_CONFIG_PORTA,
+                        LL_EXTI_CONFIG_LINE7,
+                        LL_EXTI_LINE_7,
+                        LL_EXTI_TRIGGER_RISING_FALLING,
+                        EXTI4_15_IRQn,
+                        0);
 }	
 
 //Heat
 void   HEAT_Weak_Init(void)
 {
-     /* Enable GPIOA clock */
-  LL_IOP_GRP1_EnableClock (LL_IOP_GRP1_PERIPH_GPIOC);
-
-  LL_GPIO_InitTypeDef GPIO_InitStruct;
-  /* Choose PC1 Pin */
-  GPIO_InitStruct.Pin = LL_GPIO_PIN_0;
-  /* Choose input mode */
-  GPIO_InitStruct.Mode = LL_GPIO_MODE_INPUT;
-  /* Choose pull up */
-  GPIO_InitStruct.Pull = LL_GPIO_PULL_NO;    //
-  /* Initialze GPIOC */
-  LL_GPIO_Init(GPIOC, &GPIO_InitStruct);
-
-  /* Configure PA5 as the EXTI5 interrupt input */
-  LL_EXTI_SetEXTISource(LL_EXTI_CONFIG_PORTC,LL_EXTI_CONFIG_LINE0);
-
-  LL_EXTI_InitTypeDef EXTI_InitStruct;
-  /* Enable EXTI6 */
-  EXTI_InitStruct.Line = LL_EXTI_LINE_0;
-
-  EXTI_InitStruct.LineCommand = ENABLE;
-  /* Interrupt Mode */
-  EXTI_InitStruct.Mode = LL_EXTI_MODE_IT;
-  /* Trigger Falling Mode */
-  EXTI_InitStruct.Trigger = LL_EXTI_TRIGGER_FALLING; //
-  /* Initialize the EXTI registers according to the specified parameters in EXTI_InitStruct */
-  LL_EXTI_Init(&EXTI_InitStruct);
-
-  /* Set Interrupt Priority  */
-  NVIC_SetPriority(EXTI0_1_IRQn,0);
-  /* Enable interrupt */
-  NVIC_EnableIRQ(EXTI0_1_IRQn);
-
-
+  Sleep_ConfigWakeInput(GPIOC,
+                        LL_IOP_GRP1_PERIPH_GPIOC,
+                        LL_GPIO_PIN_0,
+                        LL_GPIO_PULL_NO,
+                        LL_EXTI_CONFIG_PORTC,
+                        LL_EXTI_CONFIG_LINE0,
+                        LL_EXTI_LINE_0,
+                        LL_EXTI_TRIGGER_FALLING,
+                        EXTI0_1_IRQn,
+                        0);
 }
 
 //MIC  PA5
 void   Mic_Weak_Init(void)
 {
-
-     /* Enable GPIOA clock */
-  LL_IOP_GRP1_EnableClock (LL_IOP_GRP1_PERIPH_GPIOA);
-
-  LL_GPIO_InitTypeDef GPIO_InitStruct;
-  /* Choose PC1 Pin */
-  GPIO_InitStruct.Pin = LL_GPIO_PIN_4;
-  /* Choose input mode */
-  GPIO_InitStruct.Mode = LL_GPIO_MODE_INPUT;
-  /* Choose pull up */
-  GPIO_InitStruct.Pull = LL_GPIO_PULL_DOWN;    //引脚下拉
-  /* Initialze GPIOC */
-  LL_GPIO_Init(GPIOA, &GPIO_InitStruct);
-
-  /* Configure PA5 as the EXTI5 interrupt input */
-  LL_EXTI_SetEXTISource(LL_EXTI_CONFIG_PORTA,LL_EXTI_CONFIG_LINE4);
-
-  LL_EXTI_InitTypeDef EXTI_InitStruct;
-  /* Enable EXTI6 */
-  EXTI_InitStruct.Line = LL_EXTI_LINE_4;
-
-  EXTI_InitStruct.LineCommand = ENABLE;
-  /* Interrupt Mode */
-  EXTI_InitStruct.Mode = LL_EXTI_MODE_IT;
-  /* Trigger Falling Mode */
-  EXTI_InitStruct.Trigger = LL_EXTI_TRIGGER_RISING; //上升沿触发
-  /* Initialize the EXTI registers according to the specified parameters in EXTI_InitStruct */
-  LL_EXTI_Init(&EXTI_InitStruct);
-
-  /* Set Interrupt Priority  */
-  NVIC_SetPriority(EXTI4_15_IRQn,0);
-  /* Enable interrupt */
-  NVIC_EnableIRQ(EXTI4_15_IRQn);
-
+  Sleep_ConfigWakeInput(GPIOA,
+                        LL_IOP_GRP1_PERIPH_GPIOA,
+                        LL_GPIO_PIN_4,
+                        LL_GPIO_PULL_DOWN,
+                        LL_EXTI_CONFIG_PORTA,
+                        LL_EXTI_CONFIG_LINE4,
+                        LL_EXTI_LINE_4,
+                        LL_EXTI_TRIGGER_RISING,
+                        EXTI4_15_IRQn,
+                        0);
 }
 
 
 //PA7 Key
 void   KEY_Weak_Init(void)
 {
-
-     /* Enable GPIOA clock */
-  LL_IOP_GRP1_EnableClock (LL_IOP_GRP1_PERIPH_GPIOB);
-
-  LL_GPIO_InitTypeDef GPIO_InitStruct;
-  /* Choose PC1 Pin */
-  GPIO_InitStruct.Pin = LL_GPIO_PIN_3;
-  /* Choose input mode */
-  GPIO_InitStruct.Mode = LL_GPIO_MODE_INPUT;
-  /* Choose pull up */
-  GPIO_InitStruct.Pull = LL_GPIO_PULL_UP;    //引脚下拉
-  /* Initialze GPIOC */
-  LL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-
-  /* Configure PA5 as the EXTI5 interrupt input */
-  LL_EXTI_SetEXTISource(LL_EXTI_CONFIG_PORTB,LL_EXTI_CONFIG_LINE3);
-
-  LL_EXTI_InitTypeDef EXTI_InitStruct;
-  /* Enable EXTI6 */
-  EXTI_InitStruct.Line = LL_EXTI_LINE_3;
-
-  EXTI_InitStruct.LineCommand = ENABLE;
-  /* Interrupt Mode */
-  EXTI_InitStruct.Mode = LL_EXTI_MODE_IT;
-  /* Trigger Falling Mode */
-  EXTI_InitStruct.Trigger = LL_EXTI_TRIGGER_RISING_FALLING; //上升沿触发
-  /* Initialize the EXTI registers according to the specified parameters in EXTI_InitStruct */
-  LL_EXTI_Init(&EXTI_InitStruct);
-
-  /* Set Interrupt Priority  */
-  NVIC_SetPriority(EXTI2_3_IRQn,0);
-  /* Enable interrupt */
-  NVIC_EnableIRQ(EXTI2_3_IRQn);
-
+  Sleep_ConfigWakeInput(GPIOB,
+                        LL_IOP_GRP1_PERIPH_GPIOB,
+                        LL_GPIO_PIN_3,
+                        LL_GPIO_PULL_UP,
+                        LL_EXTI_CONFIG_PORTB,
+                        LL_EXTI_CONFIG_LINE3,
+                        LL_EXTI_LINE_3,
+                        LL_EXTI_TRIGGER_RISING_FALLING,
+                        EXTI2_3_IRQn,
+                        0);
 }
 
 //PA2  SWC
 void   Swc_Weak_Init(void)
 {
-     /* Enable GPIOA clock */
-  LL_IOP_GRP1_EnableClock (LL_IOP_GRP1_PERIPH_GPIOA);
-
-  LL_GPIO_InitTypeDef GPIO_InitStruct;
-  /* Choose PC1 Pin */
-  GPIO_InitStruct.Pin = LL_GPIO_PIN_2;
-  /* Choose input mode */
-  GPIO_InitStruct.Mode = LL_GPIO_MODE_INPUT;
-  /* Choose pull up */
-  GPIO_InitStruct.Pull = LL_GPIO_PULL_NO;    //引脚下拉
-  /* Initialze GPIOC */
-  LL_GPIO_Init(GPIOA, &GPIO_InitStruct);
-
-  /* Configure PA5 as the EXTI5 interrupt input */
-  LL_EXTI_SetEXTISource(LL_EXTI_CONFIG_PORTA,LL_EXTI_CONFIG_LINE2);
-
-  LL_EXTI_InitTypeDef EXTI_InitStruct;
-  /* Enable EXTI6 */
-  EXTI_InitStruct.Line = LL_EXTI_LINE_2;
-
-  EXTI_InitStruct.LineCommand = ENABLE;
-  /* Interrupt Mode */
-  EXTI_InitStruct.Mode = LL_EXTI_MODE_IT;
-  /* Trigger Falling Mode */
-  EXTI_InitStruct.Trigger = LL_EXTI_TRIGGER_RISING_FALLING; //上升沿触发
-  /* Initialize the EXTI registers according to the specified parameters in EXTI_InitStruct */
-  LL_EXTI_Init(&EXTI_InitStruct);
-
-  /* Set Interrupt Priority  */
-  NVIC_SetPriority(EXTI2_3_IRQn,2);
-  /* Enable interrupt */
-  NVIC_EnableIRQ(EXTI2_3_IRQn);
-
-
-
+  Sleep_ConfigWakeInput(GPIOA,
+                        LL_IOP_GRP1_PERIPH_GPIOA,
+                        LL_GPIO_PIN_2,
+                        LL_GPIO_PULL_NO,
+                        LL_EXTI_CONFIG_PORTA,
+                        LL_EXTI_CONFIG_LINE2,
+                        LL_EXTI_LINE_2,
+                        LL_EXTI_TRIGGER_RISING_FALLING,
+                        EXTI2_3_IRQn,
+                        2);
 }
-
 
 
 
