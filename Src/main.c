@@ -4,62 +4,51 @@
 
 volatile   u8   Data_a                   __attribute__((at(0x200005F0)));
 volatile   u8   Data_b                   __attribute__((at(0x200005F1)));
-volatile   u8   Data_c                   __attribute__((at(0x200005F2)));
-volatile   u8   Bat_Leve_Dat            __attribute__((at(0x200005F3))); 
-volatile   u8   Out_Leve_Data            __attribute__((at(0x200005F4)));
-volatile   u8   Bat_Percent_Level_Buff   __attribute__((at(0x200005F5)));
+//volatile   u8   Heat_Check               __attribute__((at(0x200005F2)));
+volatile   u8   Bat_Leve             __attribute__((at(0x200005F2))); 
+volatile   u8   Out_Leve_Data            __attribute__((at(0x200005F3)));
+volatile   u8   Bat_Percent_Level_Buff   __attribute__((at(0x200005F4)));
 volatile   u32  Oil_Time_Data            __attribute__((at(0x200005F8)));
+
 
 u32 Data1_Verify;
 u32 Data2_Verify;
 u32 Data3_Verify;
 
+//u8 Heat_Short_flag;
 
-void     Set_Data(void)
+void   Set_Data(void)
 {
-
   Data_a = 0XAA;
   Data_b = 0XBB;
-  Data_c = 0XCC;
-  Bat_Leve_Dat  = BatInfo.Bat_Leve;
+  //Bat_Leve_Dat   = BatInfo.Bat_Leve;
 	Oil_Time_Data  = BatInfo.Oil_Time;
-  if(Out_Mode == 1)
-	{
-	  Out_Leve_Data  = 1;
-	}
-	else
-	{
-	  Out_Leve_Data  = 0;
-	}
+  Out_Leve_Data  = Out_Mode;
 }
 
-
-
-
-void     Clr_Data(void)
+void Clr_Data(void)
 {
 
   Data_a = 0X00;
   Data_b = 0X00;
-  Data_c = 0X00;
-
 }
-
 
 u8     Deal_Data(void)
 {
-   if(Data_a == 0XAA&&Data_b == 0XBB&&Data_c == 0XCC)
-   {  
-		     BatInfo.Bat_Leve = Bat_Leve_Dat ;
-		     OutInfo.Short_Volt = Out_Leve_Data;
-		     Out_Mode = Out_Leve_Data;
-		     BatInfo.Bat_Leve_Last = BatInfo.Bat_Leve;
-         BatInfo.Oil_Time = Oil_Time_Data;
-	       return 1;
-	 }
-	 else{return 0;  }
+  if(Data_a == 0XAA&&Data_b == 0XBB)
+  {  
+		  //BatInfo.Bat_Leve = Bat_Leve_Dat ;
+		  //OutInfo.Short_Volt = Out_Leve_Data;
+		  Out_Mode = Out_Leve_Data;
+		  BatInfo.Bat_Leve_Last = Bat_Leve;
+      BatInfo.Oil_Time = Oil_Time_Data;
+	    return 1;
+	}
+	else{return 0;  }
 
 }
+
+
 
 u8 Chrg_Cnt;
 u8 Chrg_Time;
@@ -75,18 +64,22 @@ int main(void)
   APP_SystemClockConfig();
 	Gpio_Init();
 	adc_init();
-    iwdg_init();
+  iwdg_init();
 	timer14_init();
   APP_LptimConfig();
 	Power_Rest_Scan();
 	MOS1_OFF;//MOS2_OFF;
-	if(Deal_Data()){Disp_Low_Heat;}           //短路
+	if(Deal_Data())//|| Deal_Data_1()
+	{   
+		Disp_Low_Heat;
+  }           //短路
 	else
 	{   
-		  Disp_Power_Fast;
-      BatInfo.Oil_Time = 0;
-			Out_Mode = 0;
+		Disp_Power_Fast;
+    BatInfo.Oil_Time = 0;
+	  Out_Mode = 7;
 	} 
+	
 	SET_POWERON;
 	Check_Ver12_Volt();
 	SysInfo.Power_On_Flag = 1;
@@ -114,7 +107,7 @@ int main(void)
        {
 			   SysInfo._100ms_Flag = 0;
 			   Get_Bat_Leve();
-         Sleep();
+//         Sleep();
 			 } 
 	
 	}

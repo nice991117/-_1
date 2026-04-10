@@ -55,11 +55,17 @@ extern "C" {
 #include "ms32_assert.h"
 #endif /* USE_FULL_ASSERT */
 
+extern volatile   u8   Data_a                   __attribute__((at(0x200005F0)));
+extern volatile   u8   Data_b                   __attribute__((at(0x200005F1)));
+extern volatile   u8   Bat_Leve                 __attribute__((at(0x200005F2)));
+
 /* Private includes ----------------------------------------------------------*/
 /* Private defines -----------------------------------------------------------*/
 /* Exported variables prototypes ---------------------------------------------*/
 /* Exported functions prototypes ---------------------------------------------*/
 void APP_ErrorHandler(void);
+void  Set_Data_1(void);
+void  Set_Data_2(void);
 
 #ifdef __cplusplus
 }

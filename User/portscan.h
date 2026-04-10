@@ -20,6 +20,7 @@ typedef struct
 	 u8   Key_En_Cnt;
 	 u8   Key_Dis_Cnt;
 	 u8   Key_Clear_Cnt;
+	 u16  Key_Long_Cnt;
 	
 	 u8   UsbIn_Delay_Cnt;
 	 u8   HeatIn_Delay_Cnt;
@@ -31,6 +32,7 @@ typedef struct
 	
 	 u8   Mic_En;
 	 u8   Key_En;
+	 u8   Key_Long_Flag;
 	 u8   Usb_En;
 	 u8   Heat_En;
    u8   Heat_En_2;
@@ -115,6 +117,10 @@ extern    ScanInfoTypedef  ScanInfo;
 #define   SET_POWERON                    (ScanInfo.PorsScan_Task |= 0X40)
 #define   CLR_POWEROFF                   (ScanInfo.PorsScan_Task &= 0XBF)
 #define   POWER_STATE                    (ScanInfo.PorsScan_Task &  0X40)
+
+#define   SET_HIGHTHEATFLAG              (ScanInfo.PorsScan_Task |= 0X80)
+#define   CLR_HIGHTHEATFLAG              (ScanInfo.PorsScan_Task &= 0X7F)
+#define   HIGHTHEATFLAG                  (ScanInfo.PorsScan_Task &  0X80)
 
 
 

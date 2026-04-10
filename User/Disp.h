@@ -172,12 +172,10 @@
 
 //B5  B7  C1  A6  B1  B2  B3  B4
 #if 1
-#define   SEG_ALL_IN        {  GPIOC->MODER &= 0xFFFFFFF3UL;\
-															 GPIOB->MODER &= 0xFFFF3003UL;\
-															 GPIOA->MODER &= 0xFFFFCFFFUL;\
-                               GPIOC->BRR   |= 0X02ul;\
-                               GPIOB->BRR   |= 0XBEul;\
-                               GPIOA->BRR   |= 0X40ul;       }
+#define   SEG_ALL_IN        {  GPIOB->MODER &= 0xFFFFFF33UL;\
+															 GPIOA->MODER &= 0xFFFFF000UL;\
+                               GPIOB->BRR   |= 0X35ul;\
+                               GPIOA->BRR   |= 0X0Bul;       }
 #else
 
 #define   SEG_ALL_IN        {    PC1_IN;PB1_IN;PA4_IN; PB3_IN;PB2_IN;                  }                   
@@ -185,23 +183,23 @@
 #endif                                          
 				
 
-#define   PIN8_L    PB4_L; PB4_OUT;
+//#define   PIN8_L    PB4_L; PB4_OUT;
 #define   PIN7_L 		PB5_L; PB5_OUT;
-#define   PIN6_L    PB7_L; PB7_OUT;
-#define   PIN5_L 		PC1_L; PC1_OUT;
-#define   PIN4_L 		PA6_L; PA6_OUT;
-#define   PIN3_L 		PB1_L; PB1_OUT;
-#define   PIN2_L 		PB2_L; PB2_OUT;
-#define   PIN1_L 		PB3_L; PB3_OUT;
+#define   PIN6_L    PA3_L; PA3_OUT;
+#define   PIN5_L 		PB4_L; PB4_OUT;
+#define   PIN4_L 		PB0_L; PB0_OUT;
+#define   PIN3_L 		PB2_L; PB2_OUT;
+#define   PIN2_L 		PA0_L; PA0_OUT;
+#define   PIN1_L 		PA1_L; PA1_OUT;
 
-#define   PIN8_H    PB4_H; PB4_OUT;
+//#define   PIN8_H    PB4_H; PB4_OUT;
 #define   PIN7_H 		PB5_H; PB5_OUT;
-#define   PIN6_H    PB7_H; PB7_OUT;
-#define   PIN5_H 		PC1_H; PC1_OUT;
-#define   PIN4_H 		PA6_H; PA6_OUT;
-#define   PIN3_H 		PB1_H; PB1_OUT;
-#define   PIN2_H 		PB2_H; PB2_OUT;
-#define   PIN1_H 		PB3_H; PB3_OUT;
+#define   PIN6_H    PA3_H; PA3_OUT;
+#define   PIN5_H 		PB4_H; PB4_OUT;
+#define   PIN4_H 		PB0_H; PB0_OUT;
+#define   PIN3_H 		PB2_H; PB2_OUT;
+#define   PIN2_H 		PA0_H; PA0_OUT;
+#define   PIN1_H 		PA1_H; PA1_OUT;
 
 //-------------------------- 运行事件枚举 -----------------------------------------
 #if 1
@@ -227,7 +225,7 @@ typedef enum{
 	  Dis_Ovp,
 	  Dis_Start,
 	  Dis_Smok,      //吸烟
-		Dis_Preheat,   //预热
+		Dis_Noheat,   
 }EmRunEvent;
 #endif
 
@@ -235,6 +233,7 @@ typedef enum{
 
 typedef   struct 
 {
+	uint8_t   No_Disp_En;
 	uint8_t   No_Disp_State;//这玩意置位的时候不能进中断扫描显示
 	uint8_t   Disp_EN;
   uint8_t   Disp_Breath_En;
@@ -252,6 +251,7 @@ typedef   struct
 	uint16_t   Disp_Low_Time;
 	uint16_t   Disp_High_Time;
 	uint32_t   Disp_Data;
+  uint32_t   Disp_Data_1;
 	uint32_t   Disp_Out_Data;
 	uint32_t   Disp_OutGear_Data;
 	uint8_t    Disp_Warning_En;  //亮灯警告使能
@@ -322,7 +322,7 @@ extern Ledinfotypedef     Ledinfo;
 
 
 
-void  Set_Disp_Num(uint8_t num,uint16_t low,uint16_t hig,uint32_t map);
+void  Set_Disp_Num(uint8_t num,uint16_t low,uint16_t hig,uint32_t map,uint32_t map_1);
 //void  Set_Breath_Led_Num(uint8_t num,uint8_t lm,uint8_t count,uint8_t map);
 void   Set_Breath_Num(uint8_t num,uint8_t lm,uint8_t cnt,uint16_t dat);
 void   Breath_Deal(void);
@@ -350,25 +350,25 @@ void   Lcd_Data_Conversion(void);
 #define     DISP_ALL                    0XFFFFFFFFul
 
 //闪电
-#define     DISP_LIGHT_LOG              c_bit_15
+#define     DISP_LIGHT_LOG              c_bit_9
 
 //百分号
 #define     DISP_PERCENT_LOGO           c_bit_16
 
 //LOGO
-#define     DISP_UI_LOG                c_bit_17|c_bit_18|c_bit_22|c_bit_19|c_bit_23|c_bit_20|c_bit_21|c_bit_24|c_bit_25|c_bit_26|c_bit_27|c_bit_28
+#define     DISP_UI_LOG                 c_bit_12
 
 
 #define     DISP_ECO_LOG                c_bit_29
 
-#define     DISP_BOOST_LOG              c_bit_14
+#define     DISP_W_LOG                  c_bit_10
 
 
 extern const u32   Smoke_Paoma_1_List[];
 extern const u32   Smoke_Paoma_List[];
 extern const u32   Oil_Paoma_List[];
 extern const u32   Oil_Paoma_1_List[];
-
+extern const u32   Battery_Level[];
 
 
 
@@ -378,11 +378,11 @@ extern const u32   Oil_Paoma_1_List[];
 //上电 
 #define    Disp_Power_Rest         { Dispinfo.Disp_Task = PowerOnReset;  Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}
 //低电
-#define    Disp_Bat_Low            { Dispinfo.Disp_Task = LowVol;        Dispinfo.Disp_Warning_En = 1;   OutOffDeal();BatInfo.Bat_Leve = 0;BatInfo.Bat_Leve_Last = BatInfo.Bat_Leve;}  
+#define    Disp_Bat_Low            { Dispinfo.Disp_Task = LowVol;        Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}  
 //空载
 #define    Disp_No_Heat            { Dispinfo.Disp_Task = HighRes;       Dispinfo.Disp_Warning_En = 1;   OutOffDeal(); }
 //低阻
-#define    Disp_Low_Heat           { Dispinfo.Disp_Task = LowRes;       Dispinfo.Disp_Warning_En = 1;   OutOffDeal(); }
+#define    Disp_Low_Heat           { Dispinfo.Disp_Task = LowRes;        Dispinfo.Disp_Warning_En = 1;   OutOffDeal(); }
 
 //超时
 #define    Disp_SmokOver           { Dispinfo.Disp_Task = OverTime;      Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}    
@@ -407,15 +407,15 @@ extern const u32   Oil_Paoma_1_List[];
 #define    Disp_NowStar_Data       { Dispinfo.Disp_Task = Dis_Start;     Dispinfo.Disp_Warning_En = 1;   OutOffDeal();} 
 
 //开机
-#define    Disp_Poweron_Even       { Dispinfo.Disp_Task = PowerOn;       Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}   
+#define    Disp_HEAT_IN_Even       { Dispinfo.Disp_Task = RL_In;       Dispinfo.Disp_Warning_En = 1;   OutOffDeal();}   
 //关机
-#define    Disp_Poweroff_Even      { Dispinfo.Disp_Task = PowerOff;      Dispinfo.Disp_Warning_En = 1;   } //OutOffDeal();
+#define    Disp_HEAT_OUT_Even      { Dispinfo.Disp_Task = RL_Out;      Dispinfo.Disp_Warning_En = 1;   OutOffDeal();} //OutOffDeal();
 
 
 //吸烟
 #define    Disp_Smok_Even          { Dispinfo.Disp_Task = Dis_Smok;      Dispinfo.Disp_Warning_En = 1;   }   
 
-#define    Disp_Preheat_Even       { Dispinfo.Disp_Task = Dis_Preheat;   Dispinfo.Disp_Warning_En = 1;   } 
+#define    Disp_NoHeat_Even       { Dispinfo.Disp_Task = Dis_Noheat;   Dispinfo.Disp_Warning_En = 1;   } 
 
 
 

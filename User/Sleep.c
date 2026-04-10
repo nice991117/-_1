@@ -16,7 +16,7 @@ uint8_t   Weak_Atuo_Flag;
 
 
 	
-//PA0 CHRG	
+//CHRG	
 void   Chrg_Weak_Init(void)
 {
 
@@ -25,20 +25,20 @@ void   Chrg_Weak_Init(void)
 
   LL_GPIO_InitTypeDef GPIO_InitStruct;
   /* Choose PC1 Pin */
-  GPIO_InitStruct.Pin = LL_GPIO_PIN_3;
+  GPIO_InitStruct.Pin = LL_GPIO_PIN_7;
   /* Choose input mode */
   GPIO_InitStruct.Mode = LL_GPIO_MODE_INPUT;
   /* Choose pull up */
-  GPIO_InitStruct.Pull = LL_GPIO_PULL_NO;    //引脚下拉
+  GPIO_InitStruct.Pull = LL_GPIO_PULL_UP;    //引脚下拉
   /* Initialze GPIOC */
   LL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
   /* Configure PA5 as the EXTI5 interrupt input */
-  LL_EXTI_SetEXTISource(LL_EXTI_CONFIG_PORTA,LL_EXTI_CONFIG_LINE3);
+  LL_EXTI_SetEXTISource(LL_EXTI_CONFIG_PORTA,LL_EXTI_CONFIG_LINE7);
 
   LL_EXTI_InitTypeDef EXTI_InitStruct;
   /* Enable EXTI6 */
-  EXTI_InitStruct.Line = LL_EXTI_LINE_3;
+  EXTI_InitStruct.Line = LL_EXTI_LINE_7;
 
   EXTI_InitStruct.LineCommand = ENABLE;
   /* Interrupt Mode */
@@ -49,16 +49,15 @@ void   Chrg_Weak_Init(void)
   LL_EXTI_Init(&EXTI_InitStruct);
 
   /* Set Interrupt Priority  */
-  NVIC_SetPriority(EXTI2_3_IRQn,3);
+  NVIC_SetPriority(EXTI4_15_IRQn,0);
   /* Enable interrupt */
-  NVIC_EnableIRQ(EXTI2_3_IRQn);
+  NVIC_EnableIRQ(EXTI4_15_IRQn);
 
 }	
 
-//Heat  PC0
+//Heat
 void   HEAT_Weak_Init(void)
 {
-
      /* Enable GPIOA clock */
   LL_IOP_GRP1_EnableClock (LL_IOP_GRP1_PERIPH_GPIOC);
 
@@ -104,7 +103,7 @@ void   Mic_Weak_Init(void)
 
   LL_GPIO_InitTypeDef GPIO_InitStruct;
   /* Choose PC1 Pin */
-  GPIO_InitStruct.Pin = LL_GPIO_PIN_5;
+  GPIO_InitStruct.Pin = LL_GPIO_PIN_4;
   /* Choose input mode */
   GPIO_InitStruct.Mode = LL_GPIO_MODE_INPUT;
   /* Choose pull up */
@@ -113,11 +112,11 @@ void   Mic_Weak_Init(void)
   LL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
   /* Configure PA5 as the EXTI5 interrupt input */
-  LL_EXTI_SetEXTISource(LL_EXTI_CONFIG_PORTA,LL_EXTI_CONFIG_LINE5);
+  LL_EXTI_SetEXTISource(LL_EXTI_CONFIG_PORTA,LL_EXTI_CONFIG_LINE4);
 
   LL_EXTI_InitTypeDef EXTI_InitStruct;
   /* Enable EXTI6 */
-  EXTI_InitStruct.Line = LL_EXTI_LINE_5;
+  EXTI_InitStruct.Line = LL_EXTI_LINE_4;
 
   EXTI_InitStruct.LineCommand = ENABLE;
   /* Interrupt Mode */
@@ -128,7 +127,7 @@ void   Mic_Weak_Init(void)
   LL_EXTI_Init(&EXTI_InitStruct);
 
   /* Set Interrupt Priority  */
-  NVIC_SetPriority(EXTI4_15_IRQn,5);
+  NVIC_SetPriority(EXTI4_15_IRQn,0);
   /* Enable interrupt */
   NVIC_EnableIRQ(EXTI4_15_IRQn);
 
@@ -140,37 +139,37 @@ void   KEY_Weak_Init(void)
 {
 
      /* Enable GPIOA clock */
-  LL_IOP_GRP1_EnableClock (LL_IOP_GRP1_PERIPH_GPIOA);
+  LL_IOP_GRP1_EnableClock (LL_IOP_GRP1_PERIPH_GPIOB);
 
   LL_GPIO_InitTypeDef GPIO_InitStruct;
   /* Choose PC1 Pin */
-  GPIO_InitStruct.Pin = LL_GPIO_PIN_7;
+  GPIO_InitStruct.Pin = LL_GPIO_PIN_3;
   /* Choose input mode */
   GPIO_InitStruct.Mode = LL_GPIO_MODE_INPUT;
   /* Choose pull up */
   GPIO_InitStruct.Pull = LL_GPIO_PULL_UP;    //引脚下拉
   /* Initialze GPIOC */
-  LL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+  LL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
   /* Configure PA5 as the EXTI5 interrupt input */
-  LL_EXTI_SetEXTISource(LL_EXTI_CONFIG_PORTA,LL_EXTI_CONFIG_LINE7);
+  LL_EXTI_SetEXTISource(LL_EXTI_CONFIG_PORTB,LL_EXTI_CONFIG_LINE3);
 
   LL_EXTI_InitTypeDef EXTI_InitStruct;
   /* Enable EXTI6 */
-  EXTI_InitStruct.Line = LL_EXTI_LINE_7;
+  EXTI_InitStruct.Line = LL_EXTI_LINE_3;
 
   EXTI_InitStruct.LineCommand = ENABLE;
   /* Interrupt Mode */
   EXTI_InitStruct.Mode = LL_EXTI_MODE_IT;
   /* Trigger Falling Mode */
-  EXTI_InitStruct.Trigger = LL_EXTI_TRIGGER_FALLING; //上升沿触发
+  EXTI_InitStruct.Trigger = LL_EXTI_TRIGGER_RISING_FALLING; //上升沿触发
   /* Initialize the EXTI registers according to the specified parameters in EXTI_InitStruct */
   LL_EXTI_Init(&EXTI_InitStruct);
 
   /* Set Interrupt Priority  */
-  NVIC_SetPriority(EXTI4_15_IRQn,7);
+  NVIC_SetPriority(EXTI2_3_IRQn,0);
   /* Enable interrupt */
-  NVIC_EnableIRQ(EXTI4_15_IRQn);
+  NVIC_EnableIRQ(EXTI2_3_IRQn);
 
 }
 
@@ -222,14 +221,14 @@ void   Sleep_Gpio(void)
     LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_ALL);//开启  GPIO ABC全部时钟
 //PC1  
 	   LL_GPIO_ResetOutputPin(GPIOC,LL_GPIO_PIN_1);             
-	   LL_GPIO_SetPinPull(GPIOC,LL_GPIO_PIN_1,LL_GPIO_PULL_NO);
-  	 LL_GPIO_SetPinMode(GPIOC,LL_GPIO_PIN_1,LL_GPIO_MODE_OUTPUT);		
+	   LL_GPIO_SetPinPull(GPIOC,LL_GPIO_PIN_1,LL_GPIO_PULL_DOWN);
+  	 LL_GPIO_SetPinMode(GPIOC,LL_GPIO_PIN_1,LL_GPIO_MODE_INPUT);		
 	   LL_GPIO_SetPinSpeed(GPIOC,LL_GPIO_PIN_1,LL_GPIO_SPEED_FREQ_VERY_HIGH);
 	
-//PB7  LED
+//PB7  
 		 LL_GPIO_ResetOutputPin(GPIOB,LL_GPIO_PIN_7);             
-	   LL_GPIO_SetPinPull(GPIOB,LL_GPIO_PIN_7,LL_GPIO_PULL_NO);
-  	 LL_GPIO_SetPinMode(GPIOB,LL_GPIO_PIN_7,LL_GPIO_MODE_OUTPUT);	
+	   LL_GPIO_SetPinPull(GPIOB,LL_GPIO_PIN_7,LL_GPIO_PULL_DOWN);
+  	 LL_GPIO_SetPinMode(GPIOB,LL_GPIO_PIN_7,LL_GPIO_MODE_INPUT);	
 	   LL_GPIO_SetPinSpeed(GPIOB,LL_GPIO_PIN_7,LL_GPIO_SPEED_FREQ_VERY_HIGH);
 		 
 		 
@@ -257,20 +256,20 @@ void   Sleep_Gpio(void)
 #endif
 
 	
-//PB3 
+//PB3 KEY
 	   LL_GPIO_ResetOutputPin(GPIOB,LL_GPIO_PIN_3);             
-	   LL_GPIO_SetPinPull(GPIOB,LL_GPIO_PIN_3,LL_GPIO_PULL_NO);
-  	 LL_GPIO_SetPinMode(GPIOB,LL_GPIO_PIN_3,LL_GPIO_MODE_OUTPUT);	
+	   LL_GPIO_SetPinPull(GPIOB,LL_GPIO_PIN_3,LL_GPIO_PULL_UP);
+  	 LL_GPIO_SetPinMode(GPIOB,LL_GPIO_PIN_3,LL_GPIO_MODE_INPUT);	
      LL_GPIO_SetPinSpeed(GPIOB,LL_GPIO_PIN_3,LL_GPIO_SPEED_FREQ_VERY_HIGH);
 		 
-//PB4
+//PB4 
 	   LL_GPIO_ResetOutputPin(GPIOB,LL_GPIO_PIN_4);             
 	   LL_GPIO_SetPinPull(GPIOB,LL_GPIO_PIN_4,LL_GPIO_PULL_NO);
   	 LL_GPIO_SetPinMode(GPIOB,LL_GPIO_PIN_4,LL_GPIO_MODE_OUTPUT);	
      LL_GPIO_SetPinSpeed(GPIOB,LL_GPIO_PIN_4,LL_GPIO_SPEED_FREQ_VERY_HIGH);		 
 		 
 		 
-//PB2 
+//PB2
 	   LL_GPIO_ResetOutputPin(GPIOB,LL_GPIO_PIN_2);             
 	   LL_GPIO_SetPinPull(GPIOB,LL_GPIO_PIN_2,LL_GPIO_PULL_NO);
   	 LL_GPIO_SetPinMode(GPIOB,LL_GPIO_PIN_2,LL_GPIO_MODE_OUTPUT);			 
@@ -279,16 +278,16 @@ void   Sleep_Gpio(void)
 //PA6	
 	   LL_GPIO_ResetOutputPin(GPIOA,LL_GPIO_PIN_6);             
 	   LL_GPIO_SetPinPull(GPIOA,LL_GPIO_PIN_6,LL_GPIO_PULL_NO);
-  	 LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_6,LL_GPIO_MODE_OUTPUT);			 
+  	 LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_6,LL_GPIO_MODE_ANALOG);			 
 		 LL_GPIO_SetPinSpeed(GPIOA,LL_GPIO_PIN_6,LL_GPIO_SPEED_FREQ_VERY_HIGH);	 		
 		 
-//PA5
+//PA5 
      LL_GPIO_SetOutputPin(GPIOA,LL_GPIO_PIN_5);              
-	   LL_GPIO_SetPinPull(GPIOA,LL_GPIO_PIN_5,LL_GPIO_PULL_DOWN);
-  	 LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_5,LL_GPIO_MODE_INPUT);			 
+	   LL_GPIO_SetPinPull(GPIOA,LL_GPIO_PIN_5,LL_GPIO_PULL_NO);
+  	 LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_5,LL_GPIO_MODE_OUTPUT);			 
 		 LL_GPIO_SetPinSpeed(GPIOA,LL_GPIO_PIN_5,LL_GPIO_SPEED_FREQ_VERY_HIGH);	 
  
-//PA7 
+//PA7 CHRG
 	   LL_GPIO_ResetOutputPin(GPIOA,LL_GPIO_PIN_7);             
 	   LL_GPIO_SetPinPull(GPIOA,LL_GPIO_PIN_7,LL_GPIO_PULL_UP);
   	 LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_7,LL_GPIO_MODE_INPUT);			 
@@ -296,46 +295,46 @@ void   Sleep_Gpio(void)
 		 
 		 
 //PC0 
-	   LL_GPIO_SetOutputPin(GPIOC,LL_GPIO_PIN_0);             
+	   LL_GPIO_ResetOutputPin(GPIOC,LL_GPIO_PIN_0);
 	   LL_GPIO_SetPinPull(GPIOC,LL_GPIO_PIN_0,LL_GPIO_PULL_NO);
-  	 LL_GPIO_SetPinMode(GPIOC,LL_GPIO_PIN_0,LL_GPIO_MODE_INPUT);			 
-		 LL_GPIO_SetPinSpeed(GPIOC,LL_GPIO_PIN_0,LL_GPIO_SPEED_FREQ_VERY_HIGH);	 	
+  	 LL_GPIO_SetPinMode(GPIOC,LL_GPIO_PIN_0,LL_GPIO_MODE_INPUT);
+		 LL_GPIO_SetPinSpeed(GPIOC,LL_GPIO_PIN_0,LL_GPIO_SPEED_FREQ_VERY_HIGH);
 
 //PA4  
 	   LL_GPIO_ResetOutputPin(GPIOA,LL_GPIO_PIN_4);             
-	   LL_GPIO_SetPinPull(GPIOA,LL_GPIO_PIN_4,LL_GPIO_PULL_NO);
-  	 LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_4,LL_GPIO_MODE_OUTPUT);			 
+	   LL_GPIO_SetPinPull(GPIOA,LL_GPIO_PIN_4,LL_GPIO_PULL_DOWN);
+  	 LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_4,LL_GPIO_MODE_INPUT);			 
 		 LL_GPIO_SetPinSpeed(GPIOA,LL_GPIO_PIN_4,LL_GPIO_SPEED_FREQ_VERY_HIGH);	 	
 
-//PA3  usb
+//PA3  
 	   LL_GPIO_ResetOutputPin(GPIOA,LL_GPIO_PIN_3);             
 	   LL_GPIO_SetPinPull(GPIOA,LL_GPIO_PIN_3,LL_GPIO_PULL_NO);
-  	 LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_3,LL_GPIO_MODE_INPUT);			 
+  	 LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_3,LL_GPIO_MODE_OUTPUT);			 
 		 LL_GPIO_SetPinSpeed(GPIOA,LL_GPIO_PIN_3,LL_GPIO_SPEED_FREQ_VERY_HIGH);	 
 		 
-//PA1
-	   LL_GPIO_SetOutputPin(GPIOA,LL_GPIO_PIN_1);           
+//PA1  
+	   LL_GPIO_ResetOutputPin(GPIOA,LL_GPIO_PIN_1);     //LL_GPIO_SetOutputPin      
 	   LL_GPIO_SetPinPull(GPIOA,LL_GPIO_PIN_1,LL_GPIO_PULL_NO);
   	 LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_1,LL_GPIO_MODE_OUTPUT);			 
 		 LL_GPIO_SetPinSpeed(GPIOA,LL_GPIO_PIN_1,LL_GPIO_SPEED_FREQ_VERY_HIGH);	 			 
 		 
 		 
-//PA0
-	   LL_GPIO_ResetOutputPin(GPIOA,LL_GPIO_PIN_0);           
-	   LL_GPIO_SetPinPull(GPIOA,LL_GPIO_PIN_0,LL_GPIO_PULL_UP);
-  	 LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_0,LL_GPIO_MODE_INPUT);			 
+//PA0  
+	   LL_GPIO_SetOutputPin(GPIOA,LL_GPIO_PIN_0);           
+	   LL_GPIO_SetPinPull(GPIOA,LL_GPIO_PIN_0,LL_GPIO_PULL_NO);
+  	 LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_0,LL_GPIO_MODE_OUTPUT);			 
 		 LL_GPIO_SetPinSpeed(GPIOA,LL_GPIO_PIN_0,LL_GPIO_SPEED_FREQ_VERY_HIGH);			 
 		 
-//PB0
+//PB0  
 	   LL_GPIO_ResetOutputPin(GPIOB,LL_GPIO_PIN_0);           
 	   LL_GPIO_SetPinPull(GPIOB,LL_GPIO_PIN_0,LL_GPIO_PULL_NO);
   	 LL_GPIO_SetPinMode(GPIOB,LL_GPIO_PIN_0,LL_GPIO_MODE_OUTPUT);			 
 		 LL_GPIO_SetPinSpeed(GPIOB,LL_GPIO_PIN_0,LL_GPIO_SPEED_FREQ_VERY_HIGH);				 
 
-//PB1
+//PB1  USB
 	   LL_GPIO_ResetOutputPin(GPIOB,LL_GPIO_PIN_1);           
-	   LL_GPIO_SetPinPull(GPIOB,LL_GPIO_PIN_1,LL_GPIO_PULL_NO);
-  	 LL_GPIO_SetPinMode(GPIOB,LL_GPIO_PIN_1,LL_GPIO_MODE_OUTPUT);			 
+	   LL_GPIO_SetPinPull(GPIOB,LL_GPIO_PIN_1,LL_GPIO_PULL_DOWN);
+  	 LL_GPIO_SetPinMode(GPIOB,LL_GPIO_PIN_1,LL_GPIO_MODE_INPUT);			 
 		 LL_GPIO_SetPinSpeed(GPIOB,LL_GPIO_PIN_1,LL_GPIO_SPEED_FREQ_VERY_HIGH);	
 
 	
@@ -390,9 +389,9 @@ void enter_stop(void)
 	
 	Sleep_Error = 0;
 	
-	LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_3,LL_GPIO_MODE_ANALOG);
+	LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_6,LL_GPIO_MODE_ANALOG);
 	Get_Usb_Ad();
-	LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_3,LL_GPIO_MODE_INPUT);
+	LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_6,LL_GPIO_MODE_INPUT);
 
   if(BatInfo.Usb_Ad_Volt >= 300)
 	{
@@ -419,6 +418,8 @@ void enter_stop(void)
 	if(!KEY_IO){ if(!ScanInfo.Key_En){Sleep_Error = 1;}}
 	
 	if(!CHRG_IO){ if(!USBIN){ Sleep_Error = 1;} }
+	 
+	if(!HEAT_1_IO) {if(!ScanInfo.Heat_En){ Sleep_Error = 1;}}
 	
 
 	
@@ -515,10 +516,11 @@ void enter_stop(void)
 void   Sleep(void)
 {
 	 
-   if(BatInfo.Bat_Leve_Delay_Cnt){SysInfo.Sleep_Time = 30;}
+   if(BatInfo.Bat_Leve_Delay_Cnt || USBIN){SysInfo.Sleep_Time = 30;}
 	 else if(!SysInfo.Sleep_Time)
 	 {
 			OutOffDeal();
+		  Dispinfo.Disp_Task = Idle;
 	    enter_stop();
 	    Sys_Init();
 	    SysInfo.Sleep_Time = 30;

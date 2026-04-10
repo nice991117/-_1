@@ -5,6 +5,7 @@ OutInfoTypedef    OutInfo;
 
 u8   R3_Ms;
 u8   Out_Mode;//1:вС©зн╤  2ё╨ср©зн╤ 3ё╨к╚©зн╤
+u8   Need_Change_Flag;
 
 u8   Out_Led_Disp_En;
 

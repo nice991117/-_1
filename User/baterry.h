@@ -21,6 +21,7 @@ typedef  struct
    u16   Bat_Charge_Error_Up_Cnt;
 	
 	 u16   Bat_Outloading_DowmTime;
+	 u8    git;
 	
 	 u32   Bat_Mos_On_Time;   
 	 //u32   Bat_Out_Smok_Max_Time;

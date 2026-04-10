@@ -20,20 +20,20 @@
 
 
 
-#define    KEY_PORT              GPIOA
-#define    KEY_PIN               LL_GPIO_PIN_7
+#define    KEY_PORT              GPIOB
+#define    KEY_PIN               LL_GPIO_PIN_3
 
 #define    USB_PORT              GPIOA
-#define    USB_PIN               LL_GPIO_PIN_3
+#define    USB_PIN               LL_GPIO_PIN_6
 
 #define    CHRG_PORT             GPIOA
-#define    CHRG_PIN              LL_GPIO_PIN_0
+#define    CHRG_PIN              LL_GPIO_PIN_7
 
 #define    MIC_PORT             GPIOA
-#define    MIC_PIN              LL_GPIO_PIN_5
+#define    MIC_PIN              LL_GPIO_PIN_4
 
 #define    MOS1_PORT            GPIOA
-#define    MOS1_PIN             LL_GPIO_PIN_1
+#define    MOS1_PIN             LL_GPIO_PIN_5
 
 //#define    MOS2_PORT            GPIOC
 //#define    MOS2_PIN             LL_GPIO_PIN_1
@@ -47,7 +47,7 @@
 #define    CHRG_IO               LL_GPIO_IsInputPinSet(CHRG_PORT,CHRG_PIN)  
 #define    USB_IO                LL_GPIO_IsInputPinSet(USB_PORT,USB_PIN)  
 #define    KEY_IO                LL_GPIO_IsInputPinSet(KEY_PORT,KEY_PIN)  
-#define    HEAT_1_IO             LL_GPIO_IsInputPinSet(GPIOC,LL_GPIO_PIN_0)
+#define    HEAT_1_IO             LL_GPIO_IsInputPinSet(GPIOB,LL_GPIO_PIN_0)
 //#define    HEAT_2_IO             LL_GPIO_IsInputPinSet(GPIOB,LL_GPIO_PIN_6)
 
 
@@ -61,7 +61,7 @@
 #define    BAT_CHANNEL          ADC_CH_VREFINT
 #define    OUT1_CHANNEL         ADC_CH_PC0
 //#define    OUT2_CHANNEL         ADC_CH_PB6
-#define    USB_CHANNEL          ADC_CH_PA3
+#define    USB_CHANNEL          ADC_CH_PA6
 
 #endif
 

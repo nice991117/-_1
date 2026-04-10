@@ -19,8 +19,7 @@ void    Get_Usb_Ad(void)
 void   Out_Stop(void)
 {
    if(OUTLOAD)
-	 {   
-       Breath_Disp();		 
+	 {   	 
 		   Disp_Smok_Stop;
 	 }
 }
@@ -29,7 +28,7 @@ void   Out_Stop(void)
 
 void   Power_Rest_Scan(void)
 {
-
+		 //u8 i;
   	 Get_Usb_Ad();
 		 if(BatInfo.Usb_Ad_Volt > 500)
 		 {
@@ -44,15 +43,23 @@ void   Power_Rest_Scan(void)
 //		
 
 //		
-//		if(MIC_IO)
-//		{ 
-//			ScanInfo.Mic_En = 1;
-//		}
+		if(MIC_IO)
+		{ 
+			ScanInfo.Mic_En = 1;
+		}
+		else
+		{
+			ScanInfo.Mic_En = 0;
+		}
 
-//    if(!HEAT_1_IO)
-//    {
-//      ScanInfo.Heat_En = 1;
-//    }
+    if(!HEAT_1_IO)
+    {
+      ScanInfo.Heat_En = 1;
+    }
+		else
+		{
+		  ScanInfo.Heat_En = 0;
+		}
 
 }
 
@@ -69,12 +76,57 @@ void Key_Scan(void)
 				 else
 				 {
 					ScanInfo.Key_Up_Cnt = 0;
+          if(!ScanInfo.Key_Long_Flag)
+          {
+            if(Dispinfo.Disp_Task == Dis_Start && Need_Change_Flag)
+            {
+               if(Out_Mode < 19) {Out_Mode++;}
+               else {Out_Mode = 7;}
+               Disp_NowStar_Data;
+            }
+          }
+					ScanInfo.Key_En = 0;
+					if(Need_Change_Flag)
+					{
+						ScanInfo.Key_Clear_Cnt = 30;
+					}
+					else
+					{
+						ScanInfo.Key_Clear_Cnt = 1;
+					}
+					ScanInfo.Key_Long_Cnt = 0;
+					ScanInfo.Key_Long_Flag = 0;
 				 }
-				  ScanInfo.Key_En = 0;ScanInfo.Key_Clear_Cnt = 50;
 			 }
        else
        {
 			   ScanInfo.Key_Down_Cnt = 0; 
+				         /* ===== ?????? ===== */
+        if(!ScanInfo.Key_Long_Flag)
+        {
+            if(ScanInfo.Key_Long_Cnt < 200)
+            {
+                ScanInfo.Key_Long_Cnt++;
+            }
+            else
+            {
+                ScanInfo.Key_Long_Flag = 1;
+
+                /* >>> 3????? ?/?? <<< */
+                if(POWER_STATE)
+                {
+                    CLR_POWEROFF;
+                }
+                else
+                {
+                    SET_POWERON;
+                }
+								Disp_NowStar_Data;
+								ScanInfo.Key_Num = 0;
+								ScanInfo.Key_Clear_Cnt = 0;
+            }
+        }
+        /* ===== ?????? ===== */
 			 }
 		}
 		else
@@ -86,21 +138,18 @@ void Key_Scan(void)
 				 {
 					 ScanInfo.Key_Down_Cnt = 0;
 					 ScanInfo.Key_En = 1;
-					 if(Dispinfo.Disp_Task == Dis_Start && (ScanInfo.Key_Num != 2))//&& (ScanInfo.Key_Num == 0) && (POWER_STATE) && (ScanInfo.Key_Num != 1)
+           //if(POWER_STATE)
 					 {
-						if(Out_Mode == 0)
-						{
-							Out_Mode = 1;
-						}
-						else
-						{
-							Out_Mode = 0;
-						}
+						 if(Dispinfo.Disp_Task == Dis_Start)
+						 {
+							Need_Change_Flag = 1;
+						 }
+						 Disp_NowStar_Data;
 					 }
 						
 
-					 if(ScanInfo.Key_Num < 3){ScanInfo.Key_Num++;}					 
-					 ScanInfo.Key_Clear_Cnt = 50;       
+					 if(ScanInfo.Key_Num < 1){ScanInfo.Key_Num++;}					 
+					 ScanInfo.Key_Clear_Cnt = 30;       
 
 				  }
 			 }
@@ -110,24 +159,23 @@ void Key_Scan(void)
 
           if(!ScanInfo.Key_Clear_Cnt)   
 		      {
-		        if(ScanInfo.Key_Num >= 3)
-			      {
-			        if(POWER_STATE)
-							{
-								CLR_POWEROFF;
-								Disp_Poweroff_Even;
-							}
-				     	else
-				     	{
-				     		SET_POWERON;
-								Disp_Poweron_Even;
-				     	}
-			      }
-						else if(ScanInfo.Key_Num == 1)
+						if((!ScanInfo.Key_Long_Flag) && (ScanInfo.Key_Num == 1))
 						{
-						  if(POWER_STATE)
+							if(Need_Change_Flag)//&& (ScanInfo.Key_Num == 0) && (POWER_STATE) && (ScanInfo.Key_Num != 1)(Dispinfo.Disp_Task == Dis_Start) && (ScanInfo.Key_Num != 2)
 							{
-							   Disp_NowStar_Data;
+								Need_Change_Flag = 0;
+//								if(Out_Mode <19)
+//								{
+//									Out_Mode++;
+//								}
+//								else
+//								{
+//									Out_Mode = 7;
+//								}
+								//if(POWER_STATE)
+								{
+										Disp_NowStar_Data;
+								}
 							}
 						}
 		      }
@@ -159,15 +207,15 @@ void  Mic_Scan(void)
 	{
 	   if(MIC_IO)
 		 {
-		   if(ScanInfo.Mic_En_Cnt < 1){ScanInfo.Mic_En_Cnt++;SysInfo.Sleep_Time = 30;}
+		   if(ScanInfo.Mic_En_Cnt < 2){ScanInfo.Mic_En_Cnt++;SysInfo.Sleep_Time = 30;}
 			 else
 			 {
 			    ScanInfo.Mic_En = 1;ScanInfo.Mic_En_Cnt = 0;
 				  OutOffDeal();
-				 if(POWER_STATE )//&& (!USBIN)
-				 {
-					SET_OUTSTART;
-				 }
+				  if((!USBIN) )//
+				  {
+						SET_OUTSTART;
+				  }
 			 }
 		 }else{ScanInfo.Mic_En_Cnt = 0;}
 	
@@ -178,6 +226,7 @@ void  Mic_Scan(void)
 
 void  Heat_Scan(void)
 {
+	//u8 i;
   if (ScanInfo.Heat_En)
   {
       if (HEAT_1_IO)
@@ -188,6 +237,9 @@ void  Heat_Scan(void)
 					ScanInfo.Heat_Dis_Cnt = 0;
           ScanInfo.Heat_En = 0;
           CLR_HEATIN;
+					//Heat_Short_flag = 0;
+					CLR_HIGHTHEATFLAG;
+					//Disp_HEAT_OUT_Even;
 				}
       }
 			else
@@ -201,16 +253,17 @@ void  Heat_Scan(void)
     {
       if (ScanInfo.Heat_En_Cnt < 3){ScanInfo.Heat_En_Cnt++;SysInfo.Sleep_Time = 30;}
       else
-      {
-        ScanInfo.Heat_En = 1;ScanInfo.Heat_En_Cnt = 0;
+      { 
+        ScanInfo.Heat_En = 1;
+				ScanInfo.Heat_En_Cnt = 0;
         SET_HEATIN;
+				Disp_HEAT_IN_Even;
       }
     }
 		else
 		{
 			ScanInfo.Heat_En_Cnt = 0;
 		}
-
   }
 }
 
@@ -220,11 +273,14 @@ void  Heat_Scan(void)
 
 void  Port_Scan(void)
 {
-	  if(Dispinfo.Disp_Task == PowerOnFast){return;}// || Dispinfo.Disp_Task == PowerOnReset
+	  if(Dispinfo.Disp_Task == PowerOnFast || Dispinfo.Disp_Task == PowerOnReset ){return;}// 
     if(Dispinfo.Disp_Task == LowRes ){return;}
     Mic_Scan();
     Key_Scan();
-    Heat_Scan();
+		if((!OUTSTART) &&(!OUTLOAD))
+		{
+			Heat_Scan();
+		}
 
 
 #if 1
@@ -241,8 +297,8 @@ void  Port_Scan(void)
 				{   
 					  if(ScanInfo.UsbOut_Delay_Cnt < 10){ScanInfo.UsbOut_Delay_Cnt++;}
 						else
-						{
-							ScanInfo.HeatOut_Delay_Cnt = 0;
+						{ 	
+							ScanInfo.UsbOut_Delay_Cnt = 0;
 							ScanInfo.Usb_En = 0;
 							CLR_USBIN;
 						  BatInfo.Usb_Full_Flag = 0;
@@ -280,7 +336,6 @@ void  Port_Scan(void)
 					  BatInfo.Bat_Charge_Error_Up_Cnt = 0;
 					  BatInfo.Bat_Leve_Cnt = 0;
 						BatInfo.Charge_Disp_Flg = 1;
-					  Disp_Usb_In;
 				 }
 			 }
 			 else{ScanInfo.UsbIn_Delay_Cnt = 0;}

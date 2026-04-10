@@ -39,31 +39,6 @@ const u32   Oil_Paoma_List[] =
 };
 
 
-const u32   Smoke_Paoma_1_List[] = 
-{ 
-	0x00,
-  c_bit_17,
-	c_bit_17|c_bit_18,
-	c_bit_17|c_bit_18|c_bit_22,
-	c_bit_17|c_bit_18|c_bit_22|c_bit_19,
-	c_bit_17|c_bit_18|c_bit_22|c_bit_19|c_bit_23,
-	c_bit_17|c_bit_18|c_bit_22|c_bit_19|c_bit_23|c_bit_20,
-	c_bit_17|c_bit_18|c_bit_22|c_bit_19|c_bit_23|c_bit_20|c_bit_21,
-	c_bit_17|c_bit_18|c_bit_22|c_bit_19|c_bit_23|c_bit_20|c_bit_21|c_bit_24,
-	c_bit_17|c_bit_18|c_bit_22|c_bit_19|c_bit_23|c_bit_20|c_bit_21|c_bit_24|c_bit_25,
-	c_bit_17|c_bit_18|c_bit_22|c_bit_19|c_bit_23|c_bit_20|c_bit_21|c_bit_24|c_bit_25|c_bit_26,
-	c_bit_17|c_bit_18|c_bit_22|c_bit_19|c_bit_23|c_bit_20|c_bit_21|c_bit_24|c_bit_25|c_bit_26|c_bit_27,
-	c_bit_17|c_bit_18|c_bit_22|c_bit_19|c_bit_23|c_bit_20|c_bit_21|c_bit_24|c_bit_25|c_bit_26|c_bit_27|c_bit_28,
-	c_bit_17|c_bit_18|c_bit_22|c_bit_19|c_bit_23|c_bit_20|c_bit_21|c_bit_24|c_bit_25|c_bit_26|c_bit_27|c_bit_28|c_bit_29,
-  c_bit_17|c_bit_18|c_bit_22|c_bit_19|c_bit_23|c_bit_20|c_bit_21|c_bit_24|c_bit_25|c_bit_26|c_bit_27|c_bit_28|c_bit_29|c_bit_14,
-	c_bit_17|c_bit_18|c_bit_22|c_bit_19|c_bit_23|c_bit_20|c_bit_21|c_bit_24|c_bit_25|c_bit_26|c_bit_27|c_bit_28|c_bit_29|c_bit_14|c_bit_0|c_bit_7,
-	c_bit_17|c_bit_18|c_bit_22|c_bit_19|c_bit_23|c_bit_20|c_bit_21|c_bit_24|c_bit_25|c_bit_26|c_bit_27|c_bit_28|c_bit_29|c_bit_14|c_bit_0|c_bit_7|c_bit_12|c_bit_8|c_bit_5|c_bit_1|c_bit_15,
-	c_bit_17|c_bit_18|c_bit_22|c_bit_19|c_bit_23|c_bit_20|c_bit_21|c_bit_24|c_bit_25|c_bit_26|c_bit_27|c_bit_28|c_bit_29|c_bit_14|c_bit_0|c_bit_7|c_bit_12|c_bit_8|c_bit_5|c_bit_1|c_bit_15|c_bit_13|c_bit_6,
-	c_bit_17|c_bit_18|c_bit_22|c_bit_19|c_bit_23|c_bit_20|c_bit_21|c_bit_24|c_bit_25|c_bit_26|c_bit_27|c_bit_28|c_bit_29|c_bit_14|c_bit_0|c_bit_7|c_bit_12|c_bit_8|c_bit_5|c_bit_1|c_bit_15|c_bit_13|c_bit_6|c_bit_11|c_bit_9|c_bit_4|c_bit_2|c_bit_16,
-	c_bit_17|c_bit_18|c_bit_22|c_bit_19|c_bit_23|c_bit_20|c_bit_21|c_bit_24|c_bit_25|c_bit_26|c_bit_27|c_bit_28|c_bit_29|c_bit_14|c_bit_0|c_bit_7|c_bit_12|c_bit_8|c_bit_5|c_bit_1|c_bit_15|c_bit_13|c_bit_6|c_bit_11|c_bit_9|c_bit_4|c_bit_2|c_bit_16|c_bit_10|c_bit_3,
-};
-
-
 
 const u32   Oil_Paoma_1_List[] = 
 { 
@@ -84,63 +59,64 @@ const u32   Oil_Paoma_1_List[] =
 const u32  Disp_Bre_Paoma_List[]=
 {
 	0,
-	0x10000000ul,
-	0x8000000ul,
-	0x4000000ul,
-	0x2000000ul,
-  0x1000000ul,
+	c_bit_4,
+	c_bit_3|c_bit_5,
+	c_bit_2|c_bit_6,
+	c_bit_1|c_bit_7,
+  c_bit_0|c_bit_8,
 };
 
 
 const u32  Disp_Dis_Bre_Paoma_List[]=
 {
 	0xFFFFFFFFul,
-	0xEFFFFFFFul,
-	0xF7FFFFFFul,
-	0xFBFFFFFFul,
-	0xFDFFFFFFul,
-  0xFEFFFFFFul,
+	0xFFFFFFEFul,
+	0xFFFFFFD7ul,
+	0xFFFFFFBBul,
+	0xFFFFFF7Dul,
+  0xFFFFFEFEul,
 };
 
 const u32  Disp_Bre1_Paoma_List[]=
 {
 	0,
-	0x60000ul,
-	0xC80000ul,
-	0x300000ul,
+	c_bit_13,
+	c_bit_12|c_bit_14,
+	c_bit_11|c_bit_15,
+	c_bit_10|c_bit_16,
+	c_bit_10|c_bit_16,
 };
 
 
 const u32  Disp_Dis_Bre1_Paoma_List[]=
 {
 	0xFFFFFFFFul,
-	0xFFF9FFFFul,
-	0xFF37FFFFul,
-	0xFFCFFFFFul,
+	0xFFFFDFFFul,
+	0xFFFFAFFFul,
+	0xFFFF77FFul,
+	0xFFFEFBFFul,
+	0xFFFEFBFFul,
 };
 
 
-const u32  Disp_Bre2_Paoma_List[]=
+const  u32 Battery_Level[]=
 {
-	0,
-	0x300000ul,
-	0xC80000ul,
-	0x60000ul,
+		0,
+		c_bit_11,
+		c_bit_11|c_bit_12,
+		c_bit_11|c_bit_12|c_bit_13,
+		c_bit_11|c_bit_12|c_bit_13|c_bit_14,
+		c_bit_11|c_bit_12|c_bit_13|c_bit_14|c_bit_15,
+		c_bit_11|c_bit_12|c_bit_13|c_bit_14|c_bit_15|c_bit_16,
+		c_bit_11|c_bit_12|c_bit_13|c_bit_14|c_bit_15|c_bit_16|c_bit_17,
+		c_bit_11|c_bit_12|c_bit_13|c_bit_14|c_bit_15|c_bit_16|c_bit_17|c_bit_18,
+		c_bit_11|c_bit_12|c_bit_13|c_bit_14|c_bit_15|c_bit_16|c_bit_17|c_bit_18|c_bit_19,
 };
 
 
-const u32  Disp_Dis_Bre2_Paoma_List[]=
-{
-	0xFFFFFFFFul,
-	0xFFCFFFFFul,
-	0xFF37FFFFul,
-	0xFFF9FFFFul,
-};
 
 
-
-
-void  Set_Disp_Num(uint8_t num,uint16_t low,uint16_t hig,uint32_t map)
+void  Set_Disp_Num(uint8_t num,uint16_t low,uint16_t hig,uint32_t map,uint32_t map_1)
 {  
 	Dispinfo.Disp_Num  = num;
 	Dispinfo.Disp_Time = 0;
@@ -148,6 +124,7 @@ void  Set_Disp_Num(uint8_t num,uint16_t low,uint16_t hig,uint32_t map)
 	Dispinfo.Disp_High_Time  = hig;
 	Dispinfo.No_Disp_State = 1;
 	Dispinfo.Disp_Data  = map;
+  Dispinfo.Disp_Data_1 = map_1;
 	Dispinfo.No_Disp_State = 0;
 	OutInfo.Out_Duty_Main_Deal_Flag = 0;
 }
@@ -159,22 +136,14 @@ void Breath_En(void)
   Dispinfo.Breath_LM = 0;
   Dispinfo.Breath_Duty = 0;
   Dispinfo.Breath_Cycle = 0;
-  Dispinfo.Breath_Count = 100;
+  Dispinfo.Breath_Count = 50;
 	Dispinfo.Breath_Const = 0;
   Dispinfo.Breath_En = 1;
 	Dispinfo.Breath_Data = Disp_Bre_Paoma_List[Dispinfo.Breath_Num];   
 	Dispinfo.Breath_Dis_Data = Disp_Dis_Bre_Paoma_List[Dispinfo.Breath_Num];
 	
-	Dispinfo.Breath1_Num = 1;
-  Dispinfo.Breath1_LM = 0;
-  Dispinfo.Breath1_Cycle = 0;
-  Dispinfo.Breath1_Count = 100;
-	Dispinfo.Breath1_Const = 300;
-  Dispinfo.Breath1_En = 1;
-	Dispinfo.Breath1_Data = Disp_Bre2_Paoma_List[Dispinfo.Breath1_Num];   
-	Dispinfo.Breath1_Dis_Data = Disp_Dis_Bre2_Paoma_List[Dispinfo.Breath1_Num];
 	
-	Dispinfo.Disp_Data = BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data;
+	Dispinfo.Disp_Data = BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data|Dispinfo.Disp_Oil_Data|DISP_UI_LOG;
 	Dispinfo.Disp_EN = 1;
 }
 
@@ -189,13 +158,43 @@ void Breath_Disp(void)
 
 void   Get_OutGear_Data(void)
 {
-  if(Out_Mode == 0)
+  if(Out_Mode >=10 )
 	{
-	  Dispinfo.Disp_OutGear_Data = DISP_ECO_LOG;
+	  Dispinfo.Disp_OutGear_Data = _t_list_digit_list_d1[(Out_Mode%10)] | c_bit_7|c_bit_8;
 	}
-	else if(Out_Mode == 1)
+	else
 	{
-	  Dispinfo.Disp_OutGear_Data = DISP_BOOST_LOG;
+	  Dispinfo.Disp_OutGear_Data = _t_list_digit_list_d1[(Out_Mode%10)];
+	}
+  Dispinfo.Disp_OutGear_Data |= DISP_W_LOG;
+	
+	if(POWER_STATE)
+	{
+		Dispinfo.Disp_OutGear_Data &= ~DISP_LIGHT_LOG;
+	}
+	else
+	{
+		Dispinfo.Disp_OutGear_Data |= DISP_LIGHT_LOG;
+	}
+}
+
+void  Get_OilDisp_Data(void)
+{
+	if(BatInfo.Oil_Time > 120000)
+	{
+		Dispinfo.Disp_Oil_Data = 0;
+	}
+	else if(BatInfo.Oil_Time > 80000)
+	{
+		Dispinfo.Disp_Oil_Data = c_bit_23;
+	}
+	else if(BatInfo.Oil_Time > 40000)
+	{
+	  Dispinfo.Disp_Oil_Data = c_bit_22|c_bit_23;
+	}
+	else
+	{
+		Dispinfo.Disp_Oil_Data = c_bit_21|c_bit_22|c_bit_23;
 	}
 }
 
@@ -228,7 +227,7 @@ void   Breath_Deal(void)
 		{
 			if(Dispinfo.Breath_Cycle < Dispinfo.Breath_Count)
 			{ 
-				Dispinfo.Breath_Cycle+=5;
+				Dispinfo.Breath_Cycle+=1;
 			}
 			else
 			{
@@ -249,9 +248,14 @@ void   Breath_Deal(void)
 										Dispinfo.Breath_Num = 1;
 										Dispinfo.Breath_LM = 1;
 										Dispinfo.Breath_Duty = Dispinfo.Breath_Count;
+										Dispinfo.Breath_Data = Disp_Bre1_Paoma_List[Dispinfo.Breath_Num];   
+										Dispinfo.Breath_Dis_Data = Disp_Dis_Bre1_Paoma_List[Dispinfo.Breath_Num];										
 									}
-									Dispinfo.Breath_Data = Disp_Bre_Paoma_List[Dispinfo.Breath_Num];   
-									Dispinfo.Breath_Dis_Data = Disp_Dis_Bre_Paoma_List[Dispinfo.Breath_Num];
+									else
+									{
+										Dispinfo.Breath_Data = Disp_Bre_Paoma_List[Dispinfo.Breath_Num];   
+										Dispinfo.Breath_Dis_Data = Disp_Dis_Bre_Paoma_List[Dispinfo.Breath_Num];	
+									}
 								}
 								else
 								{
@@ -259,10 +263,10 @@ void   Breath_Deal(void)
 								}
 						}
 				 }
-//				 else if(Dispinfo.Breath_LM < Dispinfo.Breath_Const)
-//				 {
-//						Dispinfo.Breath_LM++;
-//				 }
+				 else if(Dispinfo.Breath_LM < Dispinfo.Breath_Const)
+				 {
+						Dispinfo.Breath_LM++;
+				 }
 				 else
 				 {
 						 if(Dispinfo.Breath_Duty > 0){Dispinfo.Breath_Duty--;}
@@ -273,7 +277,6 @@ void   Breath_Deal(void)
 								if(Dispinfo.Breath_Num)
 								{
 									Dispinfo.Breath_LM = 0;
-									
 									Dispinfo.Breath_LM = 1;
 									Dispinfo.Breath_Duty = Dispinfo.Breath_Count;
 									Dispinfo.Breath_Num++;
@@ -282,9 +285,18 @@ void   Breath_Deal(void)
 										Dispinfo.Breath_Num = 1;
 										Dispinfo.Breath_LM = 0;
 										Dispinfo.Breath_Duty = 0;
+										Dispinfo.Breath_Data = Disp_Bre_Paoma_List[Dispinfo.Breath_Num];   
+										Dispinfo.Breath_Dis_Data = Disp_Dis_Bre_Paoma_List[Dispinfo.Breath_Num];
+                    if(Dispinfo.Disp_Task == SmokStop)
+										{
+										  Breath_Disp();
+										}											
 									}
-									Dispinfo.Breath_Data = Disp_Bre_Paoma_List[Dispinfo.Breath_Num];   
-				          Dispinfo.Breath_Dis_Data = Disp_Dis_Bre_Paoma_List[Dispinfo.Breath_Num];
+									else
+									{
+										Dispinfo.Breath_Data = Disp_Bre1_Paoma_List[Dispinfo.Breath_Num];   
+										Dispinfo.Breath_Dis_Data = Disp_Dis_Bre1_Paoma_List[Dispinfo.Breath_Num];
+									}
 								}
 								else
 								{
@@ -295,103 +307,13 @@ void   Breath_Deal(void)
 			}
 			if(Dispinfo.Breath_Cycle < Dispinfo.Breath_Duty)
 			{  
-				Dispinfo.Disp_Data  |= Dispinfo.Breath_Data;   
+				Dispinfo.Disp_Data_1  |= Dispinfo.Breath_Data;   
 			}
 			else
 			{   
-				Dispinfo.Disp_Data  &= Dispinfo.Breath_Dis_Data; 
+				Dispinfo.Disp_Data_1  &= Dispinfo.Breath_Dis_Data; 
 			}
 		}
-		
-		if(Dispinfo.Breath1_En)
-		{
-			if(Dispinfo.Breath1_Cycle < Dispinfo.Breath1_Count)
-			{ 
-				Dispinfo.Breath1_Cycle+=5;
-			}
-			else
-			{
-				 Dispinfo.Breath1_Cycle = 0;
-				 if(Dispinfo.Breath1_LM == 0)
-				 {
-						if(Dispinfo.Breath1_Duty <= Dispinfo.Breath1_Count){Dispinfo.Breath1_Duty++;}
-						else
-						{
-								if(Dispinfo.Breath1_Num)
-								{
-									Dispinfo.Breath1_LM = 1;
-									Dispinfo.Breath1_LM = 0;
-									Dispinfo.Breath1_Duty = 0;
-									Dispinfo.Breath1_Num++;
-									if(Dispinfo.Breath1_Num > 3)
-									{
-										Dispinfo.Breath1_Num = 1;
-										Dispinfo.Breath1_LM = 1;
-										Dispinfo.Breath1_Duty = Dispinfo.Breath1_Count;
-										Dispinfo.Breath1_Data = Disp_Bre1_Paoma_List[Dispinfo.Breath1_Num];   
-										Dispinfo.Breath1_Dis_Data = Disp_Dis_Bre1_Paoma_List[Dispinfo.Breath1_Num];
-									}
-									else
-									{
-										Dispinfo.Breath1_Data = Disp_Bre2_Paoma_List[Dispinfo.Breath1_Num];   
-										Dispinfo.Breath1_Dis_Data = Disp_Dis_Bre2_Paoma_List[Dispinfo.Breath1_Num];
-									}
-								}
-								else
-								{
-									Dispinfo.Breath1_En = 0;
-								}
-						}
-				 }
-				 else if(Dispinfo.Breath1_LM < Dispinfo.Breath1_Const)
-				 {
-						Dispinfo.Breath1_LM++;
-				 }
-				 else
-				 {
-						 if(Dispinfo.Breath1_Duty > 0){Dispinfo.Breath1_Duty--;}
-						 else
-						 {
-								if(Dispinfo.Breath1_Num)
-								{
-									Dispinfo.Breath1_LM = 0;
-
-									Dispinfo.Breath1_LM = Dispinfo.Breath1_Const;
-									Dispinfo.Breath1_Duty = Dispinfo.Breath1_Count;
-									Dispinfo.Breath1_Num++;
-									if(Dispinfo.Breath1_Num > 3)
-									{
-										Dispinfo.Breath1_Num = 1;
-										Dispinfo.Breath1_LM = 0;
-										Dispinfo.Breath1_Duty = 0;
-										Dispinfo.Breath1_Data = Disp_Bre2_Paoma_List[Dispinfo.Breath1_Num];   
-										Dispinfo.Breath1_Dis_Data = Disp_Dis_Bre2_Paoma_List[Dispinfo.Breath1_Num];
-									}
-									else
-									{
-										Dispinfo.Breath1_Data = Disp_Bre1_Paoma_List[Dispinfo.Breath1_Num];   
-										Dispinfo.Breath1_Dis_Data = Disp_Dis_Bre1_Paoma_List[Dispinfo.Breath1_Num];
-								  }
-								}
-								else
-								{
-									Dispinfo.Breath1_En = 0;
-								}
-						 }
-				 }
-			}
-			if(Dispinfo.Breath1_Cycle < Dispinfo.Breath1_Duty)
-			{  
-				Dispinfo.Disp_Data  |= Dispinfo.Breath1_Data;   
-			}
-			else
-			{   
-				Dispinfo.Disp_Data  &= Dispinfo.Breath1_Dis_Data; 
-			}
-		}
-		
-		
-		
 }
 #endif
 
@@ -403,76 +325,70 @@ void   Disp_Waring_Deal(void)
 	    Dispinfo.Disp_Warning_En = 0;
 		  Get_OutGear_Data();
 		  Get_Bat_Leve_Map();
-
+      Get_OilDisp_Data();
 		  switch(Dispinfo.Disp_Task)
 			{
 				case PowerOnFast:
 					   Dispinfo.Disp_Error_En = 1;
-             Set_Disp_Num(1,0,100,0);
+             Set_Disp_Num(1,0,100,0,0);
 				break;
 				
 				case PowerOnReset:
 					   Dispinfo.Disp_Error_En = 1;
-             Set_Disp_Num(1,0,200,DISP_ALL);//					BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data
+             Set_Disp_Num(1,0,400,DISP_ALL,DISP_ALL);//					BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data
 				break;
 				
 				case  LowVol:
 					    Dispinfo.Disp_Error_En = 1;
-				      Set_Disp_Num(10,25,50,DISP_ALL);
+				      Set_Disp_Num(10,25,50,BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data|Dispinfo.Disp_Oil_Data|DISP_UI_LOG,DISP_ALL);
 				break;
 				
 				case  SmokStop:
 					    Dispinfo.Disp_Error_En = 0;
-				      Set_Disp_Num(1,0,500,BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data|DISP_UI_LOG);
+				      Set_Disp_Num(1,0,500,Dispinfo.Disp_Data,Dispinfo.Disp_Data_1);
 				break;
 				
 				
 				case  LowRes:  //短路  口味闪烁三次
 					    Dispinfo.Disp_Error_En = 1;
-				      Set_Disp_Num(3,25,50,DISP_ALL);
+				      Set_Disp_Num(3,25,50,DISP_ALL,DISP_ALL);
 
 				break;
 							
 				case  OverTime:
 					    Dispinfo.Disp_Error_En = 1;
-				      Set_Disp_Num(5,25,50,DISP_ALL);
+				      Set_Disp_Num(2,25,50,BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data|Dispinfo.Disp_Oil_Data|DISP_UI_LOG,DISP_ALL);
         break;				
 				
 				
 				case  Dis_Ovp:
 				      Dispinfo.Disp_Error_En = 0;
-				      Set_Disp_Num(1,0,100,0);
+				      Set_Disp_Num(1,0,100,0,0);
 				break;
 				
 				case  UsbIn:
 					    Dispinfo.Disp_Error_En = 0;
-				      Set_Disp_Num(1,0,0,0);
+				      Set_Disp_Num(1,0,0,0,0);
 				break;
 				
 				case  UsbOut:
 					    Dispinfo.Disp_Error_En = 0;
-				      Set_Disp_Num(1,0,500,BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data|DISP_UI_LOG);
+				      Set_Disp_Num(3,25,50,BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data|Dispinfo.Disp_Oil_Data|DISP_UI_LOG,DISP_ALL);
 				break;
 				
 				case  HighRes:
 					    Dispinfo.Disp_Error_En = 0;
-				      Set_Disp_Num(3,25,50,DISP_ALL);
+				      Set_Disp_Num(3,25,50,DISP_ALL,DISP_ALL);
 				break;
 				
-			  case PowerOff:
-			        Dispinfo.Disp_Error_En = 1;
-			        //Set_Disp_Num(20,0,5,0);
-				      Dispinfo.Disp_Num  = 20;
-	            Dispinfo.Disp_Time = 0;
-              Dispinfo.Disp_Low_Time  = 0;
-	            Dispinfo.Disp_High_Time  = 5;
-	            Dispinfo.Disp_Data  = DISP_ALL;
-	            //OutInfo.Out_Duty_Main_Deal_Flag = 0;
+			  case RL_In:
+			        Dispinfo.Disp_Error_En = 0;
+				      Set_Disp_Num(1,0,200,BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data|Dispinfo.Disp_Oil_Data|DISP_UI_LOG,0);
 			  break;
 			 
-			  case PowerOn:
+			  case RL_Out:
 			  	    Dispinfo.Disp_Error_En = 0;
-			        Set_Disp_Num(20,0,5,0);
+			        Set_Disp_Num(1,0,50,0,0);
 			  break;
 				
 				
@@ -484,8 +400,13 @@ void   Disp_Waring_Deal(void)
 
         case Dis_Start:
               Dispinfo.Disp_Error_En = 0;
-				      Set_Disp_Num(1,0,500,BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data|DISP_UI_LOG);	
+				      Set_Disp_Num(1,0,500,BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data|Dispinfo.Disp_Oil_Data|DISP_UI_LOG,DISP_ALL);	
         break;
+				
+				case Dis_Noheat:
+					    Dispinfo.Disp_Error_En = 0;
+				      Set_Disp_Num(2,25,50,DISP_ALL,DISP_ALL);
+				break;
 			}
 	 }
 }
@@ -519,20 +440,12 @@ void   DISP_Deal(void)
 						Get_Power_Rest_BatLeve();
 					  Disp_Power_Rest;
 					}
-          else if(Dispinfo.Disp_Task == PowerOn || Dispinfo.Disp_Task == OverTime || Dispinfo.Disp_Task == LowRes || Dispinfo.Disp_Task == LowVol)
-          {
-            //Dispinfo.Disp_Data = Smoke_Paoma_List[Dispinfo.Disp_Num % 11]|DISP_LIGHT_LOG;
-            Disp_NowStar_Data;
-          }
 					else
 					{  
-						 if(Dispinfo.Disp_Task == PowerOnReset)
-						 {
-							 Get_Usb_Ad();
-               if(BatInfo.Usb_Ad_Volt > 500){SysInfo.Sleep_Time = 30;}else{SysInfo.Sleep_Time = 0;}
-						 }
 						 Dispinfo.Disp_Task = Idle;
 					   Dispinfo.Disp_Data = 0;
+             Dispinfo.Disp_Data_1 =0;
+						 Need_Change_Flag = 0;
 				  	 Dispinfo.Disp_EN = 0;
 						 Dispinfo.Disp_Error_En  = 0;
 					}
@@ -540,15 +453,14 @@ void   DISP_Deal(void)
 		 }
 		 else
 		 { 
-			   if(Dispinfo.Disp_Task == PowerOn)
-			   {
-						Dispinfo.Disp_Data = Smoke_Paoma_1_List[(20 - Dispinfo.Disp_Num) % 20];
-			   }
-         else if(Dispinfo.Disp_Task == PowerOff)
-         {
-            Dispinfo.Disp_Data = Smoke_Paoma_1_List[(Dispinfo.Disp_Num-1) % 20];
-         }
-         Dispinfo.Disp_EN = 1;
+			 if(Dispinfo.Disp_Task == PowerOnReset)
+			 {
+					if(Dispinfo.Disp_Time >= 200)
+					{
+						Dispinfo.Disp_Data = BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data|Dispinfo.Disp_Oil_Data|DISP_UI_LOG;
+					}
+			 }
+       Dispinfo.Disp_EN = 1;
 		 }	
 	}
   else if(USBIN)
@@ -556,52 +468,51 @@ void   DISP_Deal(void)
 		SysInfo.Sleep_Time = 30;
 	  if(!BatInfo.Ovp_En)
     {
-      if(BatInfo.Usb_Ad_Volt >= 1150)
+      if (BatInfo.Usb_Ad_Volt >= 1150)
       {
-				if(CHRG_IO)
-				{
-					if(++BatInfo.OvpOn_Cnt >= 50)
-					{
-						BatInfo.OvpOn_Cnt = 0;
-						BatInfo.Ovp_En = 1;
-						Disp_Ovp_EN;
-					}
-					return;
-				 }
-			 }
-		 }
-		 else
-		 {   
-				 if(!CHRG_IO||BatInfo.Usb_Ad_Volt < 1000)
-				 {
-					 if(++BatInfo.OvpOff_Cnt >= 50)
-					 {
-						 BatInfo.OvpOff_Cnt = 0;
-						 BatInfo.Ovp_En = 0;
-//             Set_Breath_Led_Num(100,0,100,0x17);
-					 }
-				 }
-//				 Close_Led_ALL();
-				 Dispinfo.Disp_Data = 0; 
-				 Dispinfo.Disp_EN = 0;	
-				 return;
-		 }
+        if (CHRG_IO)
+        {
+          if (++BatInfo.OvpOn_Cnt >= 50)
+          {
+            BatInfo.OvpOn_Cnt = 0;
+            BatInfo.Ovp_En = 1;
+            Disp_Ovp_EN;
+          }
+          return;
+        }
+      }
+    }
+    else
+    {
+      if (!CHRG_IO || BatInfo.Usb_Ad_Volt < 1000)
+      {
+        if (++BatInfo.OvpOff_Cnt >= 50)
+        {
+          BatInfo.OvpOff_Cnt = 0;
+          BatInfo.Ovp_En = 0;
+        }
+      }
+      Dispinfo.Disp_Data = 0;
+      Dispinfo.Disp_Data_1 = 0;
+      Dispinfo.Disp_EN = 0;
+      return;
+    }
 
-		 Get_Bat_Leve_Map();
-     //Choose_Led();
+     Get_Bat_Leve_Map();
 		 if(!BatInfo.Usb_Full_Flag)
 		 {
-				  if((BatInfo.Bat_Leve > 98 && BatInfo.Bat_Volt >= 4150)||(BatInfo.Bat_Leve >= 99 && CHRG_IO))
+				  if((Bat_Leve >= 9 && BatInfo.Bat_Volt >= 4100)||(Bat_Leve >= 9 && CHRG_IO))
 					{
 						if(++BatInfo.Usb_Full_Flag_Cnt >3000)
-						{	
+						{
 							BatInfo.Usb_Full_Flag_Cnt= 0;
+							
 							BatInfo.Usb_Full_Flag = 1;
-							BatInfo.Usb_Disp_Full_Cnt = 100;
-							return;  
+							BatInfo.Usb_Disp_Full_Cnt = 500;
+							return;
 						}
 					}
-					Dispinfo.Disp_Usb_Data = BatInfo.Bat_Leve_Data;
+					Dispinfo.Disp_Usb_Data = BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data|Dispinfo.Disp_Oil_Data;
 					if(BatInfo.Usb_Paoma_Time < 50)
           {
 					  BatInfo.Usb_Paoma_Time++;
@@ -626,61 +537,25 @@ void   DISP_Deal(void)
                BatInfo.Charge_Disp_Flg = 0;
              }
 					}
-
-					Dispinfo.Disp_Data = Dispinfo.Disp_Usb_Data;  
+					Dispinfo.Disp_Data = Dispinfo.Disp_Usb_Data;
+          Dispinfo.Disp_Data_1 = DISP_ALL;
 					Dispinfo.Disp_EN = 1;
 		 }
 		 else
 		 { 
-//			  Dispinfo.Disp_Data  = 0;
-//			  Dispinfo.Disp_EN = 0;
-				if(BatInfo.Usb_Disp_Full_Cnt){	BatInfo.Usb_Disp_Full_Cnt --; Dispinfo.Disp_Data = (BatInfo.Bat_Leve_Data); Dispinfo.Disp_EN = 1; }
+				if(BatInfo.Usb_Disp_Full_Cnt){	BatInfo.Usb_Disp_Full_Cnt --;  Dispinfo.Disp_Data |= DISP_LIGHT_LOG;Dispinfo.Disp_EN = 1; }
 				else
 				{
 					Dispinfo.Disp_Data = 0;
+          Dispinfo.Disp_Data_1 = 0;
 					Dispinfo.Disp_EN = 0;
 					SysInfo.Sleep_Time = 30;
 				}
-				
-//				if(BatInfo.Bat_Volt < 4050)
-//				{
-//				  BatInfo.Usb_Full_Flag = 0;
-//				}
 		 }
-		 
 	}
 	else if(OUTLOAD)
 	{
     SysInfo.Sleep_Time = 30;
-		
-		if(BatInfo.Bat_Down_En == 2)
-		{
-		  BatInfo.Bat_Down_En = 0;
-			BatInfo.Bat_Leve_Last--;
-		  BatInfo.Bat_Leve = BatInfo.Bat_Leve_Last;
-		}
-//    //Dispinfo.Disp_Out_Data = 0;
-//    if(Dispinfo.sys_led_display_isr_cnt < 20)//0.2S
-//    {
-//      Dispinfo.sys_led_display_isr_cnt++;
-//    }
-//    else
-//    {
-//      Dispinfo.sys_led_display_isr_cnt = 1;
-//      if(Dispinfo.sys_Display_Cnt < 10)
-//      {
-//        Dispinfo.sys_Display_Cnt++;
-//      }
-//			else{Dispinfo.sys_Display_Cnt = 0;}
-//      if(Dispinfo.sys_Display_Oil_Cnt < 10)
-//      {
-//        Dispinfo.sys_Display_Oil_Cnt++;
-//      }
-//			else{Dispinfo.sys_Display_Oil_Cnt = 0;}
-//      Dispinfo.Disp_Out_Data = Smoke_Paoma_List[Dispinfo.sys_Display_Cnt]|Oil_Paoma_List[Dispinfo.sys_Display_Oil_Cnt];
-//    }
-//    Dispinfo.Disp_Data = Dispinfo.Disp_Out_Data|BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data;
-//	  Dispinfo.Disp_EN = 1;
 	}	
 }
 
@@ -690,216 +565,91 @@ void   DISP_Deal(void)
 u8   Disp_Cycle_Cnt;
 
 
+
 void   Disp_Driver(void)
 {  
-	
 	if(Dispinfo.No_Disp_State){return;}
-	
-
 	if(Disp_Cycle_Cnt < 1){Disp_Cycle_Cnt++;}
 	else
-	{  
-     Disp_Cycle_Cnt = 1;		
+	{
+     Disp_Cycle_Cnt = 1;
 	   //Dispinfo.Disp_Breath_En = 1;
 	   SEG_ALL_IN;
    if(Dispinfo.Disp_EN)
 	 {
-		 
-#if 0
-	    switch(Dispinfo.Disp_offset)
-			{
-				case 0: if(Dispinfo.Disp_Data & c_bit_0)  {PIN3_L;PIN5_H;}     break;//A4  3 5
-			  case 1: if(Dispinfo.Disp_Data & c_bit_1)  {PIN1_L;PIN5_H;}     break;//E3  1 5
-				case 2: if(Dispinfo.Disp_Data & c_bit_2)  {PIN4_L;PIN5_H;}     break;//B4  4 5
-				case 3: if(Dispinfo.Disp_Data & c_bit_3)  {PIN5_L;PIN4_H;}     break;//D3  5 4 
-				case 4: if(Dispinfo.Disp_Data & c_bit_4)  {PIN3_L;PIN4_H;}     break;//C3  3 4 
-				case 5: if(Dispinfo.Disp_Data & c_bit_5)  {PIN2_L;PIN5_H;}     break;//F3  2 5
-				case 6: if(Dispinfo.Disp_Data & c_bit_6)  {PIN2_L;PIN4_H;}     break;//B3  2 4 
-				case 7: if(Dispinfo.Disp_Data & c_bit_7)  {PIN1_L;PIN4_H;}     break;//A3  1 4
-				case 8: if(Dispinfo.Disp_Data & c_bit_8)  {PIN5_L;PIN3_H;}     break;//F2  5 3
-				case 9: if(Dispinfo.Disp_Data & c_bit_9)  {PIN4_L;PIN3_H;}     break;//E2  4 3
-				case 10:if(Dispinfo.Disp_Data & c_bit_10) {PIN2_L;PIN3_H;}     break;//D2  2 3
-			  case 11:if(Dispinfo.Disp_Data & c_bit_11) {PIN1_L;PIN3_H;}     break;//C2  1 3
-				case 12:if(Dispinfo.Disp_Data & c_bit_12) {PIN5_L;PIN2_H;}     break;//B2  5 2
-				case 13:if(Dispinfo.Disp_Data & c_bit_13) {PIN2_L;PIN1_H;}     break;//A1  2 1
-				case 14:if(Dispinfo.Disp_Data & c_bit_14) {PIN3_L;PIN1_H;}     break;//B1  3 1
-				case 15:if(Dispinfo.Disp_Data & c_bit_15) {PIN4_L;PIN1_H;}     break;//C1  4 1
-				case 16:if(Dispinfo.Disp_Data & c_bit_16) {PIN5_L;PIN1_H;}     break;//D1  5 1  
-				case 17:if(Dispinfo.Disp_Data & c_bit_17) {PIN1_L;PIN2_H;}     break;//E1  1 2
-				case 18:if(Dispinfo.Disp_Data & c_bit_18) {PIN3_L;PIN2_H;}     break;//F1  3 2
-				case 19:if(Dispinfo.Disp_Data & c_bit_19) {PIN4_L;PIN2_H;}     break;//A2	 4 2		 
-			
-			}
-			if(Dispinfo.Disp_offset < 19){Dispinfo.Disp_offset++;}else{Dispinfo.Disp_offset = 0;}
-#else
-
-
         #if 1
          switch(Dispinfo.Disp_offset)
 				 {	
+					case 1:PIN1_L;
+						if(Dispinfo.Disp_Data_1 & c_bit_0) {PIN2_H;}//
+						if(Dispinfo.Disp_Data_1 & c_bit_1) {PIN3_H;}//
+						if(Dispinfo.Disp_Data_1 & c_bit_2) {PIN4_H;}//
+						if(Dispinfo.Disp_Data_1 & c_bit_3) {PIN5_H;}//
+            if(Dispinfo.Disp_Data_1 & c_bit_4) {PIN6_H;}//
+            if(Dispinfo.Disp_Data_1 & c_bit_5) {PIN7_H;}//
+         break;
 
-					case 0:PIN8_L;
-							 if(Dispinfo.Disp_Data & c_bit_0) {PIN1_H;}//A8
-							 if(Dispinfo.Disp_Data & c_bit_1) {PIN2_H;}//B8
-							 if(Dispinfo.Disp_Data & c_bit_2) {PIN3_H;}//C8
-							 if(Dispinfo.Disp_Data & c_bit_3) {PIN4_H;}//D8
-							 if(Dispinfo.Disp_Data & c_bit_4) {PIN5_H;}//E8
-							 if(Dispinfo.Disp_Data & c_bit_5) {PIN6_H;}//F8
-							 if(Dispinfo.Disp_Data & c_bit_6) {PIN7_H;}//G8
-					break;
-							 
-					case 1:PIN7_L;
-						     if(Dispinfo.Disp_Data & c_bit_7)  {PIN1_H;}//A7
- 						     if(Dispinfo.Disp_Data & c_bit_8)  {PIN2_H;}//B7
-								 if(Dispinfo.Disp_Data & c_bit_9)  {PIN3_H;}//C7
-						     if(Dispinfo.Disp_Data & c_bit_10) {PIN4_H;}//D7
-                 if(Dispinfo.Disp_Data & c_bit_11) {PIN5_H;}//E7
-								 if(Dispinfo.Disp_Data & c_bit_12) {PIN6_H;}//F7
-                 if(Dispinfo.Disp_Data & c_bit_13) {PIN8_H;}//G7
-					break;
-					
-					case 2:PIN6_L;
-						     if(Dispinfo.Disp_Data & c_bit_14) {PIN1_H;}//A6
-								 if(Dispinfo.Disp_Data & c_bit_15) {PIN2_H;}//B6
-								 if(Dispinfo.Disp_Data & c_bit_16) {PIN3_H;}//C6
-					break;
-					
-					case 3:PIN1_L;
-						     if(Dispinfo.Disp_Data & c_bit_17) {PIN2_H;}//A1
-					       if(Dispinfo.Disp_Data & c_bit_18) {PIN3_H;}//B1
-							   if(Dispinfo.Disp_Data & c_bit_19) {PIN4_H;}//C1
-							   if(Dispinfo.Disp_Data & c_bit_20) {PIN5_H;}//D1
-                 if(Dispinfo.Disp_Data & c_bit_21) {PIN6_H;}//E1
-								 if(Dispinfo.Disp_Data & c_bit_20) {PIN7_H;}//F1
-                 if(Dispinfo.Disp_Data & c_bit_19) {PIN8_H;}//G1
-					break;
-					
-					
-					case 4:PIN2_L;
-						     if(Dispinfo.Disp_Data & c_bit_18) {PIN1_H;}//A2
-					       if(Dispinfo.Disp_Data & c_bit_22) {PIN3_H;}//B2
-							   if(Dispinfo.Disp_Data & c_bit_19) {PIN4_H;}//C2
-							   if(Dispinfo.Disp_Data & c_bit_23) {PIN5_H;}//D2
-                 if(Dispinfo.Disp_Data & c_bit_19) {PIN6_H;}//E2
-								 if(Dispinfo.Disp_Data & c_bit_24) {PIN7_H;}//F2
-                 if(Dispinfo.Disp_Data & c_bit_24) {PIN8_H;}//G2
+         case 2:PIN2_L
+					  if(Dispinfo.Disp_Data_1   & c_bit_6 ) {PIN1_H;}//
+					  if(Dispinfo.Disp_Data_1   & c_bit_7 ) {PIN3_H;}//
+					  if(Dispinfo.Disp_Data_1   & c_bit_8 ) {PIN4_H;}//
+            if(Dispinfo.Disp_Data     & c_bit_11 ) {PIN5_H;}//
+            if(Dispinfo.Disp_Data     & c_bit_12 ){PIN6_H;}//
+            if(Dispinfo.Disp_Data     & c_bit_13 ){PIN7_H;}//
 					break;
 
-          case 5:PIN3_L;
-						     if(Dispinfo.Disp_Data & c_bit_24) {PIN1_H;}//A3
-					       if(Dispinfo.Disp_Data & c_bit_24) {PIN2_H;}//B3
-							   if(Dispinfo.Disp_Data & c_bit_25) {PIN4_H;}//C3
-							   if(Dispinfo.Disp_Data & c_bit_25) {PIN5_H;}//D3
-                 if(Dispinfo.Disp_Data & c_bit_25) {PIN6_H;}//E3
-								 if(Dispinfo.Disp_Data & c_bit_25) {PIN7_H;}//F3
-                 if(Dispinfo.Disp_Data & c_bit_26) {PIN8_H;}//G3
-					break;
-								 
-					case 6:PIN4_L;
-                 if(Dispinfo.Disp_Data & c_bit_26) {PIN1_H;}//A4
-					       if(Dispinfo.Disp_Data & c_bit_26) {PIN2_H;}//B4
-							   if(Dispinfo.Disp_Data & c_bit_27) {PIN3_H;}//C4
-							   if(Dispinfo.Disp_Data & c_bit_27) {PIN5_H;}//D4
-                 if(Dispinfo.Disp_Data & c_bit_27) {PIN6_H;}//E4
-								 if(Dispinfo.Disp_Data & c_bit_28) {PIN7_H;}//F4
-                 if(Dispinfo.Disp_Data & c_bit_28) {PIN8_H;}//G4
-          break;	
-
-					case 7:PIN5_L;
-                 if(Dispinfo.Disp_Data & c_bit_29) {PIN1_H;}//A5
-					       if(Dispinfo.Disp_Data & c_bit_29) {PIN2_H;}//B5
-							   if(Dispinfo.Disp_Data & c_bit_29) {PIN3_H;}//C5
-							   if(Dispinfo.Disp_Data & c_bit_29) {PIN4_H;}//D5
-                 if(Dispinfo.Disp_Data & c_bit_14) {PIN6_H;}//E5
-								 if(Dispinfo.Disp_Data & c_bit_14) {PIN7_H;}//F5
-                 if(Dispinfo.Disp_Data & c_bit_14) {PIN8_H;}//G5
-					break;
-						 		 
-					case 8:PIN6_L;
-								 if(Dispinfo.Disp_Data & c_bit_15) {PIN2_H;}//B6
-								 if(Dispinfo.Disp_Data & c_bit_16) {PIN3_H;}//C6
+          case 3:PIN3_L
+            if(Dispinfo.Disp_Data   & c_bit_14 ) {PIN1_H;}//
+					  if(Dispinfo.Disp_Data   & c_bit_15 ) {PIN2_H;}//
+					  if(Dispinfo.Disp_Data   & c_bit_16 ) {PIN4_H;}//
+            if(Dispinfo.Disp_Data   & c_bit_17 ) {PIN5_H;}//
+            if(Dispinfo.Disp_Data   & c_bit_18 ) {PIN6_H;}//
+            if(Dispinfo.Disp_Data   & c_bit_19 ) {PIN7_H;}//
           break;
-								 
-//					case 9:PIN6_L;
-//				          if(Dispinfo.Disp_Data & c_bit_15) {PIN2_H;}//B6
-//				          if(Dispinfo.Disp_Data & c_bit_16) {PIN3_H;}//C6
-//          break;
-								 
+							 
+					case 4:PIN4_L;
+            if(Dispinfo.Disp_Data     & c_bit_20 ) {PIN1_H;}//
+					  if(Dispinfo.Disp_Data     & c_bit_21 ) {PIN2_H;}//
+					  if(Dispinfo.Disp_Data     & c_bit_22 ) {PIN3_H;}//
+            if(Dispinfo.Disp_Data_1   & c_bit_9  ) {PIN5_H;}//
+            if(Dispinfo.Disp_Data     & c_bit_23 ) {PIN6_H;}//
+            if(Dispinfo.Disp_Data_1   & c_bit_10 ) {PIN7_H;}//
+					break;
+					
+					case 5:PIN5_L;
+            if(Dispinfo.Disp_Data_1   & c_bit_11 ) {PIN1_H;}//
+					  if(Dispinfo.Disp_Data_1   & c_bit_12 ) {PIN2_H;}//
+					  if(Dispinfo.Disp_Data_1   & c_bit_13 ) {PIN3_H;}//
+            if(Dispinfo.Disp_Data_1   & c_bit_14 ) {PIN4_H;}//
+            if(Dispinfo.Disp_Data_1   & c_bit_15 ) {PIN6_H;}//
+            if(Dispinfo.Disp_Data_1   & c_bit_16 ) {PIN7_H;}//
+					break;
+					
+					case 6:PIN6_L;
+            if(Dispinfo.Disp_Data   & c_bit_7 ) {PIN1_H;}//
+					  if(Dispinfo.Disp_Data   & c_bit_8 )  {PIN2_H;}//
+					  if(Dispinfo.Disp_Data   & c_bit_0 )  {PIN3_H;}//
+            if(Dispinfo.Disp_Data   & c_bit_1 )  {PIN4_H;}//
+            if(Dispinfo.Disp_Data   & c_bit_2 ) {PIN5_H;}//
+            if(Dispinfo.Disp_Data   & c_bit_3 ) {PIN7_H;}//
+					break;
+
+          case 7:PIN7_L;
+						if(Dispinfo.Disp_Data   & c_bit_4 ) {PIN1_H;}//
+					  if(Dispinfo.Disp_Data   & c_bit_5 ) {PIN2_H;}//
+					  if(Dispinfo.Disp_Data   & c_bit_6 ) {PIN3_H;}//
+            if(Dispinfo.Disp_Data   & c_bit_9 ) {PIN4_H;}//
+            if(Dispinfo.Disp_Data   & c_bit_10 ){PIN5_H;}//
+          break;	 		 
 				}
-				 if((Dispinfo.Disp_Data & c_bit_14))//Out_Mode == 1 && 
-				 {
-						if(Dispinfo.Disp_offset < 8){Dispinfo.Disp_offset++;}else{Dispinfo.Disp_offset = 0;}
-			   }
-				 else
-				 {
-				    if(Dispinfo.Disp_offset < 7){Dispinfo.Disp_offset++;}else{Dispinfo.Disp_offset = 0;}
-				 }
-			 #else
-         switch(Dispinfo.Disp_offset)
-				 {	 
-					case 0:PIN1_L;    
-						     if(Dispinfo.Disp_Data & c_bit_17) {PIN2_H;}//E1
- 						     if(Dispinfo.Disp_Data & c_bit_11) {PIN3_H;}//C2
+				if(Dispinfo.Disp_offset < 7){Dispinfo.Disp_offset++;}else{Dispinfo.Disp_offset = 1;}
+      #endif
 
-					break;
-								 
-					case 1:PIN1_L; 
-								 if(Dispinfo.Disp_Data & c_bit_7)  {PIN4_H;}//A3
-						     if(Dispinfo.Disp_Data & c_bit_1)  {PIN5_H;}//E3
-          break;  					
-					
-					case 2:PIN2_L;
-						     if(Dispinfo.Disp_Data & c_bit_13) {PIN1_H;}//A1
-						     if(Dispinfo.Disp_Data & c_bit_10) {PIN3_H;}//D2
-
-					break;
-								 
-					case 3:PIN2_L;
-								 if(Dispinfo.Disp_Data & c_bit_6)  {PIN4_H;}//B3
-					       if(Dispinfo.Disp_Data & c_bit_5)  {PIN5_H;}//F3
-          break;					
-					
-					case 4:PIN3_L;
-						     if(Dispinfo.Disp_Data & c_bit_14) {PIN1_H;}//B1
-							   if(Dispinfo.Disp_Data & c_bit_18) {PIN2_H;}//F1
-
-					break;
-								 
-					case 5:PIN3_L;
-						     if(Dispinfo.Disp_Data & c_bit_4)  {PIN4_H;}//C3
-					       if(Dispinfo.Disp_Data & c_bit_0)  {PIN5_H;}//A4
-          break; 					
-					
-					case 6:PIN4_L;
-						     if(Dispinfo.Disp_Data & c_bit_15) {PIN1_H;}//C1
-					       if(Dispinfo.Disp_Data & c_bit_19) {PIN2_H;}//A2
-
-					break;
-					case 7:PIN4_L;
-							   if(Dispinfo.Disp_Data & c_bit_9)  {PIN3_H;}//E2
-							   if(Dispinfo.Disp_Data & c_bit_2)  {PIN5_H;}//B4
-          break;					
-					
-					
-					case 8:PIN5_L;
-						     if(Dispinfo.Disp_Data & c_bit_16) {PIN1_H;}//D1
-						     if(Dispinfo.Disp_Data & c_bit_12) {PIN2_H;}//B2  
-
-					break;
-					
-          case 9: PIN5_L;
-						     if(Dispinfo.Disp_Data & c_bit_8)  {PIN3_H;}//F2
-					       if(Dispinfo.Disp_Data & c_bit_3)  {PIN4_H;}//D3 
-          break; 					
-				}
-				 if(Dispinfo.Disp_offset < 9){Dispinfo.Disp_offset++;}else{Dispinfo.Disp_offset = 0;}
-       #endif 
-				 
-				 
-
-#endif
-
-	 }else{Dispinfo.Disp_offset = 0;}
+	 }
+   else
+   {
+     Dispinfo.Disp_offset = 0;
+   }
  } 
 }
 
