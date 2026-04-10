@@ -12,6 +12,22 @@ static void App_InitRuntimeState(void)
   AppState_Init();
 }
 
+static void App_RunForegroundPhase(void)
+{
+  AppForeground_HandleOutput();
+  AppForeground_HandleDisplay();
+}
+
+static void App_RunTaskPhase(void)
+{
+  AppTasks_Run();
+}
+
+static void App_RunStatePhase(void)
+{
+  AppState_Update();
+}
+
 void App_Init(void)
 {
   AppHardware_Init();
@@ -21,7 +37,7 @@ void App_Init(void)
 
 void App_Run(void)
 {
-  AppForeground_Run();
-  AppTasks_Run();
-  AppState_Update();
+  App_RunForegroundPhase();
+  App_RunTaskPhase();
+  App_RunStatePhase();
 }
