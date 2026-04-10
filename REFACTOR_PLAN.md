@@ -113,6 +113,7 @@
 - Refactored `User/Sleep.c` wake-source GPIO/EXTI setup through a shared internal helper, keeping the existing wake-source entry functions for readability.
 - Refactored `User/Sleep.c` stop entry flow into named internal steps and replaced the LPTIM sleep `goto` with an equivalent loop.
 - Refactored `User/Sleep.c` GPIO sleep setup into a shared low-power pin helper while preserving each pin's configured level, pull, and mode.
+- Refactored `Src/ms32c001_it.c` wake EXTI handlers through a shared helper so all sleep wake interrupts clear flags and set the wake marker consistently.
 - Added `Src/boot_data.c` and `Inc/boot_data.h` to isolate retained startup data handling.
 - Added `Inc/base_types.h` as the shared base type definition layer.
 - Added `Inc/app_internal.h` so new framework modules no longer depend directly on `user.h`.

@@ -39,6 +39,15 @@
 /* Private variables ---------------------------------------------------------*/
 /* Private function prototypes -----------------------------------------------*/
 /* Private user code ---------------------------------------------------------*/
+static void Wake_HandleExtiLine(uint32_t line)
+{
+  if(LL_EXTI_IsActiveFlag(line))
+  {
+    LL_EXTI_ClearFlag(line);
+    Wake_Interrupt_Flag = 1;
+  }
+}
+
 /* External variables --------------------------------------------------------*/
 
 /******************************************************************************/
@@ -86,57 +95,20 @@ void SysTick_Handler(void)
 }
 void EXTI0_1_IRQHandler(void)
 {
-  /* Handle EXTI interrupt request */
-  if(LL_EXTI_IsActiveFlag(LL_EXTI_LINE_0))
-  {
-    LL_EXTI_ClearFlag(LL_EXTI_LINE_0);
-		Wake_Interrupt_Flag = 1;
-  }
-	if(LL_EXTI_IsActiveFlag(LL_EXTI_LINE_1))
-  {
-    LL_EXTI_ClearFlag(LL_EXTI_LINE_1);
-		Wake_Interrupt_Flag = 1;
-  }
+  Wake_HandleExtiLine(LL_EXTI_LINE_0);
+  Wake_HandleExtiLine(LL_EXTI_LINE_1);
 }
 void EXTI2_3_IRQHandler(void)
 {
-  /* Handle EXTI interrupt request */
-  if(LL_EXTI_IsActiveFlag(LL_EXTI_LINE_2))
-  {
-    LL_EXTI_ClearFlag(LL_EXTI_LINE_2);
-		Wake_Interrupt_Flag = 1;
-  }
-	if(LL_EXTI_IsActiveFlag(LL_EXTI_LINE_3))
-  {
-    LL_EXTI_ClearFlag(LL_EXTI_LINE_3);
-		Wake_Interrupt_Flag = 1;
-  }
+  Wake_HandleExtiLine(LL_EXTI_LINE_2);
+  Wake_HandleExtiLine(LL_EXTI_LINE_3);
 }
 void EXTI4_15_IRQHandler(void)
 {
-  /* Handle EXTI interrupt request */
-  if(LL_EXTI_IsActiveFlag(LL_EXTI_LINE_4))
-  {
-    LL_EXTI_ClearFlag(LL_EXTI_LINE_4);
-		Wake_Interrupt_Flag = 1;
-  }	
-	
-  /* Handle EXTI interrupt request */
-  if(LL_EXTI_IsActiveFlag(LL_EXTI_LINE_5))
-  {
-    LL_EXTI_ClearFlag(LL_EXTI_LINE_5);
-		Wake_Interrupt_Flag = 1;
-  }
-	if(LL_EXTI_IsActiveFlag(LL_EXTI_LINE_6))
-  {
-    LL_EXTI_ClearFlag(LL_EXTI_LINE_6);
-		Wake_Interrupt_Flag = 1;
-  }
-	if(LL_EXTI_IsActiveFlag(LL_EXTI_LINE_7))
-  {
-    LL_EXTI_ClearFlag(LL_EXTI_LINE_7);
-		Wake_Interrupt_Flag = 1;
-  }
+  Wake_HandleExtiLine(LL_EXTI_LINE_4);
+  Wake_HandleExtiLine(LL_EXTI_LINE_5);
+  Wake_HandleExtiLine(LL_EXTI_LINE_6);
+  Wake_HandleExtiLine(LL_EXTI_LINE_7);
 }
 
 
