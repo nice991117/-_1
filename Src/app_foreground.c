@@ -11,9 +11,3 @@ void AppForeground_HandleDisplay(void)
 {
   Disp_Waring_Deal();
 }
-
-void AppForeground_Run(void)
-{
-  AppForeground_HandleOutput();
-  AppForeground_HandleDisplay();
-}

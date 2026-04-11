@@ -3,6 +3,5 @@
 
 void AppForeground_HandleOutput(void);
 void AppForeground_HandleDisplay(void);
-void AppForeground_Run(void);
 
 #endif

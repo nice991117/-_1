@@ -42,8 +42,6 @@ Section Cross References
     boot_data.o(i.Set_Data) refers to boot_data.o(.ARM.__AT_0x200005F3) for Out_Leve_Data
     app_foreground.o(i.AppForeground_HandleDisplay) refers to disp.o(i.Disp_Waring_Deal) for Disp_Waring_Deal
     app_foreground.o(i.AppForeground_HandleOutput) refers to out.o(i.Out_Deal) for Out_Deal
-    app_foreground.o(i.AppForeground_Run) refers to app_foreground.o(i.AppForeground_HandleOutput) for AppForeground_HandleOutput
-    app_foreground.o(i.AppForeground_Run) refers to app_foreground.o(i.AppForeground_HandleDisplay) for AppForeground_HandleDisplay
     app_hw.o(i.AppHardware_Init) refers to sys.o(i.APP_SystemClockConfig) for APP_SystemClockConfig
     app_hw.o(i.AppHardware_Init) refers to gpio.o(i.Gpio_Init) for Gpio_Init
     app_hw.o(i.AppHardware_Init) refers to adc.o(i.adc_init) for adc_init
@@ -618,7 +616,6 @@ Removing Unused input sections from the image.
     Removing boot_data.o(.constdata), (35 bytes).
     Removing app_foreground.o(.rev16_text), (4 bytes).
     Removing app_foreground.o(.revsh_text), (4 bytes).
-    Removing app_foreground.o(i.AppForeground_Run), (12 bytes).
     Removing app_hw.o(.rev16_text), (4 bytes).
     Removing app_hw.o(.revsh_text), (4 bytes).
     Removing app_hw.o(.constdata), (35 bytes).
@@ -908,7 +905,7 @@ Removing Unused input sections from the image.
     Removing depilogue.o(.text), (190 bytes).
     Removing depilogue.o(i.__ARM_clz), (46 bytes).
 
-303 unused section(s) (total 16160 bytes) removed from the image.
+302 unused section(s) (total 16148 bytes) removed from the image.
 
 ==============================================================================
 
@@ -1504,194 +1501,194 @@ Memory Map of the image
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x08000000   0x08000000   0x000000c0   Data   RO           65    RESET               startup_ms32c001xx.o
-    0x080000c0   0x080000c0   0x00000000   Code   RO         2983  * .ARM.Collect$$$$00000000  mc_p.l(entry.o)
-    0x080000c0   0x080000c0   0x00000004   Code   RO         3014    .ARM.Collect$$$$00000001  mc_p.l(entry2.o)
-    0x080000c4   0x080000c4   0x00000004   Code   RO         3017    .ARM.Collect$$$$00000004  mc_p.l(entry5.o)
-    0x080000c8   0x080000c8   0x00000000   Code   RO         3019    .ARM.Collect$$$$00000008  mc_p.l(entry7b.o)
-    0x080000c8   0x080000c8   0x00000000   Code   RO         3021    .ARM.Collect$$$$0000000A  mc_p.l(entry8b.o)
-    0x080000c8   0x080000c8   0x00000008   Code   RO         3022    .ARM.Collect$$$$0000000B  mc_p.l(entry9a.o)
-    0x080000d0   0x080000d0   0x00000000   Code   RO         3024    .ARM.Collect$$$$0000000D  mc_p.l(entry10a.o)
-    0x080000d0   0x080000d0   0x00000000   Code   RO         3026    .ARM.Collect$$$$0000000F  mc_p.l(entry11a.o)
-    0x080000d0   0x080000d0   0x00000004   Code   RO         3015    .ARM.Collect$$$$00002712  mc_p.l(entry2.o)
+    0x080000c0   0x080000c0   0x00000000   Code   RO         2977  * .ARM.Collect$$$$00000000  mc_p.l(entry.o)
+    0x080000c0   0x080000c0   0x00000004   Code   RO         3008    .ARM.Collect$$$$00000001  mc_p.l(entry2.o)
+    0x080000c4   0x080000c4   0x00000004   Code   RO         3011    .ARM.Collect$$$$00000004  mc_p.l(entry5.o)
+    0x080000c8   0x080000c8   0x00000000   Code   RO         3013    .ARM.Collect$$$$00000008  mc_p.l(entry7b.o)
+    0x080000c8   0x080000c8   0x00000000   Code   RO         3015    .ARM.Collect$$$$0000000A  mc_p.l(entry8b.o)
+    0x080000c8   0x080000c8   0x00000008   Code   RO         3016    .ARM.Collect$$$$0000000B  mc_p.l(entry9a.o)
+    0x080000d0   0x080000d0   0x00000000   Code   RO         3018    .ARM.Collect$$$$0000000D  mc_p.l(entry10a.o)
+    0x080000d0   0x080000d0   0x00000000   Code   RO         3020    .ARM.Collect$$$$0000000F  mc_p.l(entry11a.o)
+    0x080000d0   0x080000d0   0x00000004   Code   RO         3009    .ARM.Collect$$$$00002712  mc_p.l(entry2.o)
     0x080000d4   0x080000d4   0x0000001c   Code   RO           66    .text               startup_ms32c001xx.o
-    0x080000f0   0x080000f0   0x0000002c   Code   RO         2986    .text               mc_p.l(uidiv.o)
-    0x0800011c   0x0800011c   0x00000028   Code   RO         2988    .text               mc_p.l(idiv.o)
-    0x08000144   0x08000144   0x00000024   Code   RO         2992    .text               mc_p.l(memseta.o)
-    0x08000168   0x08000168   0x00000024   Code   RO         3039    .text               mc_p.l(init.o)
-    0x0800018c   0x0800018c   0x0000004c   Code   RO          933    i.APP_ConfigLptim   lptim.o
-    0x080001d8   0x080001d8   0x00000068   Code   RO         1434    i.APP_EnterStop     sleep.o
-    0x08000240   0x08000240   0x00000004   Code   RO          934    i.APP_ErrorHandler  lptim.o
-    0x08000244   0x08000244   0x00000044   Code   RO          935    i.APP_LptimConfig   lptim.o
-    0x08000288   0x08000288   0x000000d4   Code   RO          625    i.APP_SystemClockConfig  sys.o
-    0x0800035c   0x0800035c   0x0000003c   Code   RO          936    i.APP_uDelay        lptim.o
+    0x080000f0   0x080000f0   0x0000002c   Code   RO         2980    .text               mc_p.l(uidiv.o)
+    0x0800011c   0x0800011c   0x00000028   Code   RO         2982    .text               mc_p.l(idiv.o)
+    0x08000144   0x08000144   0x00000024   Code   RO         2986    .text               mc_p.l(memseta.o)
+    0x08000168   0x08000168   0x00000024   Code   RO         3033    .text               mc_p.l(init.o)
+    0x0800018c   0x0800018c   0x0000004c   Code   RO          927    i.APP_ConfigLptim   lptim.o
+    0x080001d8   0x080001d8   0x00000068   Code   RO         1428    i.APP_EnterStop     sleep.o
+    0x08000240   0x08000240   0x00000004   Code   RO          928    i.APP_ErrorHandler  lptim.o
+    0x08000244   0x08000244   0x00000044   Code   RO          929    i.APP_LptimConfig   lptim.o
+    0x08000288   0x08000288   0x000000d4   Code   RO          619    i.APP_SystemClockConfig  sys.o
+    0x0800035c   0x0800035c   0x0000003c   Code   RO          930    i.APP_uDelay        lptim.o
     0x08000398   0x08000398   0x00000008   Code   RO          216    i.AppForeground_HandleDisplay  app_foreground.o
     0x080003a0   0x080003a0   0x00000008   Code   RO          217    i.AppForeground_HandleOutput  app_foreground.o
-    0x080003a8   0x080003a8   0x00000030   Code   RO          252    i.AppHardware_Init  app_hw.o
-    0x080003d8   0x080003d8   0x0000005c   Code   RO          296    i.AppStartup_RestoreState  app_startup.o
-    0x08000434   0x08000434   0x0000000c   Code   RO          339    i.AppState_Init     app_state.o
-    0x08000440   0x08000440   0x00000048   Code   RO          340    i.AppState_IsFaultDisplayActive  app_state.o
-    0x08000488   0x08000488   0x00000074   Code   RO          341    i.AppState_Update   app_state.o
-    0x080004fc   0x080004fc   0x00000030   Code   RO          380    i.AppTasks_Handle100ms  app_tasks.o
-    0x0800052c   0x0800052c   0x00000020   Code   RO          381    i.AppTasks_Handle10ms  app_tasks.o
-    0x0800054c   0x0800054c   0x00000028   Code   RO          382    i.AppTasks_Handle1ms  app_tasks.o
-    0x08000574   0x08000574   0x00000010   Code   RO          383    i.AppTasks_Init     app_tasks.o
-    0x08000584   0x08000584   0x00000010   Code   RO          384    i.AppTasks_Run      app_tasks.o
-    0x08000594   0x08000594   0x00000010   Code   RO          425    i.App_Init          app.o
-    0x080005a4   0x080005a4   0x0000000c   Code   RO          426    i.App_InitRuntimeState  app.o
-    0x080005b0   0x080005b0   0x00000010   Code   RO          427    i.App_Run           app.o
-    0x080005c0   0x080005c0   0x0000000c   Code   RO          428    i.App_RunForegroundPhase  app.o
-    0x080005cc   0x080005cc   0x00000008   Code   RO          429    i.App_RunStatePhase  app.o
-    0x080005d4   0x080005d4   0x00000008   Code   RO          430    i.App_RunTaskPhase  app.o
-    0x080005dc   0x080005dc   0x00000030   Code   RO         1045    i.BatVoltage        baterry.o
-    0x0800060c   0x0800060c   0x000001c0   Code   RO         1111    i.Breath_Deal       disp.o
-    0x080007cc   0x080007cc   0x00000020   Code   RO         1112    i.Breath_Disp       disp.o
-    0x080007ec   0x080007ec   0x0000006c   Code   RO         1113    i.Breath_En         disp.o
-    0x08000858   0x08000858   0x00000070   Code   RO         1046    i.Check_Ver12_Volt  baterry.o
+    0x080003a8   0x080003a8   0x00000030   Code   RO          246    i.AppHardware_Init  app_hw.o
+    0x080003d8   0x080003d8   0x0000005c   Code   RO          290    i.AppStartup_RestoreState  app_startup.o
+    0x08000434   0x08000434   0x0000000c   Code   RO          333    i.AppState_Init     app_state.o
+    0x08000440   0x08000440   0x00000048   Code   RO          334    i.AppState_IsFaultDisplayActive  app_state.o
+    0x08000488   0x08000488   0x00000074   Code   RO          335    i.AppState_Update   app_state.o
+    0x080004fc   0x080004fc   0x00000030   Code   RO          374    i.AppTasks_Handle100ms  app_tasks.o
+    0x0800052c   0x0800052c   0x00000020   Code   RO          375    i.AppTasks_Handle10ms  app_tasks.o
+    0x0800054c   0x0800054c   0x00000028   Code   RO          376    i.AppTasks_Handle1ms  app_tasks.o
+    0x08000574   0x08000574   0x00000010   Code   RO          377    i.AppTasks_Init     app_tasks.o
+    0x08000584   0x08000584   0x00000010   Code   RO          378    i.AppTasks_Run      app_tasks.o
+    0x08000594   0x08000594   0x00000010   Code   RO          419    i.App_Init          app.o
+    0x080005a4   0x080005a4   0x0000000c   Code   RO          420    i.App_InitRuntimeState  app.o
+    0x080005b0   0x080005b0   0x00000010   Code   RO          421    i.App_Run           app.o
+    0x080005c0   0x080005c0   0x0000000c   Code   RO          422    i.App_RunForegroundPhase  app.o
+    0x080005cc   0x080005cc   0x00000008   Code   RO          423    i.App_RunStatePhase  app.o
+    0x080005d4   0x080005d4   0x00000008   Code   RO          424    i.App_RunTaskPhase  app.o
+    0x080005dc   0x080005dc   0x00000030   Code   RO         1039    i.BatVoltage        baterry.o
+    0x0800060c   0x0800060c   0x000001c0   Code   RO         1105    i.Breath_Deal       disp.o
+    0x080007cc   0x080007cc   0x00000020   Code   RO         1106    i.Breath_Disp       disp.o
+    0x080007ec   0x080007ec   0x0000006c   Code   RO         1107    i.Breath_En         disp.o
+    0x08000858   0x08000858   0x00000070   Code   RO         1040    i.Check_Ver12_Volt  baterry.o
     0x080008c8   0x080008c8   0x00000014   Code   RO          161    i.Clr_Data          boot_data.o
-    0x080008dc   0x080008dc   0x000002b4   Code   RO         1114    i.DISP_Deal         disp.o
+    0x080008dc   0x080008dc   0x000002b4   Code   RO         1108    i.DISP_Deal         disp.o
     0x08000b90   0x08000b90   0x0000004c   Code   RO          162    i.Deal_Data         boot_data.o
     0x08000bdc   0x08000bdc   0x0000001c   Code   RO            3    i.DelayTime         system_ms32c001.o
-    0x08000bf8   0x08000bf8   0x000006b4   Code   RO         1115    i.Disp_Driver       disp.o
-    0x080012ac   0x080012ac   0x00000018   Code   RO          297    i.Disp_SetWarningEvent  app_startup.o
-    0x080012c4   0x080012c4   0x00000018   Code   RO         1116    i.Disp_SetWarningEvent  disp.o
-    0x080012dc   0x080012dc   0x00000018   Code   RO         1255    i.Disp_SetWarningEvent  out.o
-    0x080012f4   0x080012f4   0x00000018   Code   RO         1336    i.Disp_SetWarningEvent  portscan.o
-    0x0800130c   0x0800130c   0x00000230   Code   RO         1117    i.Disp_Waring_Deal  disp.o
-    0x0800153c   0x0800153c   0x00000010   Code   RO          477    i.EXTI0_1_IRQHandler  ms32c001_it.o
-    0x0800154c   0x0800154c   0x00000010   Code   RO          478    i.EXTI2_3_IRQHandler  ms32c001_it.o
-    0x0800155c   0x0800155c   0x0000001c   Code   RO          479    i.EXTI4_15_IRQHandler  ms32c001_it.o
-    0x08001578   0x08001578   0x00000068   Code   RO          734    i.GetADCValue       adc.o
-    0x080015e0   0x080015e0   0x000001c0   Code   RO         1047    i.Get_Bat_Leve      baterry.o
-    0x080017a0   0x080017a0   0x00000064   Code   RO         1048    i.Get_Bat_Leve_Map  baterry.o
-    0x08001804   0x08001804   0x00000058   Code   RO         1118    i.Get_OilDisp_Data  disp.o
-    0x0800185c   0x0800185c   0x00000084   Code   RO         1119    i.Get_OutGear_Data  disp.o
-    0x080018e0   0x080018e0   0x00000078   Code   RO         1049    i.Get_Power_Rest_BatLeve  baterry.o
-    0x08001958   0x08001958   0x00000028   Code   RO         1337    i.Get_Usb_Ad        portscan.o
-    0x08001980   0x08001980   0x000002f4   Code   RO          667    i.Gpio_Init         gpio.o
-    0x08001c74   0x08001c74   0x00000004   Code   RO          480    i.HardFault_Handler  ms32c001_it.o
-    0x08001c78   0x08001c78   0x000000ac   Code   RO         1338    i.Heat_Scan         portscan.o
-    0x08001d24   0x08001d24   0x000000a4   Code   RO         1339    i.Key_HandleIdleState  portscan.o
-    0x08001dc8   0x08001dc8   0x00000060   Code   RO         1340    i.Key_HandleLongPress  portscan.o
-    0x08001e28   0x08001e28   0x0000007c   Code   RO         1341    i.Key_HandleReleaseConfirmed  portscan.o
-    0x08001ea4   0x08001ea4   0x00000078   Code   RO         1342    i.Key_Scan          portscan.o
-    0x08001f1c   0x08001f1c   0x00000040   Code   RO         1800    i.LL_ADC_Init       ms32c001_ll_adc.o
-    0x08001f5c   0x08001f5c   0x0000000c   Code   RO          735    i.LL_ADC_IsActiveFlag_EOC  adc.o
-    0x08001f68   0x08001f68   0x00000010   Code   RO         1801    i.LL_ADC_IsEnabled  ms32c001_ll_adc.o
-    0x08001f78   0x08001f78   0x00000038   Code   RO         1802    i.LL_ADC_REG_Init   ms32c001_ll_adc.o
-    0x08001fb0   0x08001fb0   0x00000008   Code   RO          737    i.LL_ADC_REG_SetSequencerChannels  adc.o
-    0x08001fb8   0x08001fb8   0x00000010   Code   RO          738    i.LL_ADC_REG_StartConversion  adc.o
-    0x08001fc8   0x08001fc8   0x00000010   Code   RO         1435    i.LL_APB1_GRP2_DisableClock  sleep.o
-    0x08001fd8   0x08001fd8   0x0000001c   Code   RO         1436    i.LL_APB1_GRP2_EnableClock  sleep.o
-    0x08001ff4   0x08001ff4   0x00000010   Code   RO         2048    i.LL_EXTI_DisableEvent  ms32c001_ll_exti.o
-    0x08002004   0x08002004   0x00000010   Code   RO         2049    i.LL_EXTI_DisableIT  ms32c001_ll_exti.o
-    0x08002014   0x08002014   0x00000010   Code   RO          937    i.LL_EXTI_EnableEvent  lptim.o
-    0x08002024   0x08002024   0x00000010   Code   RO         2050    i.LL_EXTI_EnableEvent  ms32c001_ll_exti.o
-    0x08002034   0x08002034   0x00000010   Code   RO         2051    i.LL_EXTI_EnableFallingTrig  ms32c001_ll_exti.o
-    0x08002044   0x08002044   0x00000010   Code   RO         2052    i.LL_EXTI_EnableIT  ms32c001_ll_exti.o
-    0x08002054   0x08002054   0x00000010   Code   RO         2053    i.LL_EXTI_EnableRisingTrig  ms32c001_ll_exti.o
-    0x08002064   0x08002064   0x000000c0   Code   RO         2054    i.LL_EXTI_Init      ms32c001_ll_exti.o
-    0x08002124   0x08002124   0x000000fa   Code   RO         1751    i.LL_GPIO_Init      ms32c001_ll_gpio.o
-    0x0800221e   0x0800221e   0x00000012   Code   RO         1050    i.LL_GPIO_IsInputPinSet  baterry.o
-    0x08002230   0x08002230   0x00000012   Code   RO         1120    i.LL_GPIO_IsInputPinSet  disp.o
-    0x08002242   0x08002242   0x00000012   Code   RO         1343    i.LL_GPIO_IsInputPinSet  portscan.o
-    0x08002254   0x08002254   0x00000012   Code   RO         1437    i.LL_GPIO_IsInputPinSet  sleep.o
-    0x08002266   0x08002266   0x00000004   Code   RO          668    i.LL_GPIO_ResetOutputPin  gpio.o
-    0x0800226a   0x0800226a   0x00000004   Code   RO          669    i.LL_GPIO_SetOutputPin  gpio.o
-    0x0800226e   0x0800226e   0x0000001a   Code   RO          670    i.LL_GPIO_SetPinMode  gpio.o
-    0x08002288   0x08002288   0x0000001a   Code   RO         1438    i.LL_GPIO_SetPinMode  sleep.o
-    0x080022a2   0x080022a2   0x0000001a   Code   RO          671    i.LL_GPIO_SetPinPull  gpio.o
-    0x080022bc   0x080022bc   0x0000001a   Code   RO          672    i.LL_GPIO_SetPinSpeed  gpio.o
+    0x08000bf8   0x08000bf8   0x000006b4   Code   RO         1109    i.Disp_Driver       disp.o
+    0x080012ac   0x080012ac   0x00000018   Code   RO          291    i.Disp_SetWarningEvent  app_startup.o
+    0x080012c4   0x080012c4   0x00000018   Code   RO         1110    i.Disp_SetWarningEvent  disp.o
+    0x080012dc   0x080012dc   0x00000018   Code   RO         1249    i.Disp_SetWarningEvent  out.o
+    0x080012f4   0x080012f4   0x00000018   Code   RO         1330    i.Disp_SetWarningEvent  portscan.o
+    0x0800130c   0x0800130c   0x00000230   Code   RO         1111    i.Disp_Waring_Deal  disp.o
+    0x0800153c   0x0800153c   0x00000010   Code   RO          471    i.EXTI0_1_IRQHandler  ms32c001_it.o
+    0x0800154c   0x0800154c   0x00000010   Code   RO          472    i.EXTI2_3_IRQHandler  ms32c001_it.o
+    0x0800155c   0x0800155c   0x0000001c   Code   RO          473    i.EXTI4_15_IRQHandler  ms32c001_it.o
+    0x08001578   0x08001578   0x00000068   Code   RO          728    i.GetADCValue       adc.o
+    0x080015e0   0x080015e0   0x000001c0   Code   RO         1041    i.Get_Bat_Leve      baterry.o
+    0x080017a0   0x080017a0   0x00000064   Code   RO         1042    i.Get_Bat_Leve_Map  baterry.o
+    0x08001804   0x08001804   0x00000058   Code   RO         1112    i.Get_OilDisp_Data  disp.o
+    0x0800185c   0x0800185c   0x00000084   Code   RO         1113    i.Get_OutGear_Data  disp.o
+    0x080018e0   0x080018e0   0x00000078   Code   RO         1043    i.Get_Power_Rest_BatLeve  baterry.o
+    0x08001958   0x08001958   0x00000028   Code   RO         1331    i.Get_Usb_Ad        portscan.o
+    0x08001980   0x08001980   0x000002f4   Code   RO          661    i.Gpio_Init         gpio.o
+    0x08001c74   0x08001c74   0x00000004   Code   RO          474    i.HardFault_Handler  ms32c001_it.o
+    0x08001c78   0x08001c78   0x000000ac   Code   RO         1332    i.Heat_Scan         portscan.o
+    0x08001d24   0x08001d24   0x000000a4   Code   RO         1333    i.Key_HandleIdleState  portscan.o
+    0x08001dc8   0x08001dc8   0x00000060   Code   RO         1334    i.Key_HandleLongPress  portscan.o
+    0x08001e28   0x08001e28   0x0000007c   Code   RO         1335    i.Key_HandleReleaseConfirmed  portscan.o
+    0x08001ea4   0x08001ea4   0x00000078   Code   RO         1336    i.Key_Scan          portscan.o
+    0x08001f1c   0x08001f1c   0x00000040   Code   RO         1794    i.LL_ADC_Init       ms32c001_ll_adc.o
+    0x08001f5c   0x08001f5c   0x0000000c   Code   RO          729    i.LL_ADC_IsActiveFlag_EOC  adc.o
+    0x08001f68   0x08001f68   0x00000010   Code   RO         1795    i.LL_ADC_IsEnabled  ms32c001_ll_adc.o
+    0x08001f78   0x08001f78   0x00000038   Code   RO         1796    i.LL_ADC_REG_Init   ms32c001_ll_adc.o
+    0x08001fb0   0x08001fb0   0x00000008   Code   RO          731    i.LL_ADC_REG_SetSequencerChannels  adc.o
+    0x08001fb8   0x08001fb8   0x00000010   Code   RO          732    i.LL_ADC_REG_StartConversion  adc.o
+    0x08001fc8   0x08001fc8   0x00000010   Code   RO         1429    i.LL_APB1_GRP2_DisableClock  sleep.o
+    0x08001fd8   0x08001fd8   0x0000001c   Code   RO         1430    i.LL_APB1_GRP2_EnableClock  sleep.o
+    0x08001ff4   0x08001ff4   0x00000010   Code   RO         2042    i.LL_EXTI_DisableEvent  ms32c001_ll_exti.o
+    0x08002004   0x08002004   0x00000010   Code   RO         2043    i.LL_EXTI_DisableIT  ms32c001_ll_exti.o
+    0x08002014   0x08002014   0x00000010   Code   RO          931    i.LL_EXTI_EnableEvent  lptim.o
+    0x08002024   0x08002024   0x00000010   Code   RO         2044    i.LL_EXTI_EnableEvent  ms32c001_ll_exti.o
+    0x08002034   0x08002034   0x00000010   Code   RO         2045    i.LL_EXTI_EnableFallingTrig  ms32c001_ll_exti.o
+    0x08002044   0x08002044   0x00000010   Code   RO         2046    i.LL_EXTI_EnableIT  ms32c001_ll_exti.o
+    0x08002054   0x08002054   0x00000010   Code   RO         2047    i.LL_EXTI_EnableRisingTrig  ms32c001_ll_exti.o
+    0x08002064   0x08002064   0x000000c0   Code   RO         2048    i.LL_EXTI_Init      ms32c001_ll_exti.o
+    0x08002124   0x08002124   0x000000fa   Code   RO         1745    i.LL_GPIO_Init      ms32c001_ll_gpio.o
+    0x0800221e   0x0800221e   0x00000012   Code   RO         1044    i.LL_GPIO_IsInputPinSet  baterry.o
+    0x08002230   0x08002230   0x00000012   Code   RO         1114    i.LL_GPIO_IsInputPinSet  disp.o
+    0x08002242   0x08002242   0x00000012   Code   RO         1337    i.LL_GPIO_IsInputPinSet  portscan.o
+    0x08002254   0x08002254   0x00000012   Code   RO         1431    i.LL_GPIO_IsInputPinSet  sleep.o
+    0x08002266   0x08002266   0x00000004   Code   RO          662    i.LL_GPIO_ResetOutputPin  gpio.o
+    0x0800226a   0x0800226a   0x00000004   Code   RO          663    i.LL_GPIO_SetOutputPin  gpio.o
+    0x0800226e   0x0800226e   0x0000001a   Code   RO          664    i.LL_GPIO_SetPinMode  gpio.o
+    0x08002288   0x08002288   0x0000001a   Code   RO         1432    i.LL_GPIO_SetPinMode  sleep.o
+    0x080022a2   0x080022a2   0x0000001a   Code   RO          665    i.LL_GPIO_SetPinPull  gpio.o
+    0x080022bc   0x080022bc   0x0000001a   Code   RO          666    i.LL_GPIO_SetPinSpeed  gpio.o
     0x080022d6   0x080022d6   0x00000002   PAD
-    0x080022d8   0x080022d8   0x0000001c   Code   RO         1439    i.LL_IOP_GRP1_EnableClock  sleep.o
-    0x080022f4   0x080022f4   0x0000000c   Code   RO         1440    i.LL_IWDG_ReloadCounter  sleep.o
-    0x08002300   0x08002300   0x00000028   Code   RO         1706    i.LL_Init1msTick    ms32c001_ll_utils.o
-    0x08002328   0x08002328   0x00000014   Code   RO         1441    i.LL_LPM_EnableSleep  sleep.o
-    0x0800233c   0x0800233c   0x0000000a   Code   RO         1442    i.LL_LPTIM_ClearFLAG_ARRM  sleep.o
-    0x08002346   0x08002346   0x0000000a   Code   RO          938    i.LL_LPTIM_Enable   lptim.o
-    0x08002350   0x08002350   0x0000000a   Code   RO          939    i.LL_LPTIM_EnableIT_ARRM  lptim.o
+    0x080022d8   0x080022d8   0x0000001c   Code   RO         1433    i.LL_IOP_GRP1_EnableClock  sleep.o
+    0x080022f4   0x080022f4   0x0000000c   Code   RO         1434    i.LL_IWDG_ReloadCounter  sleep.o
+    0x08002300   0x08002300   0x00000028   Code   RO         1700    i.LL_Init1msTick    ms32c001_ll_utils.o
+    0x08002328   0x08002328   0x00000014   Code   RO         1435    i.LL_LPM_EnableSleep  sleep.o
+    0x0800233c   0x0800233c   0x0000000a   Code   RO         1436    i.LL_LPTIM_ClearFLAG_ARRM  sleep.o
+    0x08002346   0x08002346   0x0000000a   Code   RO          932    i.LL_LPTIM_Enable   lptim.o
+    0x08002350   0x08002350   0x0000000a   Code   RO          933    i.LL_LPTIM_EnableIT_ARRM  lptim.o
     0x0800235a   0x0800235a   0x00000002   PAD
-    0x0800235c   0x0800235c   0x00000034   Code   RO         2010    i.LL_LPTIM_Init     ms32c001_ll_lptim.o
-    0x08002390   0x08002390   0x0000000c   Code   RO          940    i.LL_LPTIM_SetAutoReload  lptim.o
-    0x0800239c   0x0800239c   0x0000000c   Code   RO          941    i.LL_LPTIM_StartCounter  lptim.o
-    0x080023a8   0x080023a8   0x0000000c   Code   RO         1708    i.LL_SetSystemCoreClock  ms32c001_ll_utils.o
-    0x080023b4   0x080023b4   0x00000008   Code   RO         1443    i.LL_TIM_ClearFlag_UPDATE  sleep.o
-    0x080023bc   0x080023bc   0x0000000a   Code   RO         1444    i.LL_TIM_DisableCounter  sleep.o
-    0x080023c6   0x080023c6   0x0000000a   Code   RO         1445    i.LL_TIM_DisableIT_UPDATE  sleep.o
-    0x080023d0   0x080023d0   0x0000000a   Code   RO         1446    i.LL_TIM_EnableCounter  sleep.o
-    0x080023da   0x080023da   0x0000000a   Code   RO         1447    i.LL_TIM_EnableIT_UPDATE  sleep.o
-    0x080023e4   0x080023e4   0x0000006c   Code   RO         1877    i.LL_TIM_Init       ms32c001_ll_tim.o
-    0x08002450   0x08002450   0x00000010   Code   RO          481    i.LL_TIM_IsEnabledIT_UPDATE  ms32c001_it.o
-    0x08002460   0x08002460   0x00000040   Code   RO          482    i.LPTIM1_IRQHandler  ms32c001_it.o
-    0x080024a0   0x080024a0   0x00000078   Code   RO          942    i.Lptim_EnableClockSource  lptim.o
-    0x08002518   0x08002518   0x0000002c   Code   RO          943    i.Lptim_InitPeripheral  lptim.o
-    0x08002544   0x08002544   0x00000084   Code   RO         1344    i.Mic_Scan          portscan.o
-    0x080025c8   0x080025c8   0x00000002   Code   RO          483    i.NMI_Handler       ms32c001_it.o
+    0x0800235c   0x0800235c   0x00000034   Code   RO         2004    i.LL_LPTIM_Init     ms32c001_ll_lptim.o
+    0x08002390   0x08002390   0x0000000c   Code   RO          934    i.LL_LPTIM_SetAutoReload  lptim.o
+    0x0800239c   0x0800239c   0x0000000c   Code   RO          935    i.LL_LPTIM_StartCounter  lptim.o
+    0x080023a8   0x080023a8   0x0000000c   Code   RO         1702    i.LL_SetSystemCoreClock  ms32c001_ll_utils.o
+    0x080023b4   0x080023b4   0x00000008   Code   RO         1437    i.LL_TIM_ClearFlag_UPDATE  sleep.o
+    0x080023bc   0x080023bc   0x0000000a   Code   RO         1438    i.LL_TIM_DisableCounter  sleep.o
+    0x080023c6   0x080023c6   0x0000000a   Code   RO         1439    i.LL_TIM_DisableIT_UPDATE  sleep.o
+    0x080023d0   0x080023d0   0x0000000a   Code   RO         1440    i.LL_TIM_EnableCounter  sleep.o
+    0x080023da   0x080023da   0x0000000a   Code   RO         1441    i.LL_TIM_EnableIT_UPDATE  sleep.o
+    0x080023e4   0x080023e4   0x0000006c   Code   RO         1871    i.LL_TIM_Init       ms32c001_ll_tim.o
+    0x08002450   0x08002450   0x00000010   Code   RO          475    i.LL_TIM_IsEnabledIT_UPDATE  ms32c001_it.o
+    0x08002460   0x08002460   0x00000040   Code   RO          476    i.LPTIM1_IRQHandler  ms32c001_it.o
+    0x080024a0   0x080024a0   0x00000078   Code   RO          936    i.Lptim_EnableClockSource  lptim.o
+    0x08002518   0x08002518   0x0000002c   Code   RO          937    i.Lptim_InitPeripheral  lptim.o
+    0x08002544   0x08002544   0x00000084   Code   RO         1338    i.Mic_Scan          portscan.o
+    0x080025c8   0x080025c8   0x00000002   Code   RO          477    i.NMI_Handler       ms32c001_it.o
     0x080025ca   0x080025ca   0x00000002   PAD
-    0x080025cc   0x080025cc   0x00000014   Code   RO         1448    i.NVIC_DisableIRQ   sleep.o
-    0x080025e0   0x080025e0   0x00000014   Code   RO          944    i.NVIC_EnableIRQ    lptim.o
-    0x080025f4   0x080025f4   0x00000078   Code   RO          900    i.NVIC_SetPriority  time.o
-    0x0800266c   0x0800266c   0x00000078   Code   RO          945    i.NVIC_SetPriority  lptim.o
-    0x080026e4   0x080026e4   0x00000078   Code   RO         1449    i.NVIC_SetPriority  sleep.o
-    0x0800275c   0x0800275c   0x00000018   Code   RO          673    i.OUT_IO_ATUO_DIGA  gpio.o
-    0x08002774   0x08002774   0x00000018   Code   RO          674    i.OUT_IO_DIGA_ATUO  gpio.o
-    0x0800278c   0x0800278c   0x0000004c   Code   RO         1257    i.OutOffDeal        out.o
-    0x080027d8   0x080027d8   0x00000078   Code   RO         1258    i.Out_CheckInitialHeat  out.o
-    0x08002850   0x08002850   0x00000068   Code   RO         1259    i.Out_Deal          out.o
-    0x080028b8   0x080028b8   0x00000060   Code   RO         1260    i.Out_HandleProtectionPhase  out.o
-    0x08002918   0x08002918   0x000000c8   Code   RO         1261    i.Out_HandleStartRequest  out.o
-    0x080029e0   0x080029e0   0x00000088   Code   RO         1262    i.Out_PrepareStartState  out.o
-    0x08002a68   0x08002a68   0x00000088   Code   RO         1263    i.Out_StartLoad     out.o
-    0x08002af0   0x08002af0   0x0000001c   Code   RO         1345    i.Out_Stop          portscan.o
-    0x08002b0c   0x08002b0c   0x00000028   Code   RO         1264    i.Out_Update100msTick  out.o
-    0x08002b34   0x08002b34   0x00000114   Code   RO         1265    i.Out_UpdateDutyControl  out.o
-    0x08002c48   0x08002c48   0x00000002   Code   RO          484    i.PendSV_Handler    ms32c001_it.o
+    0x080025cc   0x080025cc   0x00000014   Code   RO         1442    i.NVIC_DisableIRQ   sleep.o
+    0x080025e0   0x080025e0   0x00000014   Code   RO          938    i.NVIC_EnableIRQ    lptim.o
+    0x080025f4   0x080025f4   0x00000078   Code   RO          894    i.NVIC_SetPriority  time.o
+    0x0800266c   0x0800266c   0x00000078   Code   RO          939    i.NVIC_SetPriority  lptim.o
+    0x080026e4   0x080026e4   0x00000078   Code   RO         1443    i.NVIC_SetPriority  sleep.o
+    0x0800275c   0x0800275c   0x00000018   Code   RO          667    i.OUT_IO_ATUO_DIGA  gpio.o
+    0x08002774   0x08002774   0x00000018   Code   RO          668    i.OUT_IO_DIGA_ATUO  gpio.o
+    0x0800278c   0x0800278c   0x0000004c   Code   RO         1251    i.OutOffDeal        out.o
+    0x080027d8   0x080027d8   0x00000078   Code   RO         1252    i.Out_CheckInitialHeat  out.o
+    0x08002850   0x08002850   0x00000068   Code   RO         1253    i.Out_Deal          out.o
+    0x080028b8   0x080028b8   0x00000060   Code   RO         1254    i.Out_HandleProtectionPhase  out.o
+    0x08002918   0x08002918   0x000000c8   Code   RO         1255    i.Out_HandleStartRequest  out.o
+    0x080029e0   0x080029e0   0x00000088   Code   RO         1256    i.Out_PrepareStartState  out.o
+    0x08002a68   0x08002a68   0x00000088   Code   RO         1257    i.Out_StartLoad     out.o
+    0x08002af0   0x08002af0   0x0000001c   Code   RO         1339    i.Out_Stop          portscan.o
+    0x08002b0c   0x08002b0c   0x00000028   Code   RO         1258    i.Out_Update100msTick  out.o
+    0x08002b34   0x08002b34   0x00000114   Code   RO         1259    i.Out_UpdateDutyControl  out.o
+    0x08002c48   0x08002c48   0x00000002   Code   RO          478    i.PendSV_Handler    ms32c001_it.o
     0x08002c4a   0x08002c4a   0x00000002   PAD
-    0x08002c4c   0x08002c4c   0x00000068   Code   RO         1346    i.Port_Scan         portscan.o
-    0x08002cb4   0x08002cb4   0x00000068   Code   RO         1347    i.Power_Rest_Scan   portscan.o
-    0x08002d1c   0x08002d1c   0x00000002   Code   RO          485    i.SVC_Handler       ms32c001_it.o
+    0x08002c4c   0x08002c4c   0x00000068   Code   RO         1340    i.Port_Scan         portscan.o
+    0x08002cb4   0x08002cb4   0x00000068   Code   RO         1341    i.Power_Rest_Scan   portscan.o
+    0x08002d1c   0x08002d1c   0x00000002   Code   RO          479    i.SVC_Handler       ms32c001_it.o
     0x08002d1e   0x08002d1e   0x00000002   PAD
     0x08002d20   0x08002d20   0x00000038   Code   RO          163    i.Set_Data          boot_data.o
-    0x08002d58   0x08002d58   0x00000030   Code   RO         1122    i.Set_Disp_Num      disp.o
-    0x08002d88   0x08002d88   0x00000050   Code   RO         1450    i.Sleep             sleep.o
-    0x08002dd8   0x08002dd8   0x00000080   Code   RO         1451    i.Sleep_CheckWakeInputsBeforeStop  sleep.o
-    0x08002e58   0x08002e58   0x0000005e   Code   RO         1452    i.Sleep_ConfigLowPowerPin  sleep.o
+    0x08002d58   0x08002d58   0x00000030   Code   RO         1116    i.Set_Disp_Num      disp.o
+    0x08002d88   0x08002d88   0x00000050   Code   RO         1444    i.Sleep             sleep.o
+    0x08002dd8   0x08002dd8   0x00000080   Code   RO         1445    i.Sleep_CheckWakeInputsBeforeStop  sleep.o
+    0x08002e58   0x08002e58   0x0000005e   Code   RO         1446    i.Sleep_ConfigLowPowerPin  sleep.o
     0x08002eb6   0x08002eb6   0x00000002   PAD
-    0x08002eb8   0x08002eb8   0x0000009c   Code   RO         1453    i.Sleep_ConfigWakeInput  sleep.o
-    0x08002f54   0x08002f54   0x00000148   Code   RO         1454    i.Sleep_Gpio        sleep.o
-    0x0800309c   0x0800309c   0x00000088   Code   RO         1455    i.Sleep_InitWakeSources  sleep.o
-    0x08003124   0x08003124   0x0000006c   Code   RO         1456    i.Sleep_ShutdownStopWakeSources  sleep.o
-    0x08003190   0x08003190   0x0000005c   Code   RO         1051    i.Smok_Start_Bat_Leve_Deal  baterry.o
-    0x080031ec   0x080031ec   0x00000002   Code   RO          486    i.SysTick_Handler   ms32c001_it.o
-    0x080031ee   0x080031ee   0x00000014   Code   RO          626    i.Sys_Init          sys.o
+    0x08002eb8   0x08002eb8   0x0000009c   Code   RO         1447    i.Sleep_ConfigWakeInput  sleep.o
+    0x08002f54   0x08002f54   0x00000148   Code   RO         1448    i.Sleep_Gpio        sleep.o
+    0x0800309c   0x0800309c   0x00000088   Code   RO         1449    i.Sleep_InitWakeSources  sleep.o
+    0x08003124   0x08003124   0x0000006c   Code   RO         1450    i.Sleep_ShutdownStopWakeSources  sleep.o
+    0x08003190   0x08003190   0x0000005c   Code   RO         1045    i.Smok_Start_Bat_Leve_Deal  baterry.o
+    0x080031ec   0x080031ec   0x00000002   Code   RO          480    i.SysTick_Handler   ms32c001_it.o
+    0x080031ee   0x080031ee   0x00000014   Code   RO          620    i.Sys_Init          sys.o
     0x08003202   0x08003202   0x00000002   PAD
     0x08003204   0x08003204   0x0000004c   Code   RO            5    i.SystemInit        system_ms32c001.o
-    0x08003250   0x08003250   0x00000064   Code   RO          487    i.TIM14_IRQHandler  ms32c001_it.o
-    0x080032b4   0x080032b4   0x0000002c   Code   RO          488    i.TIM1_BRK_UP_TRG_COM_IRQHandler  ms32c001_it.o
-    0x080032e0   0x080032e0   0x0000005c   Code   RO          489    i.Tim14_Handle1msTasks  ms32c001_it.o
-    0x0800333c   0x0800333c   0x0000001a   Code   RO          490    i.Tim14_StepDivider  ms32c001_it.o
+    0x08003250   0x08003250   0x00000064   Code   RO          481    i.TIM14_IRQHandler  ms32c001_it.o
+    0x080032b4   0x080032b4   0x0000002c   Code   RO          482    i.TIM1_BRK_UP_TRG_COM_IRQHandler  ms32c001_it.o
+    0x080032e0   0x080032e0   0x0000005c   Code   RO          483    i.Tim14_Handle1msTasks  ms32c001_it.o
+    0x0800333c   0x0800333c   0x0000001a   Code   RO          484    i.Tim14_StepDivider  ms32c001_it.o
     0x08003356   0x08003356   0x00000002   PAD
-    0x08003358   0x08003358   0x00000070   Code   RO          491    i.Tim14_UpdateOutputPwm  ms32c001_it.o
-    0x080033c8   0x080033c8   0x00000078   Code   RO         1348    i.Usb_Scan_WhenConnected  portscan.o
-    0x08003440   0x08003440   0x00000080   Code   RO         1349    i.Usb_Scan_WhenDisconnected  portscan.o
-    0x080034c0   0x080034c0   0x00000030   Code   RO          492    i.Wake_HandleExtiLine  ms32c001_it.o
-    0x080034f0   0x080034f0   0x0000001c   Code   RO          831    i.__ARM_common_switch8  adc.o
-    0x0800350c   0x0800350c   0x0000000e   Code   RO         3045    i.__scatterload_copy  mc_p.l(handlers.o)
-    0x0800351a   0x0800351a   0x00000002   Code   RO         3046    i.__scatterload_null  mc_p.l(handlers.o)
-    0x0800351c   0x0800351c   0x0000000e   Code   RO         3047    i.__scatterload_zeroinit  mc_p.l(handlers.o)
+    0x08003358   0x08003358   0x00000070   Code   RO          485    i.Tim14_UpdateOutputPwm  ms32c001_it.o
+    0x080033c8   0x080033c8   0x00000078   Code   RO         1342    i.Usb_Scan_WhenConnected  portscan.o
+    0x08003440   0x08003440   0x00000080   Code   RO         1343    i.Usb_Scan_WhenDisconnected  portscan.o
+    0x080034c0   0x080034c0   0x00000030   Code   RO          486    i.Wake_HandleExtiLine  ms32c001_it.o
+    0x080034f0   0x080034f0   0x0000001c   Code   RO          825    i.__ARM_common_switch8  adc.o
+    0x0800350c   0x0800350c   0x0000000e   Code   RO         3039    i.__scatterload_copy  mc_p.l(handlers.o)
+    0x0800351a   0x0800351a   0x00000002   Code   RO         3040    i.__scatterload_null  mc_p.l(handlers.o)
+    0x0800351c   0x0800351c   0x0000000e   Code   RO         3041    i.__scatterload_zeroinit  mc_p.l(handlers.o)
     0x0800352a   0x0800352a   0x00000002   PAD
-    0x0800352c   0x0800352c   0x000000c4   Code   RO          739    i.adc_channel_config  adc.o
-    0x080035f0   0x080035f0   0x0000001c   Code   RO          741    i.adc_disable       adc.o
-    0x0800360c   0x0800360c   0x00000024   Code   RO          743    i.adc_enable        adc.o
-    0x08003630   0x08003630   0x000000bc   Code   RO          744    i.adc_init          adc.o
-    0x080036ec   0x080036ec   0x0000001c   Code   RO          844    i.delay_us          delay.o
-    0x08003708   0x08003708   0x000001b8   Code   RO         1457    i.enter_stop        sleep.o
-    0x080038c0   0x080038c0   0x00000080   Code   RO          866    i.iwdg_init         pwr.o
+    0x0800352c   0x0800352c   0x000000c4   Code   RO          733    i.adc_channel_config  adc.o
+    0x080035f0   0x080035f0   0x0000001c   Code   RO          735    i.adc_disable       adc.o
+    0x0800360c   0x0800360c   0x00000024   Code   RO          737    i.adc_enable        adc.o
+    0x08003630   0x08003630   0x000000bc   Code   RO          738    i.adc_init          adc.o
+    0x080036ec   0x080036ec   0x0000001c   Code   RO          838    i.delay_us          delay.o
+    0x08003708   0x08003708   0x000001b8   Code   RO         1451    i.enter_stop        sleep.o
+    0x080038c0   0x080038c0   0x00000080   Code   RO          860    i.iwdg_init         pwr.o
     0x08003940   0x08003940   0x0000000c   Code   RO           73    i.main              main.o
-    0x0800394c   0x0800394c   0x00000094   Code   RO          901    i.timer14_init      time.o
-    0x080039e0   0x080039e0   0x00000100   Data   RO         1053    .constdata          baterry.o
-    0x08003ae0   0x08003ae0   0x0000012c   Data   RO         1124    .constdata          disp.o
-    0x08003c0c   0x08003c0c   0x000000ec   Data   RO         1458    .constdata          sleep.o
-    0x08003cf8   0x08003cf8   0x00000020   Data   RO         3043    Region$$Table       anon$$obj.o
+    0x0800394c   0x0800394c   0x00000094   Code   RO          895    i.timer14_init      time.o
+    0x080039e0   0x080039e0   0x00000100   Data   RO         1047    .constdata          baterry.o
+    0x08003ae0   0x08003ae0   0x0000012c   Data   RO         1118    .constdata          disp.o
+    0x08003c0c   0x08003c0c   0x000000ec   Data   RO         1452    .constdata          sleep.o
+    0x08003cf8   0x08003cf8   0x00000020   Data   RO         3037    Region$$Table       anon$$obj.o
 
 
     Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08003d18, Size: 0x00000520, Max: 0x000005ef, ABSOLUTE)
@@ -1699,21 +1696,21 @@ Memory Map of the image
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x20000000   0x08003d18   0x00000004   Data   RW            7    .data               system_ms32c001.o
-    0x20000004   0x08003d1c   0x00000001   Data   RW          342    .data               app_state.o
+    0x20000004   0x08003d1c   0x00000001   Data   RW          336    .data               app_state.o
     0x20000005   0x08003d1d   0x00000003   PAD
-    0x20000008   0x08003d20   0x00000004   Data   RW         1054    .data               baterry.o
-    0x2000000c   0x08003d24   0x00000001   Data   RW         1125    .data               disp.o
-    0x2000000d   0x08003d25   0x00000004   Data   RW         1268    .data               out.o
+    0x20000008   0x08003d20   0x00000004   Data   RW         1048    .data               baterry.o
+    0x2000000c   0x08003d24   0x00000001   Data   RW         1119    .data               disp.o
+    0x2000000d   0x08003d25   0x00000004   Data   RW         1262    .data               out.o
     0x20000011   0x08003d29   0x00000001   PAD
-    0x20000012   0x08003d2a   0x00000007   Data   RW         1459    .data               sleep.o
+    0x20000012   0x08003d2a   0x00000007   Data   RW         1453    .data               sleep.o
     0x20000019   0x08003d31   0x00000003   PAD
-    0x2000001c        -       0x0000000b   Zero   RW          627    .bss                sys.o
+    0x2000001c        -       0x0000000b   Zero   RW          621    .bss                sys.o
     0x20000027   0x08003d31   0x00000001   PAD
-    0x20000028        -       0x00000044   Zero   RW         1052    .bss                baterry.o
-    0x2000006c        -       0x00000066   Zero   RW         1123    .bss                disp.o
+    0x20000028        -       0x00000044   Zero   RW         1046    .bss                baterry.o
+    0x2000006c        -       0x00000066   Zero   RW         1117    .bss                disp.o
     0x200000d2   0x08003d31   0x00000002   PAD
-    0x200000d4        -       0x00000024   Zero   RW         1266    .bss                out.o
-    0x200000f8        -       0x00000024   Zero   RW         1350    .bss                portscan.o
+    0x200000d4        -       0x00000024   Zero   RW         1260    .bss                out.o
+    0x200000f8        -       0x00000024   Zero   RW         1344    .bss                portscan.o
     0x2000011c   0x08003d31   0x00000004   PAD
     0x20000120        -       0x00000400   Zero   RW           63    STACK               startup_ms32c001xx.o
 
