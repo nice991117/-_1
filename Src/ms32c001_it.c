@@ -105,11 +105,7 @@ __STATIC_INLINE void Tim14_UpdateOutputPwm(void)
 __STATIC_INLINE void Tim14_Handle100msTasks(void)
 {
   SysInfo._100ms_Flag = 1;
-
-  if(OUTLOAD && OutInfo.Smok_Time)
-  {
-    OutInfo.Smok_Time--;
-  }
+  Out_Update100msTick();
 }
 
 __STATIC_INLINE void Tim14_Handle10msTasks(void)

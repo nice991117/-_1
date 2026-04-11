@@ -300,6 +300,14 @@ void Get_Out_Volt(void)
 {
 }
 
+void Out_Update100msTick(void)
+{
+   if(OUTLOAD && OutInfo.Smok_Time)
+   {
+      OutInfo.Smok_Time--;
+   }
+}
+
 void Out_Deal(void)
 {
    if(!Out_HandleStartPhase())

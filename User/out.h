@@ -53,6 +53,7 @@ typedef  struct
 extern volatile OutInfoTypedef    OutInfo;
 void    Get_Oil_Map(void);
 void    Out_Deal(void);
+void    Out_Update100msTick(void);
 void    Short(void);
 void    Interrup_Ctr_Mos_Deal(void);
 void    OutOffDeal(void);
