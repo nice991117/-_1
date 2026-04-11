@@ -15,7 +15,6 @@
 ".\objects\lptim.o"
 ".\objects\baterry.o"
 ".\objects\disp.o"
-".\objects\flash.o"
 ".\objects\out.o"
 ".\objects\portscan.o"
 ".\objects\sleep.o"

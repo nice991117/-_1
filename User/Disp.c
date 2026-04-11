@@ -426,11 +426,6 @@ void   Disp_Waring_Deal(void)
               Dispinfo.Disp_Error_En = 0;
 				      Set_Disp_Num(1,0,500,Disp_GetUiMap(),DISP_ALL);
         break;
-				
-				case Dis_Noheat:
-					    Dispinfo.Disp_Error_En = 0;
-				      Set_Disp_Num(2,25,50,DISP_ALL,DISP_ALL);
-				break;
 			}
 	 }
 }

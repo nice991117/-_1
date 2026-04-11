@@ -40,9 +40,6 @@
 .\objects\baterry.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
 .\objects\baterry.o: ..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_exti.h
 .\objects\baterry.o: ..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
-.\objects\baterry.o: ..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_hal_flash.h
-.\objects\baterry.o: ..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_hal_def.h
-.\objects\baterry.o: ..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\baterry.o: ..\Inc\delay.h
 .\objects\baterry.o: ..\Inc\sys.h
 .\objects\baterry.o: ..\Inc\gpio.h
@@ -54,5 +51,4 @@
 .\objects\baterry.o: ..\User\Disp.h
 .\objects\baterry.o: ..\User\out.h
 .\objects\baterry.o: ..\User\portscan.h
-.\objects\baterry.o: ..\User\FLASH.h
 .\objects\baterry.o: ..\User\sleep.h

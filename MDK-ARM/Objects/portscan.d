@@ -40,9 +40,6 @@
 .\objects\portscan.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
 .\objects\portscan.o: ..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_exti.h
 .\objects\portscan.o: ..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
-.\objects\portscan.o: ..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_hal_flash.h
-.\objects\portscan.o: ..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_hal_def.h
-.\objects\portscan.o: ..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\portscan.o: ..\Inc\delay.h
 .\objects\portscan.o: ..\Inc\sys.h
 .\objects\portscan.o: ..\Inc\gpio.h
@@ -54,5 +51,4 @@
 .\objects\portscan.o: ..\User\Disp.h
 .\objects\portscan.o: ..\User\out.h
 .\objects\portscan.o: ..\User\portscan.h
-.\objects\portscan.o: ..\User\FLASH.h
 .\objects\portscan.o: ..\User\sleep.h

@@ -8,7 +8,6 @@
 #include "boot_data.h"
 #include "typedef.h"
 #include "ms32c001xx_ll_Start_Kit.h"
-#include "ms32c001_hal_flash.h"
 #include "delay.h"
 #include "sys.h"
 #include "gpio.h"
@@ -20,7 +19,6 @@
 #include "Disp.h"
 #include "out.h"
 #include "portscan.h"
-#include "FLASH.h"
 #include "sleep.h"
 
 #endif

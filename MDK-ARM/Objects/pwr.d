@@ -40,9 +40,6 @@
 .\objects\pwr.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
 .\objects\pwr.o: ..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_exti.h
 .\objects\pwr.o: ..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
-.\objects\pwr.o: ..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_hal_flash.h
-.\objects\pwr.o: ..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_hal_def.h
-.\objects\pwr.o: ..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\pwr.o: ..\Inc\delay.h
 .\objects\pwr.o: ..\Inc\sys.h
 .\objects\pwr.o: ..\Inc\gpio.h
@@ -54,5 +51,4 @@
 .\objects\pwr.o: ..\User\Disp.h
 .\objects\pwr.o: ..\User\out.h
 .\objects\pwr.o: ..\User\portscan.h
-.\objects\pwr.o: ..\User\FLASH.h
 .\objects\pwr.o: ..\User\sleep.h

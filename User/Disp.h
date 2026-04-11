@@ -221,8 +221,6 @@ typedef enum{
     Dis_Bat,
     Dis_Ovp,
     Dis_Start,
-    Dis_Smok,
-    Dis_Noheat,
 }EmRunEvent;
 #endif
 

@@ -469,11 +469,6 @@
               <FilePath>..\User\Disp.c</FilePath>
             </File>
             <File>
-              <FileName>FLASH.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\User\FLASH.c</FilePath>
-            </File>
-            <File>
               <FileName>out.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\User\out.c</FilePath>

@@ -40,9 +40,6 @@
 .\objects\sleep.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
 .\objects\sleep.o: ..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_exti.h
 .\objects\sleep.o: ..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
-.\objects\sleep.o: ..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_hal_flash.h
-.\objects\sleep.o: ..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_hal_def.h
-.\objects\sleep.o: ..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\sleep.o: ..\Inc\delay.h
 .\objects\sleep.o: ..\Inc\sys.h
 .\objects\sleep.o: ..\Inc\gpio.h
@@ -54,5 +51,4 @@
 .\objects\sleep.o: ..\User\Disp.h
 .\objects\sleep.o: ..\User\out.h
 .\objects\sleep.o: ..\User\portscan.h
-.\objects\sleep.o: ..\User\FLASH.h
 .\objects\sleep.o: ..\User\sleep.h
