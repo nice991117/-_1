@@ -9,12 +9,8 @@
 ## Source Layout
 ### `Src/`
 - `main.c`: minimal MCU entry; calls `App_Init()` then `App_Run()`.
-- `app.c`: top-level application init and run orchestration.
-- `app_foreground.c`: foreground dispatch; calls output and warning display handlers directly.
+- `app.c`: top-level application init and run orchestration, including startup recovery and foreground dispatch.
 - `app_tasks.c`: periodic task dispatch for 1 ms, 10 ms, and 100 ms work.
-- `app_hw.c`: hardware initialization orchestration.
-- `app_startup.c`: startup recovery and retained-state restore.
-- `app_state.c`: centralized runtime state tracking.
 - `boot_data.c`: retained boot data handling.
 - `gpio.c`, `adc.c`, `pwr.c`, `time.c`, `Lptim.c`, `delay.c`: low-level drivers and timing helpers.
 - `ms32c001_it.c`: interrupt handlers.
@@ -38,6 +34,6 @@
 - Archived files are not part of the Keil target and should not be edited for active fixes.
 
 ## Refactor Notes
-- Thin forwarding modules such as `app_output.c` and `app_scan.c` were removed to avoid unnecessary call depth.
+- Earlier thin framework slices such as `app_foreground`, `app_hw`, `app_startup`, and the unused `app_state` cache have been collapsed or removed after their orchestration value dropped below their code-size and maintenance cost.
 - The active framework keeps only meaningful orchestration layers; business logic still lives in the existing `User/` modules until each module is refactored internally.
 - Keil-generated files already tracked by Git may still appear modified after builds. `.gitignore` only prevents new untracked generated files.

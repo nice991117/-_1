@@ -1,6 +1,5 @@
 #include "base_types.h"
 #include "app.h"
-#include "app_state.h"
 #include "app_tasks.h"
 #include "main.h"
 #include "typedef.h"
@@ -49,7 +48,6 @@ void App_Init(void)
   Clr_Data();
 
   AppTasks_Init();
-  AppState_Init();
 }
 
 void App_Run(void)
@@ -63,7 +61,4 @@ void App_Run(void)
 
   /* Tasks */
   AppTasks_Run();
-
-  /* State */
-  AppState_Update();
 }

@@ -33,7 +33,6 @@
 .\objects\time.o: ..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_lptim.h
 .\objects\time.o: ..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\time.o: ..\Inc\app.h
-.\objects\time.o: ..\Inc\app_state.h
 .\objects\time.o: ..\Inc\app_tasks.h
 .\objects\time.o: ..\Inc\boot_data.h
 .\objects\time.o: ..\Inc\typedef.h

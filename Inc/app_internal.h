@@ -4,7 +4,6 @@
 #include "base_types.h"
 #include "main.h"
 #include "app.h"
-#include "app_state.h"
 #include "app_tasks.h"
 #include "boot_data.h"
 #include "typedef.h"
