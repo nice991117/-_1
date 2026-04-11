@@ -7,6 +7,42 @@ volatile Ledinfotypedef     Ledinfo;
 
 #define   PREATH_PAOMA_MAX      11
 
+__STATIC_INLINE void Disp_RefreshActivityTimer(void)
+{
+  SysInfo.Sleep_Time = 30;
+}
+
+__STATIC_INLINE uint32_t Disp_GetUiMap(void)
+{
+  return BatInfo.Bat_Leve_Data | Dispinfo.Disp_OutGear_Data | Dispinfo.Disp_Oil_Data | DISP_UI_LOG;
+}
+
+__STATIC_INLINE uint32_t Disp_ApplyChargeBlinkMask(uint32_t display_data)
+{
+  if(BatInfo.Charge_Disp_Flg == 0)
+  {
+    display_data |= DISP_LIGHT_LOG;
+  }
+  else
+  {
+    display_data &= (~DISP_LIGHT_LOG);
+  }
+
+  return display_data;
+}
+
+__STATIC_INLINE void Disp_ClearOutput(void)
+{
+  Dispinfo.Disp_Data = 0;
+  Dispinfo.Disp_Data_1 = 0;
+  Dispinfo.Disp_EN = 0;
+}
+
+__STATIC_INLINE void Disp_ToggleChargeDisplayFlag(void)
+{
+  BatInfo.Charge_Disp_Flg ^= 1;
+}
+
 void Disp_SetWarningEvent(uint8_t task)
 {
 	Dispinfo.Disp_Task = task;
@@ -155,7 +191,7 @@ void Breath_En(void)
 	Dispinfo.Breath_Dis_Data = Disp_Dis_Bre_Paoma_List[Dispinfo.Breath_Num];
 	
 	
-	Dispinfo.Disp_Data = BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data|Dispinfo.Disp_Oil_Data|DISP_UI_LOG;
+	Dispinfo.Disp_Data = Disp_GetUiMap();
 	Dispinfo.Disp_EN = 1;
 }
 
@@ -352,7 +388,7 @@ void   Disp_Waring_Deal(void)
 				
 				case  LowVol:
 					    Dispinfo.Disp_Error_En = 1;
-				      Set_Disp_Num(10,25,50,BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data|Dispinfo.Disp_Oil_Data|DISP_UI_LOG,DISP_ALL);
+				      Set_Disp_Num(10,25,50,Disp_GetUiMap(),DISP_ALL);
 				break;
 				
 				case  SmokStop:
@@ -369,7 +405,7 @@ void   Disp_Waring_Deal(void)
 							
 				case  OverTime:
 					    Dispinfo.Disp_Error_En = 1;
-				      Set_Disp_Num(2,25,50,BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data|Dispinfo.Disp_Oil_Data|DISP_UI_LOG,DISP_ALL);
+				      Set_Disp_Num(2,25,50,Disp_GetUiMap(),DISP_ALL);
         break;				
 				
 				
@@ -385,7 +421,7 @@ void   Disp_Waring_Deal(void)
 				
 				case  UsbOut:
 					    Dispinfo.Disp_Error_En = 0;
-				      Set_Disp_Num(3,25,50,BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data|Dispinfo.Disp_Oil_Data|DISP_UI_LOG,DISP_ALL);
+				      Set_Disp_Num(3,25,50,Disp_GetUiMap(),DISP_ALL);
 				break;
 				
 				case  HighRes:
@@ -395,7 +431,7 @@ void   Disp_Waring_Deal(void)
 				
 			  case RL_In:
 			        Dispinfo.Disp_Error_En = 0;
-				      Set_Disp_Num(1,0,200,BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data|Dispinfo.Disp_Oil_Data|DISP_UI_LOG,0);
+				      Set_Disp_Num(1,0,200,Disp_GetUiMap(),0);
 			  break;
 			 
 			  case RL_Out:
@@ -412,7 +448,7 @@ void   Disp_Waring_Deal(void)
 
         case Dis_Start:
               Dispinfo.Disp_Error_En = 0;
-				      Set_Disp_Num(1,0,500,BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data|Dispinfo.Disp_Oil_Data|DISP_UI_LOG,DISP_ALL);	
+				      Set_Disp_Num(1,0,500,Disp_GetUiMap(),DISP_ALL);
         break;
 				
 				case Dis_Noheat:
@@ -430,7 +466,7 @@ void   DISP_Deal(void)
 {
   if(Dispinfo.Disp_Num)
   {   
-		 SysInfo.Sleep_Time = 30;
+		 Disp_RefreshActivityTimer();
 	   if(++Dispinfo.Disp_Time < Dispinfo.Disp_Low_Time) 
 		 {  
 			   if(Dispinfo.Disp_Task != PowerOff)
@@ -455,10 +491,8 @@ void   DISP_Deal(void)
 					else
 					{  
 						 Dispinfo.Disp_Task = Idle;
-					   Dispinfo.Disp_Data = 0;
-             Dispinfo.Disp_Data_1 =0;
+					   Disp_ClearOutput();
 						 Need_Change_Flag = 0;
-				  	 Dispinfo.Disp_EN = 0;
 						 Dispinfo.Disp_Error_En  = 0;
 					}
 			 }
@@ -469,7 +503,7 @@ void   DISP_Deal(void)
 			 {
 					if(Dispinfo.Disp_Time >= 200)
 					{
-						Dispinfo.Disp_Data = BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data|Dispinfo.Disp_Oil_Data|DISP_UI_LOG;
+						Dispinfo.Disp_Data = Disp_GetUiMap();
 					}
 			 }
        Dispinfo.Disp_EN = 1;
@@ -477,7 +511,7 @@ void   DISP_Deal(void)
 	}
   else if(USBIN)
 	{
-		SysInfo.Sleep_Time = 30;
+		Disp_RefreshActivityTimer();
 	  if(!BatInfo.Ovp_En)
     {
       if (BatInfo.Usb_Ad_Volt >= 1150)
@@ -504,9 +538,7 @@ void   DISP_Deal(void)
           BatInfo.Ovp_En = 0;
         }
       }
-      Dispinfo.Disp_Data = 0;
-      Dispinfo.Disp_Data_1 = 0;
-      Dispinfo.Disp_EN = 0;
+      Disp_ClearOutput();
       return;
     }
 
@@ -528,26 +560,12 @@ void   DISP_Deal(void)
 					if(BatInfo.Usb_Paoma_Time < 50)
           {
 					  BatInfo.Usb_Paoma_Time++;
-						 if(BatInfo.Charge_Disp_Flg == 0)
-             {
-							 Dispinfo.Disp_Usb_Data |=  DISP_LIGHT_LOG;
-             }
-             else
-             {
-							 Dispinfo.Disp_Usb_Data &= (~DISP_LIGHT_LOG);
-             }
+            Dispinfo.Disp_Usb_Data = Disp_ApplyChargeBlinkMask(Dispinfo.Disp_Usb_Data);
 					}
 					else
 					{
 					   BatInfo.Usb_Paoma_Time = 0;
-             if(BatInfo.Charge_Disp_Flg == 0)
-             {
-							 BatInfo.Charge_Disp_Flg = 1;
-             }
-             else
-             {
-               BatInfo.Charge_Disp_Flg = 0;
-             }
+             Disp_ToggleChargeDisplayFlag();
 					}
 					Dispinfo.Disp_Data = Dispinfo.Disp_Usb_Data;
           Dispinfo.Disp_Data_1 = DISP_ALL;
@@ -558,16 +576,14 @@ void   DISP_Deal(void)
 				if(BatInfo.Usb_Disp_Full_Cnt){	BatInfo.Usb_Disp_Full_Cnt --;  Dispinfo.Disp_Data |= DISP_LIGHT_LOG;Dispinfo.Disp_EN = 1; }
 				else
 				{
-					Dispinfo.Disp_Data = 0;
-          Dispinfo.Disp_Data_1 = 0;
-					Dispinfo.Disp_EN = 0;
-					SysInfo.Sleep_Time = 30;
+					Disp_ClearOutput();
+					Disp_RefreshActivityTimer();
 				}
 		 }
 	}
 	else if(OUTLOAD)
 	{
-    SysInfo.Sleep_Time = 30;
+    Disp_RefreshActivityTimer();
 	}	
 }
 
