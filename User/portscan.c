@@ -88,6 +88,35 @@ __STATIC_INLINE void Key_ChangeOutputModeIfNeeded(void)
   }
 }
 
+__STATIC_INLINE void PortScan_RefreshActivityTimer(void)
+{
+  SysInfo.Sleep_Time = 30;
+}
+
+__STATIC_INLINE void Usb_ResetChargeState(void)
+{
+  BatInfo.Usb_Full_Flag = 0;
+  BatInfo.Usb_Full_Flag_Cnt = 0;
+  BatInfo.Usb_Led_Twinkle_Cnt = 0;
+  BatInfo.Bat_ChargeIc_Up_Cnt = 0;
+  BatInfo.Bat_Charge_Up_Cnt = 0;
+  BatInfo.Bat_Charge_Error_Up_Cnt = 0;
+  BatInfo.Bat_Leve_Cnt = 0;
+  BatInfo.Ovp_En = 0;
+}
+
+__STATIC_INLINE u8 PortScan_IsDisplayBlockingInput(void)
+{
+  return (Dispinfo.Disp_Task == PowerOnFast ||
+          Dispinfo.Disp_Task == PowerOnReset ||
+          Dispinfo.Disp_Task == LowRes);
+}
+
+__STATIC_INLINE u8 PortScan_CanScanHeat(void)
+{
+  return ((!OUTSTART) && (!OUTLOAD));
+}
+
 __STATIC_INLINE void Key_HandleReleaseConfirmed(void)
 {
   ScanInfo.Key_Up_Cnt = 0;
@@ -208,7 +237,7 @@ __STATIC_INLINE void Key_UpdateClearWindow(void)
   if(ScanInfo.Key_Clear_Cnt)
   {
     ScanInfo.Key_Clear_Cnt--;
-    SysInfo.Sleep_Time = 30;
+    PortScan_RefreshActivityTimer();
   }
   else
   {
@@ -244,7 +273,7 @@ void  Mic_Scan(void)
 	{
 	   if(MIC_IO)
 		 {
-		   if(ScanInfo.Mic_En_Cnt < 2){ScanInfo.Mic_En_Cnt++;SysInfo.Sleep_Time = 30;}
+		   if(ScanInfo.Mic_En_Cnt < 2){ScanInfo.Mic_En_Cnt++;PortScan_RefreshActivityTimer();}
 			 else
 			 {
 			    ScanInfo.Mic_En = 1;ScanInfo.Mic_En_Cnt = 0;
@@ -288,7 +317,7 @@ void  Heat_Scan(void)
   {
     if (!HEAT_1_IO)
     {
-      if (ScanInfo.Heat_En_Cnt < 3){ScanInfo.Heat_En_Cnt++;SysInfo.Sleep_Time = 30;}
+      if (ScanInfo.Heat_En_Cnt < 3){ScanInfo.Heat_En_Cnt++;PortScan_RefreshActivityTimer();}
       else
       { 
         ScanInfo.Heat_En = 1;
@@ -317,15 +346,8 @@ __STATIC_INLINE void Usb_Scan_WhenConnected(void)
       ScanInfo.UsbOut_Delay_Cnt = 0;
       ScanInfo.Usb_En = 0;
       CLR_USBIN;
-      BatInfo.Usb_Full_Flag = 0;
-      BatInfo.Usb_Full_Flag_Cnt = 0;
-      BatInfo.Usb_Led_Twinkle_Cnt = 0;
-      BatInfo.Bat_ChargeIc_Up_Cnt = 0;
-      BatInfo.Bat_Charge_Up_Cnt = 0;
-      BatInfo.Bat_Charge_Error_Up_Cnt = 0;
-      BatInfo.Bat_Leve_Cnt = 0;
+      Usb_ResetChargeState();
       Disp_Usb_Out;
-      BatInfo.Ovp_En = 0;
     }
   }
   else
@@ -341,21 +363,14 @@ __STATIC_INLINE void Usb_Scan_WhenDisconnected(void)
     if(ScanInfo.UsbIn_Delay_Cnt < PORTSCAN_USB_DEBOUNCE_TICKS)
     {
       ScanInfo.UsbIn_Delay_Cnt++;
-      SysInfo.Sleep_Time = 30;
+      PortScan_RefreshActivityTimer();
     }
     else
     {
       ScanInfo.UsbIn_Delay_Cnt = 0;
       ScanInfo.Usb_En = 1;
       SET_USBIN;
-      BatInfo.Usb_Full_Flag = 0;
-      BatInfo.Usb_Full_Flag_Cnt = 0;
-      BatInfo.Usb_Led_Twinkle_Cnt = 0;
-      BatInfo.Ovp_En = 0;
-      BatInfo.Bat_ChargeIc_Up_Cnt = 0;
-      BatInfo.Bat_Charge_Up_Cnt = 0;
-      BatInfo.Bat_Charge_Error_Up_Cnt = 0;
-      BatInfo.Bat_Leve_Cnt = 0;
+      Usb_ResetChargeState();
       BatInfo.Charge_Disp_Flg = 1;
     }
   }
@@ -385,11 +400,10 @@ __STATIC_INLINE void Usb_Scan(void)
 
 void  Port_Scan(void)
 {
-	  if(Dispinfo.Disp_Task == PowerOnFast || Dispinfo.Disp_Task == PowerOnReset ){return;}// 
-    if(Dispinfo.Disp_Task == LowRes ){return;}
+  if(PortScan_IsDisplayBlockingInput()){return;}
     Mic_Scan();
     Key_Scan();
-		if((!OUTSTART) &&(!OUTLOAD))
+		if(PortScan_CanScanHeat())
 		{
 			Heat_Scan();
 		}
