@@ -105,7 +105,7 @@ __STATIC_INLINE void Tim14_UpdateOutputPwm(void)
 __STATIC_INLINE void Tim14_Handle100msTasks(void)
 {
   SysInfo._100ms_Flag = 1;
-  Out_Update100msTick();
+  AppTasks_Queue100msSyncTick();
 }
 
 __STATIC_INLINE void Tim14_Handle10msTasks(void)

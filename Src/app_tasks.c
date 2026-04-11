@@ -2,9 +2,24 @@
 #include "main.h"
 #include "baterry.h"
 #include "Disp.h"
+#include "out.h"
 #include "sleep.h"
 #include "sys.h"
 #include "portscan.h"
+
+static volatile u8 g_app_pending_100ms_sync_ticks;
+
+static u8 AppTasks_TakePending100msSyncTicks(void)
+{
+  u8 pending_ticks;
+
+  __disable_irq();
+  pending_ticks = g_app_pending_100ms_sync_ticks;
+  g_app_pending_100ms_sync_ticks = 0;
+  __enable_irq();
+
+  return pending_ticks;
+}
 
 static void AppTasks_Handle1ms(void)
 {
@@ -51,9 +66,30 @@ static void AppTasks_Handle100ms(void)
 
 void AppTasks_Init(void)
 {
+  g_app_pending_100ms_sync_ticks = 0;
   ScanInfo.Key_Up_Cnt = 0;
   ScanInfo.Key_Down_Cnt = 0;
   ScanInfo.Key_Num = 0;
+}
+
+void AppTasks_Queue100msSyncTick(void)
+{
+  if(g_app_pending_100ms_sync_ticks < 0xFFU)
+  {
+    g_app_pending_100ms_sync_ticks++;
+  }
+}
+
+void AppTasks_RunTimingSync(void)
+{
+  u8 pending_ticks;
+
+  pending_ticks = AppTasks_TakePending100msSyncTicks();
+  while(pending_ticks)
+  {
+    Out_Update100msTick();
+    pending_ticks--;
+  }
 }
 
 void AppTasks_Run(void)

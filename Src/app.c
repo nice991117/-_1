@@ -18,6 +18,11 @@ static void App_RunForegroundPhase(void)
   AppForeground_HandleDisplay();
 }
 
+static void App_RunTimingSyncPhase(void)
+{
+  AppTasks_RunTimingSync();
+}
+
 static void App_RunTaskPhase(void)
 {
   AppTasks_Run();
@@ -37,6 +42,7 @@ void App_Init(void)
 
 void App_Run(void)
 {
+  App_RunTimingSyncPhase();
   App_RunForegroundPhase();
   App_RunTaskPhase();
   App_RunStatePhase();
