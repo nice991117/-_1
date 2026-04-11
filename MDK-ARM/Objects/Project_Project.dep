@@ -141,7 +141,7 @@ I (..\Drivers\CMSIS\Include\cmsis_armcc.h)(0x66B35CC1)
 I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x66B35CC1)
 I (..\Drivers\CMSIS\Device\MS32C0xx\Include\system_ms32c0xx.h)(0x66B44A1B)
 I (..\User\portscan.h)(0x69D8A75D)
-F (..\Src\app_tasks.c)(0x69D9E010)(--c99 -c --cpu Cortex-M0+ -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\Inc -I ..\Drivers\BSP\MS32C001xx_Start_Kit -I ..\Drivers\CMSIS\Include -I ..\Drivers\CMSIS\Device\MS32C0xx\Include -I ..\Drivers\MS32C001_HAL_Driver\Inc -I ..\User-I.\RTE\_Project-IC:\Users\11482\AppData\Local\Arm\Packs\MS\MS32C0xx_DFP\1.0.2\Device\Include-IC:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="528" -DMS32C001x4 -DUSE_FULL_LL_DRIVER-o .\objects\app_tasks.o --omf_browse .\objects\app_tasks.crf --depend .\objects\app_tasks.d)
+F (..\Src\app_tasks.c)(0x69D9E066)(--c99 -c --cpu Cortex-M0+ -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\Inc -I ..\Drivers\BSP\MS32C001xx_Start_Kit -I ..\Drivers\CMSIS\Include -I ..\Drivers\CMSIS\Device\MS32C0xx\Include -I ..\Drivers\MS32C001_HAL_Driver\Inc -I ..\User-I.\RTE\_Project-IC:\Users\11482\AppData\Local\Arm\Packs\MS\MS32C0xx_DFP\1.0.2\Device\Include-IC:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="528" -DMS32C001x4 -DUSE_FULL_LL_DRIVER-o .\objects\app_tasks.o --omf_browse .\objects\app_tasks.crf --depend .\objects\app_tasks.d)
 I (..\Inc\base_types.h)(0x69D89990)
 I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5CEB79E2)
 I (..\Inc\main.h)(0x69D894C1)

@@ -70,10 +70,20 @@ static void AppTasks_Update100msTiming(void)
   }
 }
 
-static void AppTasks_Run100msServices(void)
+static void AppTasks_Run100msBatteryServices(void)
 {
   Get_Bat_Leve();
+}
+
+static void AppTasks_Run100msPowerServices(void)
+{
   Sleep();
+}
+
+static void AppTasks_Run100msServices(void)
+{
+  AppTasks_Run100msBatteryServices();
+  AppTasks_Run100msPowerServices();
 }
 
 static void AppTasks_RunOutputTimingSync(void)
