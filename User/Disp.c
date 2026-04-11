@@ -182,6 +182,7 @@ void Breath_En(void)
   Dispinfo.Breath_Count = 50;
 	Dispinfo.Breath_Const = 0;
   Dispinfo.Breath_En = 1;
+  Dispinfo.Disp_Data_1 = 0;
 	Dispinfo.Breath_Data = Disp_Bre_Paoma_List[Dispinfo.Breath_Num];   
 	Dispinfo.Breath_Dis_Data = Disp_Dis_Bre_Paoma_List[Dispinfo.Breath_Num];
 	
