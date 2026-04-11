@@ -1,14 +1,10 @@
 #include "user.h"
 
-#define LPTIM_START_AUTORELOAD          256U
 #define LPTIM_SLEEP_AUTORELOAD          512U
 #define LPTIM_RESTART_DELAY_US          160U
-#define LPTIM_CLEAR_ARRMCF              (1U << 1)
 
 static void Lptim_InitPeripheral(uint32_t prescaler)
 {
-  LL_LPTIM_InitTypeDef LPTIM_InitStruct = {0};
-
   LL_RCC_LSI_Enable();
   while(LL_RCC_LSI_IsReady() != 1)
   {
@@ -17,35 +13,34 @@ static void Lptim_InitPeripheral(uint32_t prescaler)
   LL_RCC_SetLPTIMClockSource(LL_RCC_LPTIM1_CLKSOURCE_LSI);
   LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_LPTIM1);
 
-  LPTIM_InitStruct.Prescaler = prescaler;
-  LPTIM_InitStruct.UpdateMode = LL_LPTIM_UPDATE_MODE_IMMEDIATE;
-  if(LL_LPTIM_Init(LPTIM, &LPTIM_InitStruct) != SUCCESS)
   {
-    while(1)
+    LL_LPTIM_InitTypeDef LPTIM_InitStruct = {0};
+
+    LPTIM_InitStruct.Prescaler = prescaler;
+    LPTIM_InitStruct.UpdateMode = LL_LPTIM_UPDATE_MODE_IMMEDIATE;
+    if(LL_LPTIM_Init(LPTIM, &LPTIM_InitStruct) != SUCCESS)
     {
+      while(1)
+      {
+      }
     }
-  }
-}
-
-void APP_uDelay(uint16_t us)
-{
-  int i;
-
-  for(i = 0; i < us; i++)
-  {
-    __nop();__nop();__nop();__nop();__nop();__nop();__nop();__nop();
-    __nop();__nop();__nop();__nop();__nop();__nop();__nop();__nop();
-    __nop();__nop();__nop();__nop();__nop();__nop();__nop();__nop();
   }
 }
 
 void APP_ConfigLptim(void)
 {
+  uint16_t i;
+
   NVIC_SetPriority(LPTIM1_IRQn, 0);
   NVIC_EnableIRQ(LPTIM1_IRQn);
   LL_LPTIM_EnableIT_ARRM(LPTIM);
   LL_LPTIM_Disable(LPTIM);
-  APP_uDelay(LPTIM_RESTART_DELAY_US);
+  for(i = 0; i < LPTIM_RESTART_DELAY_US; i++)
+  {
+    __nop();__nop();__nop();__nop();__nop();__nop();__nop();__nop();
+    __nop();__nop();__nop();__nop();__nop();__nop();__nop();__nop();
+    __nop();__nop();__nop();__nop();__nop();__nop();__nop();__nop();
+  }
   LL_LPTIM_Enable(LPTIM);
   LL_LPTIM_SetAutoReload(LPTIM, LPTIM_SLEEP_AUTORELOAD);
   LL_LPTIM_StartCounter(LPTIM, LL_LPTIM_OPERATING_MODE_ONESHOT);
