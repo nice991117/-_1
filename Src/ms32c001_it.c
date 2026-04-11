@@ -60,12 +60,6 @@ __STATIC_INLINE u8 Tim14_StepDivider(volatile u8 *counter, u8 limit)
   return 1;
 }
 
-__STATIC_INLINE void Tim14_UpdateDisplayScan(void)
-{
-  Breath_Deal();
-  Disp_Driver();
-}
-
 __STATIC_INLINE void Tim14_UpdateOutputPwm(void)
 {
   if(!OutInfo.Out_Mos_Interrup_Ctr_Flag)
@@ -102,37 +96,6 @@ __STATIC_INLINE void Tim14_UpdateOutputPwm(void)
   }
 }
 
-__STATIC_INLINE void Tim14_Handle100msTasks(void)
-{
-  SysInfo._100ms_Flag = 1;
-  AppTasks_Queue100msSyncTick();
-}
-
-__STATIC_INLINE void Tim14_Handle10msTasks(void)
-{
-  SysInfo._10ms_Flag = 1;
-
-  if(Tim14_StepDivider(&SysInfo.Time_100ms, 10))
-  {
-    Tim14_Handle100msTasks();
-  }
-}
-
-__STATIC_INLINE void Tim14_Handle1msTasks(void)
-{
-  SysInfo._1ms_Flag = 1;
-
-  if(R3_Ms)
-  {
-    R3_Ms--;
-  }
-
-  if(Tim14_StepDivider(&SysInfo.Time_10ms, 10))
-  {
-    Tim14_Handle10msTasks();
-  }
-}
-
 __STATIC_INLINE void Tim14_HandlePeriodicTicks(void)
 {
   if(!Tim14_StepDivider(&SysInfo.Time_100us, 1))
@@ -144,7 +107,23 @@ __STATIC_INLINE void Tim14_HandlePeriodicTicks(void)
 
   if(Tim14_StepDivider(&SysInfo.Time_1ms, 10))
   {
-    Tim14_Handle1msTasks();
+    SysInfo._1ms_Flag = 1;
+
+    if(R3_Ms)
+    {
+      R3_Ms--;
+    }
+
+    if(Tim14_StepDivider(&SysInfo.Time_10ms, 10))
+    {
+      SysInfo._10ms_Flag = 1;
+
+      if(Tim14_StepDivider(&SysInfo.Time_100ms, 10))
+      {
+        SysInfo._100ms_Flag = 1;
+        AppTasks_Queue100msSyncTick();
+      }
+    }
   }
 }
 
@@ -228,7 +207,8 @@ void TIM14_IRQHandler(void)
 	if((LL_TIM_ReadReg(TIM14,SR) & LL_TIM_SR_UIF) == 1 && LL_TIM_IsEnabledIT_UPDATE(TIM14))
   {
     LL_TIM_ClearFlag_UPDATE(TIM14);
-		Tim14_UpdateDisplayScan();
+		Breath_Deal();
+		Disp_Driver();
 		Tim14_HandlePeriodicTicks();
   }
 }

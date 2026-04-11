@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\Objects\Project.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\Project.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Sat Apr 11 14:27:11 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Sat Apr 11 14:29:44 2026
 <BR><P>
 <H3>Maximum Stack Usage =        204 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -249,7 +249,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[af]"></a>AppTasks_Queue100msSyncTick</STRONG> (Thumb, 20 bytes, Stack size 0 bytes, app_tasks.o(i.AppTasks_Queue100msSyncTick))
-<BR><BR>[Called By]<UL><LI><a href="#[ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Tim14_Handle1msTasks
+<BR><BR>[Called By]<UL><LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Tim14_HandlePeriodicTicks
 </UL>
 
 <P><STRONG><a name="[43]"></a>AppTasks_Run</STRONG> (Thumb, 16 bytes, Stack size 8 bytes, app_tasks.o(i.AppTasks_Run))
@@ -733,14 +733,12 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_ms32c001xx.o(.text)
 </UL>
-<P><STRONG><a name="[f]"></a>TIM14_IRQHandler</STRONG> (Thumb, 92 bytes, Stack size 8 bytes, ms32c001_it.o(i.TIM14_IRQHandler))
+<P><STRONG><a name="[f]"></a>TIM14_IRQHandler</STRONG> (Thumb, 50 bytes, Stack size 8 bytes, ms32c001_it.o(i.TIM14_IRQHandler))
 <BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = TIM14_IRQHandler &rArr; Disp_Driver &rArr; __ARM_common_switch8
 </UL>
 <BR>[Calls]<UL><LI><a href="#[64]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Disp_Driver
 <LI><a href="#[5b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Breath_Deal
-<LI><a href="#[ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Tim14_UpdateOutputPwm
-<LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Tim14_StepDivider
-<LI><a href="#[ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Tim14_Handle1msTasks
+<LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Tim14_HandlePeriodicTicks
 <LI><a href="#[ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_TIM_IsEnabledIT_UPDATE
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_ms32c001xx.o(RESET)
@@ -1009,22 +1007,22 @@ Local Symbols
 <LI><a href="#[f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;TIM14_IRQHandler
 </UL>
 
-<P><STRONG><a name="[ae]"></a>Tim14_Handle1msTasks</STRONG> (Thumb, 84 bytes, Stack size 8 bytes, ms32c001_it.o(i.Tim14_Handle1msTasks))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = Tim14_Handle1msTasks
+<P><STRONG><a name="[ac]"></a>Tim14_HandlePeriodicTicks</STRONG> (Thumb, 112 bytes, Stack size 8 bytes, ms32c001_it.o(i.Tim14_HandlePeriodicTicks))
+<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = Tim14_HandlePeriodicTicks
 </UL>
-<BR>[Calls]<UL><LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Tim14_StepDivider
+<BR>[Calls]<UL><LI><a href="#[ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Tim14_UpdateOutputPwm
+<LI><a href="#[ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Tim14_StepDivider
 <LI><a href="#[af]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AppTasks_Queue100msSyncTick
 </UL>
 <BR>[Called By]<UL><LI><a href="#[f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;TIM14_IRQHandler
 </UL>
 
-<P><STRONG><a name="[ac]"></a>Tim14_StepDivider</STRONG> (Thumb, 26 bytes, Stack size 0 bytes, ms32c001_it.o(i.Tim14_StepDivider))
-<BR><BR>[Called By]<UL><LI><a href="#[f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;TIM14_IRQHandler
-<LI><a href="#[ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Tim14_Handle1msTasks
+<P><STRONG><a name="[ad]"></a>Tim14_StepDivider</STRONG> (Thumb, 26 bytes, Stack size 0 bytes, ms32c001_it.o(i.Tim14_StepDivider))
+<BR><BR>[Called By]<UL><LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Tim14_HandlePeriodicTicks
 </UL>
 
-<P><STRONG><a name="[ad]"></a>Tim14_UpdateOutputPwm</STRONG> (Thumb, 108 bytes, Stack size 0 bytes, ms32c001_it.o(i.Tim14_UpdateOutputPwm))
-<BR><BR>[Called By]<UL><LI><a href="#[f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;TIM14_IRQHandler
+<P><STRONG><a name="[ae]"></a>Tim14_UpdateOutputPwm</STRONG> (Thumb, 108 bytes, Stack size 0 bytes, ms32c001_it.o(i.Tim14_UpdateOutputPwm))
+<BR><BR>[Called By]<UL><LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Tim14_HandlePeriodicTicks
 </UL>
 
 <P><STRONG><a name="[6a]"></a>Wake_HandleExtiLine</STRONG> (Thumb, 38 bytes, Stack size 0 bytes, ms32c001_it.o(i.Wake_HandleExtiLine))
