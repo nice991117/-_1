@@ -138,6 +138,7 @@
 - Flattened `Src/app.c` phase wrappers into `App_Init()` and `App_Run()` and kept the phase order visible with comments instead of extra local functions.
 - Folded the `AppState_IsFaultDisplayActive()` helper into `Src/app_state.c` so state evaluation stays in one place without an extra local dispatch step.
 - Collapsed `app_hw` and `app_startup` into `Src/app.c`, removing two single-entry startup modules while preserving the existing init and power-restore order.
+- Folded `Deal_Data()` into the startup restore path in `Src/app.c` so retained-boot data is consumed directly at init time while `boot_data.c` keeps only retained storage and the remaining shared helpers.
 - Added `Src/boot_data.c` and `Inc/boot_data.h` to isolate retained startup data handling.
 - Added `Inc/base_types.h` as the shared base type definition layer.
 - Added `Inc/app_internal.h` so new framework modules no longer depend directly on `user.h`.

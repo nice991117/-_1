@@ -24,16 +24,3 @@ void Clr_Data(void)
   Data_a = 0X00;
   Data_b = 0X00;
 }
-
-u8 Deal_Data(void)
-{
-  if(Data_a == 0XAA && Data_b == 0XBB)
-  {
-    Out_Mode = Out_Leve_Data;
-    BatInfo.Bat_Leve_Last = Bat_Leve;
-    BatInfo.Oil_Time = Oil_Time_Data;
-    return 1;
-  }
-
-  return 0;
-}

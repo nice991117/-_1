@@ -29,8 +29,11 @@ void App_Init(void)
   Power_Rest_Scan();
   MOS1_OFF;
 
-  if(Deal_Data())
+  if(Data_a == 0XAA && Data_b == 0XBB)
   {
+    Out_Mode = Out_Leve_Data;
+    BatInfo.Bat_Leve_Last = Bat_Leve;
+    BatInfo.Oil_Time = Oil_Time_Data;
     Disp_Low_Heat;
   }
   else

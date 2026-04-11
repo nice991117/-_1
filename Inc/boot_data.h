@@ -12,6 +12,5 @@ extern volatile u32  Oil_Time_Data            __attribute__((at(0x200005F8)));
 
 void Set_Data(void);
 void Clr_Data(void);
-u8   Deal_Data(void);
 
 #endif
