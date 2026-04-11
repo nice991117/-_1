@@ -6,16 +6,6 @@
 
 static volatile AppState g_app_state = APP_STATE_BOOT;
 
-static u8 AppState_IsFaultDisplayActive(void)
-{
-  return (Dispinfo.Disp_Error_En ||
-          Dispinfo.Disp_Task == LowVol ||
-          Dispinfo.Disp_Task == LowRes ||
-          Dispinfo.Disp_Task == HighRes ||
-          Dispinfo.Disp_Task == OverTime ||
-          Dispinfo.Disp_Task == Dis_Ovp);
-}
-
 void AppState_Init(void)
 {
   g_app_state = APP_STATE_BOOT;
@@ -27,7 +17,12 @@ void AppState_Update(void)
   {
     g_app_state = APP_STATE_BOOT;
   }
-  else if(AppState_IsFaultDisplayActive())
+  else if(Dispinfo.Disp_Error_En ||
+          Dispinfo.Disp_Task == LowVol ||
+          Dispinfo.Disp_Task == LowRes ||
+          Dispinfo.Disp_Task == HighRes ||
+          Dispinfo.Disp_Task == OverTime ||
+          Dispinfo.Disp_Task == Dis_Ovp)
   {
     g_app_state = APP_STATE_FAULT;
   }
