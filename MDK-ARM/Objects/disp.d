@@ -33,7 +33,6 @@
 .\objects\disp.o: ..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_lptim.h
 .\objects\disp.o: ..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\disp.o: ..\Inc\app.h
-.\objects\disp.o: ..\Inc\app_foreground.h
 .\objects\disp.o: ..\Inc\app_hw.h
 .\objects\disp.o: ..\Inc\app_state.h
 .\objects\disp.o: ..\Inc\app_startup.h

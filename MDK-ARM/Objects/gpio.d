@@ -33,7 +33,6 @@
 .\objects\gpio.o: ..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_lptim.h
 .\objects\gpio.o: ..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\gpio.o: ..\Inc\app.h
-.\objects\gpio.o: ..\Inc\app_foreground.h
 .\objects\gpio.o: ..\Inc\app_hw.h
 .\objects\gpio.o: ..\Inc\app_state.h
 .\objects\gpio.o: ..\Inc\app_startup.h

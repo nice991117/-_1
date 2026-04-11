@@ -33,7 +33,6 @@
 .\objects\flash.o: ..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_lptim.h
 .\objects\flash.o: ..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\flash.o: ..\Inc\app.h
-.\objects\flash.o: ..\Inc\app_foreground.h
 .\objects\flash.o: ..\Inc\app_hw.h
 .\objects\flash.o: ..\Inc\app_state.h
 .\objects\flash.o: ..\Inc\app_startup.h

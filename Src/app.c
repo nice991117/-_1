@@ -1,6 +1,5 @@
 #include "base_types.h"
 #include "app.h"
-#include "app_foreground.h"
 #include "app_hw.h"
 #include "app_startup.h"
 #include "app_state.h"
@@ -14,8 +13,8 @@ static void App_InitRuntimeState(void)
 
 static void App_RunForegroundPhase(void)
 {
-  AppForeground_HandleOutput();
-  AppForeground_HandleDisplay();
+  Out_Deal();
+  Disp_Waring_Deal();
 }
 
 static void App_RunTimingSyncPhase(void)

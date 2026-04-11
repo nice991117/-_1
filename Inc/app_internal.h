@@ -4,7 +4,6 @@
 #include "base_types.h"
 #include "main.h"
 #include "app.h"
-#include "app_foreground.h"
 #include "app_hw.h"
 #include "app_state.h"
 #include "app_startup.h"

@@ -3,7 +3,6 @@
 ".\objects\startup_ms32c001xx.o"
 ".\objects\main.o"
 ".\objects\boot_data.o"
-".\objects\app_foreground.o"
 ".\objects\app_hw.o"
 ".\objects\app_startup.o"
 ".\objects\app_state.o"

@@ -409,11 +409,6 @@
               <FilePath>..\Src\boot_data.c</FilePath>
             </File>
             <File>
-              <FileName>app_foreground.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Src\app_foreground.c</FilePath>
-            </File>
-            <File>
               <FileName>app_hw.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Src\app_hw.c</FilePath>
