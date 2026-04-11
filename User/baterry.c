@@ -38,6 +38,31 @@ const  u16 _t_list_digit_list_d1[]=
 BatInfoTypedef   BatInfo;
 
 volatile uint32_t Vref12_Buf;
+
+__STATIC_INLINE void Bat_RefreshActivityTimer(void)
+{
+  SysInfo.Sleep_Time = 30;
+}
+
+__STATIC_INLINE u8 Bat_IsUsbChargeRising(void)
+{
+  return (CHRG_IO && BatInfo.Bat_Leve < 99);
+}
+
+__STATIC_INLINE void Bat_CommitLevelAfterDelay(u16 limit)
+{
+  if(BatInfo.Bat_Leve_Cnt < limit)
+  {
+    BatInfo.Bat_Leve_Cnt++;
+  }
+  else
+  {
+    BatInfo.Bat_Leve_Cnt = 0;
+    BatInfo.Bat_Leve = BatInfo.Bat_Leve_Last;
+    BatInfo.Bat_Chrg_Up_OnlyFlg = 0;
+  }
+}
+
 void    Check_Ver12_Volt(void)
 {
   //	BatInfo.test_value_1v2 = Adc_CalBatRef();
@@ -189,18 +214,18 @@ void   Get_Bat_Leve(void)
 		  }
 			return; 
 	 }
-	 if(BatInfo.Bat_Leve_Delay_Cnt){BatInfo.Bat_Leve_Delay_Cnt--;SysInfo.Sleep_Time = 30;}
+	 if(BatInfo.Bat_Leve_Delay_Cnt){BatInfo.Bat_Leve_Delay_Cnt--;Bat_RefreshActivityTimer();}
    else
 	 {  
 		 
 		  BatVoltage();
 		  if(USBIN)
 			{
-				SysInfo.Sleep_Time = 30;
+				Bat_RefreshActivityTimer();
 				
 				if(BatInfo.Ovp_En){return;}
 				
-				if(CHRG_IO && BatInfo.Bat_Leve < 99)
+				if(Bat_IsUsbChargeRising())
 				{
 					if(BatInfo.Bat_Chrg_Up_OnlyFlg == 0)
           {
@@ -237,35 +262,17 @@ void   Get_Bat_Leve(void)
 			{
 					;
 			}
-			if(BatInfo.Bat_Leve_Last != BatInfo.Bat_Leve)
+				if(BatInfo.Bat_Leve_Last != BatInfo.Bat_Leve)
 			{
 				if(USBIN)
 				{
-					if(CHRG_IO && BatInfo.Bat_Leve < 99)
+					if(Bat_IsUsbChargeRising())
 					{
-						if(BatInfo.Bat_Leve_Cnt < 50 )//5s
-				    {
-				    	BatInfo.Bat_Leve_Cnt++;
-				    }
-						else
-						{
-						  BatInfo.Bat_Leve_Cnt = 0;
-				  	  BatInfo.Bat_Leve = BatInfo.Bat_Leve_Last;
-              BatInfo.Bat_Chrg_Up_OnlyFlg = 0;
-						}
+            Bat_CommitLevelAfterDelay(50);//5s
 					}
 					else
 					{
-				    if(BatInfo.Bat_Leve_Cnt < 365 )//36.5s
-				    {
-				    	BatInfo.Bat_Leve_Cnt++;
-				    }
-				    else
-				    {
-				    	BatInfo.Bat_Leve_Cnt = 0;
-				    	BatInfo.Bat_Leve = BatInfo.Bat_Leve_Last;
-              BatInfo.Bat_Chrg_Up_OnlyFlg = 0;
-				    }
+            Bat_CommitLevelAfterDelay(365);//36.5s
 				  }
 				}
 				else
