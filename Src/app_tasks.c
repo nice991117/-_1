@@ -21,13 +21,34 @@ static u8 AppTasks_TakePending100msSyncTicks(void)
   return pending_ticks;
 }
 
+static void AppTasks_Run1msServices(void)
+{
+  LL_IWDG_ReloadCounter(IWDG);
+}
+
 static void AppTasks_Handle1ms(void)
 {
   if(SysInfo._1ms_Flag)
   {
     SysInfo._1ms_Flag = 0;
-    LL_IWDG_ReloadCounter(IWDG);
+    AppTasks_Run1msServices();
   }
+}
+
+static void AppTasks_Run10msDisplayServices(void)
+{
+  DISP_Deal();
+}
+
+static void AppTasks_Run10msInputServices(void)
+{
+  Port_Scan();
+}
+
+static void AppTasks_Run10msServices(void)
+{
+  AppTasks_Run10msDisplayServices();
+  AppTasks_Run10msInputServices();
 }
 
 static void AppTasks_Handle10ms(void)
@@ -35,8 +56,7 @@ static void AppTasks_Handle10ms(void)
   if(SysInfo._10ms_Flag)
   {
     SysInfo._10ms_Flag = 0;
-    DISP_Deal();
-    Port_Scan();
+    AppTasks_Run10msServices();
   }
 }
 
@@ -52,6 +72,11 @@ static void AppTasks_Run100msServices(void)
 {
   Get_Bat_Leve();
   Sleep();
+}
+
+static void AppTasks_RunOutputTimingSync(void)
+{
+  Out_Update100msTick();
 }
 
 static void AppTasks_Handle100ms(void)
@@ -87,7 +112,7 @@ void AppTasks_RunTimingSync(void)
   pending_ticks = AppTasks_TakePending100msSyncTicks();
   while(pending_ticks)
   {
-    Out_Update100msTick();
+    AppTasks_RunOutputTimingSync();
     pending_ticks--;
   }
 }
