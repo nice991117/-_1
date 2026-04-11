@@ -50,11 +50,6 @@ void Disp_SetWarningEvent(uint8_t task)
 	OutOffDeal();
 }
 
-void Disp_SetEvent(uint8_t task)
-{
-	Dispinfo.Disp_Task = task;
-	Dispinfo.Disp_Warning_En = 1;
-}
 
 
 const u32   Smoke_Paoma_List[] = 
@@ -247,25 +242,6 @@ void  Get_OilDisp_Data(void)
 }
 
 
-
-void Set_Breath_Num(uint8_t num,uint8_t lm,uint8_t cnt,uint16_t dat)
-{
-	Dispinfo.Breath_Num = num;
-	Dispinfo.Breath_LM = lm;
-	if(Dispinfo.Breath_LM)
-  {	
-		Dispinfo.Breath_Duty = 50;
-	}
-	else
-	{
-		Dispinfo.Breath_Duty = 0;
-	}
-	Dispinfo.Breath_Cycle = 0;
-	Dispinfo.Breath_Count = cnt;
-	Dispinfo.Breath_Data      = dat;    
-	Dispinfo.Breath_Dis_Data  = ~dat; 
-	Dispinfo.Breath_En = 1;
-}
 
 
 #if 1

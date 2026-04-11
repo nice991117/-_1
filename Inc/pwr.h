@@ -10,7 +10,6 @@
 
 
 void iwdg_init(void);
-void option_init(void);
 
 
 

@@ -143,6 +143,7 @@
 - Removed unused public dead interfaces such as `lptim_init`, `lptim_start`, `AppState_Get`, and stale `main.h` declarations so the active code path and exported surface better match the current product firmware.
 - Folded the single-call `APP_uDelay()` body into `APP_ConfigLptim()` so the sleep-side LPTIM restart delay remains constant but no longer needs a separate helper.
 - Removed the now-unused `app_state` module and its cached enum state because it no longer had any runtime readers and was no longer contributing to product behavior.
+- Removed dead display/output/power interfaces such as `Disp_SetEvent`, `Set_Breath_Num`, `Get_Out_Volt`, `option_init`, and stale header-only declarations so the exported surface matches the active firmware path more closely.
 - Added `Src/boot_data.c` and `Inc/boot_data.h` to isolate retained startup data handling.
 - Added `Inc/base_types.h` as the shared base type definition layer.
 - Added `Inc/app_internal.h` so new framework modules no longer depend directly on `user.h`.

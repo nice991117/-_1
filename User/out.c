@@ -235,10 +235,6 @@ void OutOffDeal(void)
    Clr_Data();
 }
 
-void Get_Out_Volt(void)
-{
-}
-
 void Out_Update100msTick(void)
 {
    if(OUTLOAD && OutInfo.Smok_Time)

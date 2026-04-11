@@ -197,11 +197,6 @@ void EXTI4_15_IRQHandler(void)
 
 //20us
 
-
-
-u8    Disp_Event;
-
-
 void TIM14_IRQHandler(void)
 {
 	if((LL_TIM_ReadReg(TIM14,SR) & LL_TIM_SR_UIF) == 1 && LL_TIM_IsEnabledIT_UPDATE(TIM14))

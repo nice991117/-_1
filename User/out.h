@@ -12,7 +12,7 @@
 #define     OUT_RMS_EN                  0
 
 extern volatile u8   R3_Ms;
-extern u8   Out_Mode;//1:左口味  2：右口味 3：双口味
+extern u8   Out_Mode;//1:左口�? 2：右口味 3：双口味
 extern u8   Need_Change_Flag;
 extern uint8_t Out_Led_Disp_En ;
 
@@ -51,11 +51,8 @@ typedef  struct
 
 
 extern volatile OutInfoTypedef    OutInfo;
-void    Get_Oil_Map(void);
 void    Out_Deal(void);
 void    Out_Update100msTick(void);
-void    Short(void);
-void    Interrup_Ctr_Mos_Deal(void);
 void    OutOffDeal(void);
 
 #endif

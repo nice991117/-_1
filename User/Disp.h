@@ -106,11 +106,8 @@
 
 /*****************************************************************************************MODER IO妯″紡瀵勫瓨鍣?**************************************************************************************************************/ 
 
-//00 杈撳叆  
-//01 杈撳嚭
-//10 澶嶇敤
-//11 妯℃嫙
-
+//00 杈撳�? 
+//01 杈撳�?//10 澶嶇�?//11 妯℃�?
 #define    PA0_OUT       GPIOA->MODER |= 0X00000001;
 #define    PA1_OUT       GPIOA->MODER |= 0X00000004; 
 #define    PA2_OUT       GPIOA->MODER |= 0X00000010;
@@ -201,31 +198,31 @@
 #define   PIN2_H 		PA0_H; PA0_OUT;
 #define   PIN1_H 		PA1_H; PA1_OUT;
 
-//-------------------------- 杩愯浜嬩欢鏋氫妇 -----------------------------------------
+//-------------------------- 杩愯浜嬩欢鏋氫�?-----------------------------------------
 #if 1
 typedef enum{
-    Idle=0,         //绌洪棽
-	  PowerOnFast,    //涓婄數鎼炰竴涓?
-    PowerOnReset, 	//涓婄數
-    PowerOff,     	//鍏虫満
-    PowerOn,      	//寮€鏈?
-	  HeatShort,			//鐭矾
-    LowVol,       	//浣庣數
-    LowRes,       	//浣庨樆
-    HighRes,      	//楂橀樆鎴栧紑璺?
-    OverTime,     	//瓒呮椂    
-    UsbIn,          //USB鎺ュ叆
-    UsbOut,     	  //USB鎷旀帀
-    RL_In,          //鎺ュ叆璐熻浇
-    RL_Out,         //绉婚櫎璐熻浇
-  	SmokStop,       //鍚哥儫缁撴潫
-	  PreheatStop,
-    VoutGearSet,    //妗ｄ綅
-	  Dis_Bat,
-	  Dis_Ovp,
-	  Dis_Start,
-	  Dis_Smok,      //鍚哥儫
-		Dis_Noheat,   
+    Idle = 0,
+    PowerOnFast,
+    PowerOnReset,
+    PowerOff,
+    PowerOn,
+    HeatShort,
+    LowVol,
+    LowRes,
+    HighRes,
+    OverTime,
+    UsbIn,
+    UsbOut,
+    RL_In,
+    RL_Out,
+    SmokStop,
+    PreheatStop,
+    VoutGearSet,
+    Dis_Bat,
+    Dis_Ovp,
+    Dis_Start,
+    Dis_Smok,
+    Dis_Noheat,
 }EmRunEvent;
 #endif
 
@@ -234,10 +231,10 @@ typedef enum{
 typedef   struct 
 {
 	uint8_t   No_Disp_En;
-	uint8_t   No_Disp_State;//杩欑帺鎰忕疆浣嶇殑鏃跺€欎笉鑳借繘涓柇鎵弿鏄剧ず
+	uint8_t   No_Disp_State;
 	uint8_t   Disp_EN;
   uint8_t   Disp_Breath_En;
-	uint8_t   Disp_Dis;   //鍏抽棴鏄剧ず  涓轰簡閲囬泦鏃跺€欎繚璇丄D鍊兼槸瀵圭殑
+	uint8_t   Disp_Dis;
 	uint8_t   Disp_offset;
   uint8_t   sys_led_display_isr_cnt;
   uint8_t   sys_Display_Cnt;
@@ -255,8 +252,7 @@ typedef   struct
 	uint32_t   Disp_Out_Data;
 	uint32_t   Disp_OutGear_Data;
 	uint8_t    Disp_Warning_En;  //浜伅璀﹀憡浣胯兘
-	uint8_t    Disp_Error_En;    //鏄剧ず鎶ヨ浣胯兘
-	
+	uint8_t    Disp_Error_En;    //鏄剧ず鎶ヨ浣胯�?	
 	uint32_t   Disp_Oil_Data;
 	uint32_t   Disp_Usb_Data;
 	
@@ -324,45 +320,19 @@ extern volatile Ledinfotypedef     Ledinfo;
 
 void  Set_Disp_Num(uint8_t num,uint16_t low,uint16_t hig,uint32_t map,uint32_t map_1);
 //void  Set_Breath_Led_Num(uint8_t num,uint8_t lm,uint8_t count,uint8_t map);
-void   Set_Breath_Num(uint8_t num,uint8_t lm,uint8_t cnt,uint16_t dat);
 void   Breath_Deal(void);
-void  Led_Breath_Deal(void);
 void Breath_En(void);
 void Breath_Disp(void);
 //void   Close_Led_ALL(void);
 //void   Choose_Led(void);
 
-void   Disp_Drive(void);
 void   DISP_Deal(void);
-void   Set_Yard_Data(uint8_t low,uint8_t hig,uint8_t Yard_mode);
 
 void   Disp_Driver(void);
 
-void   Clr_Led(void);
 void   Disp_Waring_Deal(void);
 
 void   Get_OutGear_Data(void);
-
-void   IIC_Send_Deal(void);
-
-void   Lcd_Data_Conversion(void);
-//鍏ㄤ寒
-#define     DISP_ALL                    0XFFFFFFFFul
-
-//闂數
-#define     DISP_LIGHT_LOG              c_bit_9
-
-//鐧惧垎鍙?
-#define     DISP_PERCENT_LOGO           c_bit_16
-
-//LOGO
-#define     DISP_UI_LOG                 c_bit_12
-
-
-#define     DISP_ECO_LOG                c_bit_29
-
-#define     DISP_W_LOG                  c_bit_10
-
 
 extern const u32   Smoke_Paoma_1_List[];
 extern const u32   Smoke_Paoma_List[];
@@ -372,58 +342,29 @@ extern const u32   Battery_Level[];
 void OutOffDeal(void);
 
 void Disp_SetWarningEvent(uint8_t task);
-void Disp_SetEvent(uint8_t task);
 
+#define DISP_ALL            0XFFFFFFFFul
+#define DISP_LIGHT_LOG      c_bit_9
+#define DISP_PERCENT_LOGO   c_bit_16
+#define DISP_UI_LOG         c_bit_12
+#define DISP_ECO_LOG        c_bit_29
+#define DISP_W_LOG          c_bit_10
 
-
-
-//涓婄數绌洪棽鐘舵€?
-#define    Disp_Power_Fast         Disp_SetWarningEvent(PowerOnFast)
-
-//涓婄數 
-#define    Disp_Power_Rest         Disp_SetWarningEvent(PowerOnReset)
-//浣庣數
-#define    Disp_Bat_Low            Disp_SetWarningEvent(LowVol)
-//绌鸿浇
-#define    Disp_No_Heat            Disp_SetWarningEvent(HighRes)
-//浣庨樆
-#define    Disp_Low_Heat           Disp_SetWarningEvent(LowRes)
-
-//瓒呮椂
-#define    Disp_SmokOver           Disp_SetWarningEvent(OverTime)
-
-//OVP淇濇姢
-#define    Disp_Ovp_EN             Disp_SetWarningEvent(Dis_Ovp)
-
-//USB鎺ュ叆
-#define    Disp_Usb_In             Disp_SetWarningEvent(UsbIn)
-
-//USB鎷斿嚭
-#define    Disp_Usb_Out            Disp_SetWarningEvent(UsbOut)
-
-//鎹㈡尅
-#define    Disp_Gear               Disp_SetWarningEvent(VoutGearSet)
-
-//鍚哥儫缁撴潫
-#define    Disp_Smok_Stop          Disp_SetWarningEvent(SmokStop)
-
-#define    Disp_PreheatOver        Disp_SetWarningEvent(PreheatStop)
-//褰撳墠鐘舵€佹煡鐪?
-#define    Disp_NowStar_Data       Disp_SetWarningEvent(Dis_Start)
-
-//寮€鏈?
-#define    Disp_HEAT_IN_Even       Disp_SetWarningEvent(RL_In)
-//鍏虫満
-#define    Disp_HEAT_OUT_Even      Disp_SetWarningEvent(RL_Out) //OutOffDeal();
-
-
-//鍚哥儫
-#define    Disp_Smok_Even          Disp_SetEvent(Dis_Smok)
-
-#define    Disp_NoHeat_Even        Disp_SetEvent(Dis_Noheat)
-
-
-
+#define Disp_Power_Fast     Disp_SetWarningEvent(PowerOnFast)
+#define Disp_Power_Rest     Disp_SetWarningEvent(PowerOnReset)
+#define Disp_Bat_Low        Disp_SetWarningEvent(LowVol)
+#define Disp_No_Heat        Disp_SetWarningEvent(HighRes)
+#define Disp_Low_Heat       Disp_SetWarningEvent(LowRes)
+#define Disp_SmokOver       Disp_SetWarningEvent(OverTime)
+#define Disp_Ovp_EN         Disp_SetWarningEvent(Dis_Ovp)
+#define Disp_Usb_In         Disp_SetWarningEvent(UsbIn)
+#define Disp_Usb_Out        Disp_SetWarningEvent(UsbOut)
+#define Disp_Gear           Disp_SetWarningEvent(VoutGearSet)
+#define Disp_Smok_Stop      Disp_SetWarningEvent(SmokStop)
+#define Disp_PreheatOver    Disp_SetWarningEvent(PreheatStop)
+#define Disp_NowStar_Data   Disp_SetWarningEvent(Dis_Start)
+#define Disp_HEAT_IN_Even   Disp_SetWarningEvent(RL_In)
+#define Disp_HEAT_OUT_Even  Disp_SetWarningEvent(RL_Out)
 #endif
 
 
