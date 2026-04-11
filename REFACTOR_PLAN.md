@@ -131,6 +131,7 @@
 - Refactored `User/portscan.c` 10ms input service to share activity-timer refresh, USB charge-state reset, display-blocking, and heat-scan gating helpers, reducing duplicated debounce-side state handling.
 - Refactored `User/Disp.c` display service to share UI map, display clear, charge blink mask, and activity-timer helpers without changing the existing display state-machine order.
 - Refactored `User/baterry.c` battery service to share activity-timer refresh, USB charge-rise detection, and delayed level-commit helpers while preserving the existing charge and debounce thresholds.
+- Removed thin forwarding steps from `User/out.c` so `Out_Deal()` now dispatches start, protection, duty-control, and idle-off handling directly, reducing call depth and code size on the active output path.
 - Added `Src/boot_data.c` and `Inc/boot_data.h` to isolate retained startup data handling.
 - Added `Inc/base_types.h` as the shared base type definition layer.
 - Added `Inc/app_internal.h` so new framework modules no longer depend directly on `user.h`.

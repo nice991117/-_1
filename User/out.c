@@ -151,13 +151,10 @@ __STATIC_INLINE u8 Out_CheckRunningHeat(void)
    if(OutInfo.R_Mos1_Time > 1)
    {
       OutInfo.Out_Adc_Volt = GetADCValue(OUT1_CHANNEL);
-      if(OutInfo.R_Mos1_Time > 1)
+      if((OutInfo.R_Mos1_Time > 1) && (OutInfo.Out_Adc_Volt < 3200))
       {
-         if(OutInfo.Out_Adc_Volt < 3200)
-         {
-            Disp_Low_Heat;
-            return 0;
-         }
+         Disp_Low_Heat;
+         return 0;
       }
    }
 
@@ -225,64 +222,6 @@ __STATIC_INLINE u8 Out_UpdateDutyControl(void)
    return 1;
 }
 
-__STATIC_INLINE u8 Out_HandleProtectionPhase(void)
-{
-   if(!Out_CheckRunningHeat())
-   {
-      return 0;
-   }
-
-   if(!Out_CheckSmokeTime())
-   {
-      return 0;
-   }
-
-   return 1;
-}
-
-__STATIC_INLINE void Out_HandleControlPhase(void)
-{
-   if(!Out_UpdateDutyControl())
-   {
-      return;
-   }
-}
-
-__STATIC_INLINE u8 Out_HandleStartPhase(void)
-{
-   if(!OUTSTART)
-   {
-      return 1;
-   }
-
-   return Out_HandleStartRequest();
-}
-
-__STATIC_INLINE void Out_HandleIdlePhase(void)
-{
-   if(OutInfo.Out_Mos_Interrup_Ctr_Flag)
-   {
-      OutOffDeal();
-   }
-}
-
-__STATIC_INLINE void Out_HandleRunPhase(void)
-{
-   if(OUTLOAD)
-   {
-      if(!Out_HandleProtectionPhase())
-      {
-         return;
-      }
-
-      Out_HandleControlPhase();
-   }
-   else
-   {
-      Out_HandleIdlePhase();
-   }
-}
-
 void OutOffDeal(void)
 {
    Breath_Disp();
@@ -310,10 +249,27 @@ void Out_Update100msTick(void)
 
 void Out_Deal(void)
 {
-   if(!Out_HandleStartPhase())
+   if(OUTSTART && !Out_HandleStartRequest())
    {
       return;
    }
 
-   Out_HandleRunPhase();
+   if(OUTLOAD)
+   {
+      if(!Out_CheckRunningHeat())
+      {
+         return;
+      }
+
+      if(!Out_CheckSmokeTime())
+      {
+         return;
+      }
+
+      Out_UpdateDutyControl();
+   }
+   else if(OutInfo.Out_Mos_Interrup_Ctr_Flag)
+   {
+      OutOffDeal();
+   }
 }
