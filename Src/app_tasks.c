@@ -12,11 +12,13 @@ static volatile u8 g_app_pending_100ms_sync_ticks;
 static u8 AppTasks_TakePending100msSyncTicks(void)
 {
   u8 pending_ticks;
+  uint32_t primask_state;
 
+  primask_state = __get_PRIMASK();
   __disable_irq();
   pending_ticks = g_app_pending_100ms_sync_ticks;
   g_app_pending_100ms_sync_ticks = 0;
-  __enable_irq();
+  __set_PRIMASK(primask_state);
 
   return pending_ticks;
 }
