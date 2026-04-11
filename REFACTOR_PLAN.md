@@ -137,6 +137,7 @@
 - Flattened thin task-service forwarding steps in `Src/app_tasks.c` so the 1ms/10ms/100ms handlers dispatch watchdog, display, input, battery, sleep, and output-sync work directly while keeping the task phases explicit.
 - Flattened `Src/app.c` phase wrappers into `App_Init()` and `App_Run()` and kept the phase order visible with comments instead of extra local functions.
 - Folded the `AppState_IsFaultDisplayActive()` helper into `Src/app_state.c` so state evaluation stays in one place without an extra local dispatch step.
+- Collapsed `app_hw` and `app_startup` into `Src/app.c`, removing two single-entry startup modules while preserving the existing init and power-restore order.
 - Added `Src/boot_data.c` and `Inc/boot_data.h` to isolate retained startup data handling.
 - Added `Inc/base_types.h` as the shared base type definition layer.
 - Added `Inc/app_internal.h` so new framework modules no longer depend directly on `user.h`.

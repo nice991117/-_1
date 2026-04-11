@@ -33,9 +33,7 @@
 .\objects\sleep.o: ..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_lptim.h
 .\objects\sleep.o: ..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\sleep.o: ..\Inc\app.h
-.\objects\sleep.o: ..\Inc\app_hw.h
 .\objects\sleep.o: ..\Inc\app_state.h
-.\objects\sleep.o: ..\Inc\app_startup.h
 .\objects\sleep.o: ..\Inc\app_tasks.h
 .\objects\sleep.o: ..\Inc\boot_data.h
 .\objects\sleep.o: ..\Inc\typedef.h
