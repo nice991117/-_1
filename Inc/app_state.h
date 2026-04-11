@@ -12,6 +12,5 @@ typedef enum
 
 void AppState_Init(void);
 void AppState_Update(void);
-AppState AppState_Get(void);
 
 #endif

@@ -27,23 +27,6 @@ static void Lptim_InitPeripheral(uint32_t prescaler)
   }
 }
 
-void lptim_init(void)
-{
-  LL_EXTI_DisableIT(LL_EXTI_LINE_29);
-  LL_EXTI_EnableEvent(LL_EXTI_LINE_29);
-  Lptim_InitPeripheral(LL_LPTIM_PRESCALER_DIV128);
-}
-
-void lptim_start(void)
-{
-  LL_LPTIM_EnableIT_ARRM(LPTIM);
-  LL_LPTIM_Enable(LPTIM);
-  LL_LPTIM_SetAutoReload(LPTIM, LPTIM_START_AUTORELOAD);
-  LL_LPTIM_StartCounter(LPTIM, LL_LPTIM_OPERATING_MODE_ONESHOT);
-  LPTIM->ICR |= LPTIM_CLEAR_ARRMCF;
-  delay_us(150);
-}
-
 void APP_uDelay(uint16_t us)
 {
   int i;

@@ -59,9 +59,6 @@ extern "C" {
 /* Private defines -----------------------------------------------------------*/
 /* Exported variables prototypes ---------------------------------------------*/
 /* Exported functions prototypes ---------------------------------------------*/
-void  Set_Data_1(void);
-void  Set_Data_2(void);
-
 #ifdef __cplusplus
 }
 #endif

@@ -39,8 +39,3 @@ void AppState_Update(void)
     g_app_state = APP_STATE_IDLE;
   }
 }
-
-AppState AppState_Get(void)
-{
-  return g_app_state;
-}
