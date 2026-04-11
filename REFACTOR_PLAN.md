@@ -135,6 +135,7 @@
 - Removed thin TIM14 forwarding steps from `Src/ms32c001_it.c` so display scan and 1ms/10ms/100ms flag propagation are dispatched directly from the periodic IRQ path without changing the existing tick cadence.
 - Collapsed the now-trivial `app_foreground` module back into `Src/app.c`, removing an extra build unit and cross-file calls while keeping the foreground phase explicit in `App_Run()`.
 - Flattened thin task-service forwarding steps in `Src/app_tasks.c` so the 1ms/10ms/100ms handlers dispatch watchdog, display, input, battery, sleep, and output-sync work directly while keeping the task phases explicit.
+- Flattened `Src/app.c` phase wrappers into `App_Init()` and `App_Run()` and kept the phase order visible with comments instead of extra local functions.
 - Added `Src/boot_data.c` and `Inc/boot_data.h` to isolate retained startup data handling.
 - Added `Inc/base_types.h` as the shared base type definition layer.
 - Added `Inc/app_internal.h` so new framework modules no longer depend directly on `user.h`.
