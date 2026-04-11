@@ -24,7 +24,6 @@
 
 ### `Inc/`
 - `app.h`: public application entry.
-- `app_internal.h`: internal include boundary for new framework files.
 - `base_types.h`: shared fixed-width aliases such as `u8`, `u16`, and `u32`.
 - Legacy public headers remain here when they participate in the current build.
 
@@ -35,5 +34,6 @@
 
 ## Refactor Notes
 - Earlier thin framework slices such as `app_foreground`, `app_hw`, `app_startup`, and the unused `app_state` cache have been collapsed or removed after their orchestration value dropped below their code-size and maintenance cost.
+- The temporary `app_internal.h` boundary has also been collapsed back into `user.h` after it stopped providing useful separation.
 - The active framework keeps only meaningful orchestration layers; business logic still lives in the existing `User/` modules until each module is refactored internally.
 - Keil-generated files already tracked by Git may still appear modified after builds. `.gitignore` only prevents new untracked generated files.
