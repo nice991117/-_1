@@ -122,6 +122,7 @@
 - Split `User/out.c` running-load handling into explicit protection and control phases so smoke timeout review is isolated from PWM duty regulation.
 - Moved the 100ms smoke-time producer behind `Out_Update100msTick()` so future migration of smoke timing only changes the caller, not output-module ownership.
 - Removed the now-unused `AppForeground_Run()` wrapper after `App_Run()` switched to explicit foreground output/display phases.
+- Split `Src/app_tasks.c` 100ms task handling into timing maintenance and 100ms service dispatch so foreground-owned countdown state is explicit.
 - Added `Src/boot_data.c` and `Inc/boot_data.h` to isolate retained startup data handling.
 - Added `Inc/base_types.h` as the shared base type definition layer.
 - Added `Inc/app_internal.h` so new framework modules no longer depend directly on `user.h`.

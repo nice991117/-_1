@@ -25,17 +25,27 @@ static void AppTasks_Handle10ms(void)
   }
 }
 
+static void AppTasks_Update100msTiming(void)
+{
+  if(SysInfo.Sleep_Time)
+  {
+    SysInfo.Sleep_Time--;
+  }
+}
+
+static void AppTasks_Run100msServices(void)
+{
+  Get_Bat_Leve();
+  Sleep();
+}
+
 static void AppTasks_Handle100ms(void)
 {
   if(SysInfo._100ms_Flag)
   {
     SysInfo._100ms_Flag = 0;
-    if(SysInfo.Sleep_Time)
-    {
-      SysInfo.Sleep_Time--;
-    }
-    Get_Bat_Leve();
-    Sleep();
+    AppTasks_Update100msTiming();
+    AppTasks_Run100msServices();
   }
 }
 
