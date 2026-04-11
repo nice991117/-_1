@@ -7,6 +7,18 @@ volatile Ledinfotypedef     Ledinfo;
 
 #define   PREATH_PAOMA_MAX      11
 
+void Disp_SetWarningEvent(uint8_t task)
+{
+	Dispinfo.Disp_Task = task;
+	Dispinfo.Disp_Warning_En = 1;
+	OutOffDeal();
+}
+
+void Disp_SetEvent(uint8_t task)
+{
+	Dispinfo.Disp_Task = task;
+	Dispinfo.Disp_Warning_En = 1;
+}
 
 
 const u32   Smoke_Paoma_List[] = 

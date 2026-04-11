@@ -127,6 +127,7 @@
 - Split `Src/app_tasks.c` into explicit timing-sync, 1ms service, 10ms display/input service, and 100ms timing/service helpers so task-layer responsibilities match the phased main loop.
 - Tightened `Src/app_tasks.c` timing-sync critical section to save and restore PRIMASK instead of always re-enabling interrupts after draining pending sync ticks.
 - Split `Src/app_tasks.c` 100ms services into battery and sleep helpers so task dispatch now reads by service role instead of mixed call sites.
+- Replaced duplicated header-inline display event helpers with single `User/Disp.c` implementations, reducing repeated code generation across startup, output, display, and port-scan objects.
 - Added `Src/boot_data.c` and `Inc/boot_data.h` to isolate retained startup data handling.
 - Added `Inc/base_types.h` as the shared base type definition layer.
 - Added `Inc/app_internal.h` so new framework modules no longer depend directly on `user.h`.

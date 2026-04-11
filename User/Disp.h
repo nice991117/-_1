@@ -371,18 +371,8 @@ extern const u32   Oil_Paoma_1_List[];
 extern const u32   Battery_Level[];
 void OutOffDeal(void);
 
-__STATIC_INLINE void Disp_SetWarningEvent(uint8_t task)
-{
-	Dispinfo.Disp_Task = task;
-	Dispinfo.Disp_Warning_En = 1;
-	OutOffDeal();
-}
-
-__STATIC_INLINE void Disp_SetEvent(uint8_t task)
-{
-	Dispinfo.Disp_Task = task;
-	Dispinfo.Disp_Warning_En = 1;
-}
+void Disp_SetWarningEvent(uint8_t task);
+void Disp_SetEvent(uint8_t task);
 
 
 
@@ -435,6 +425,5 @@ __STATIC_INLINE void Disp_SetEvent(uint8_t task)
 
 
 #endif
-
 
 
