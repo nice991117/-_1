@@ -225,21 +225,61 @@ __STATIC_INLINE u8 Out_UpdateDutyControl(void)
    return 1;
 }
 
-__STATIC_INLINE void Out_HandleRunningLoad(void)
+__STATIC_INLINE u8 Out_HandleProtectionPhase(void)
 {
    if(!Out_CheckRunningHeat())
    {
-      return;
+      return 0;
    }
 
    if(!Out_CheckSmokeTime())
    {
-      return;
+      return 0;
    }
 
+   return 1;
+}
+
+__STATIC_INLINE void Out_HandleControlPhase(void)
+{
    if(!Out_UpdateDutyControl())
    {
       return;
+   }
+}
+
+__STATIC_INLINE u8 Out_HandleStartPhase(void)
+{
+   if(!OUTSTART)
+   {
+      return 1;
+   }
+
+   return Out_HandleStartRequest();
+}
+
+__STATIC_INLINE void Out_HandleIdlePhase(void)
+{
+   if(OutInfo.Out_Mos_Interrup_Ctr_Flag)
+   {
+      OutOffDeal();
+   }
+}
+
+__STATIC_INLINE void Out_HandleRunPhase(void)
+{
+   if(OUTLOAD)
+   {
+      if(!Out_HandleProtectionPhase())
+      {
+         return;
+      }
+
+      Out_HandleControlPhase();
+   }
+   else
+   {
+      Out_HandleIdlePhase();
    }
 }
 
@@ -262,23 +302,10 @@ void Get_Out_Volt(void)
 
 void Out_Deal(void)
 {
-   if(OUTSTART)
+   if(!Out_HandleStartPhase())
    {
-      if(!Out_HandleStartRequest())
-      {
-         return;
-      }
+      return;
    }
 
-   if(OUTLOAD)
-   {
-      Out_HandleRunningLoad();
-   }
-   else
-   {
-      if(OutInfo.Out_Mos_Interrup_Ctr_Flag)
-      {
-         OutOffDeal();
-      }
-   }
+   Out_HandleRunPhase();
 }

@@ -118,6 +118,8 @@
 - Moved the 100ms sleep countdown update from `Src/ms32c001_it.c` into `Src/app_tasks.c` so `Sleep_Time` is maintained in foreground task dispatch instead of the timer ISR.
 - Replaced the duplicated wake-source init wrappers in `User/Sleep.c` with a shared wake-source configuration table and loop.
 - Split `App_Run()` and `AppForeground_Run()` into explicit foreground output, foreground display, task, and state phases so the main loop ordering is visible before moving more timing state out of the ISR.
+- Split `User/out.c` foreground output flow into explicit start, run, and idle phases so smoke-time and load-stop timing can be reviewed without changing current behavior.
+- Split `User/out.c` running-load handling into explicit protection and control phases so smoke timeout review is isolated from PWM duty regulation.
 - Added `Src/boot_data.c` and `Inc/boot_data.h` to isolate retained startup data handling.
 - Added `Inc/base_types.h` as the shared base type definition layer.
 - Added `Inc/app_internal.h` so new framework modules no longer depend directly on `user.h`.

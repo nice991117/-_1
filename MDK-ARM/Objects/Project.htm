@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\Objects\Project.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\Project.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Fri Apr 10 18:08:44 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Sat Apr 11 11:55:32 2026
 <BR><P>
 <H3>Maximum Stack Usage =        188 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -200,7 +200,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[2d]"></a>AppForeground_HandleOutput</STRONG> (Thumb, 8 bytes, Stack size 8 bytes, app_foreground.o(i.AppForeground_HandleOutput))
-<BR><BR>[Stack]<UL><LI>Max Depth = 72<LI>Call Chain = AppForeground_HandleOutput &rArr; Out_Deal &rArr; Out_HandleRunningLoad &rArr; Out_UpdateDutyControl &rArr; BatVoltage &rArr; GetADCValue &rArr; adc_channel_config &rArr; __ARM_common_switch8
+<BR><BR>[Stack]<UL><LI>Max Depth = 68<LI>Call Chain = AppForeground_HandleOutput &rArr; Out_Deal &rArr; Out_HandleStartRequest &rArr; Out_StartLoad &rArr; Get_Bat_Leve_Map &rArr; __aeabi_idivmod &rArr; __aeabi_uidivmod
 </UL>
 <BR>[Calls]<UL><LI><a href="#[2e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Out_Deal
 </UL>
@@ -385,7 +385,7 @@ Global Symbols
 </UL>
 <BR>[Called By]<UL><LI><a href="#[63]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Get_Usb_Ad
 <LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Out_UpdateDutyControl
-<LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Out_HandleRunningLoad
+<LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Out_HandleProtectionPhase
 <LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Out_CheckInitialHeat
 <LI><a href="#[4c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BatVoltage
 </UL>
@@ -586,12 +586,13 @@ Global Symbols
 <LI><a href="#[51]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Disp_SetWarningEvent
 </UL>
 
-<P><STRONG><a name="[2e]"></a>Out_Deal</STRONG> (Thumb, 58 bytes, Stack size 8 bytes, out.o(i.Out_Deal))
-<BR><BR>[Stack]<UL><LI>Max Depth = 64<LI>Call Chain = Out_Deal &rArr; Out_HandleRunningLoad &rArr; Out_UpdateDutyControl &rArr; BatVoltage &rArr; GetADCValue &rArr; adc_channel_config &rArr; __ARM_common_switch8
+<P><STRONG><a name="[2e]"></a>Out_Deal</STRONG> (Thumb, 94 bytes, Stack size 8 bytes, out.o(i.Out_Deal))
+<BR><BR>[Stack]<UL><LI>Max Depth = 60<LI>Call Chain = Out_Deal &rArr; Out_HandleStartRequest &rArr; Out_StartLoad &rArr; Get_Bat_Leve_Map &rArr; __aeabi_idivmod &rArr; __aeabi_uidivmod
 </UL>
 <BR>[Calls]<UL><LI><a href="#[56]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OutOffDeal
+<LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Out_UpdateDutyControl
 <LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Out_HandleStartRequest
-<LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Out_HandleRunningLoad
+<LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Out_HandleProtectionPhase
 </UL>
 <BR>[Called By]<UL><LI><a href="#[2d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AppForeground_HandleOutput
 </UL>
@@ -861,7 +862,7 @@ Local Symbols
 </UL>
 
 <P><STRONG><a name="[49]"></a>App_RunForegroundPhase</STRONG> (Thumb, 12 bytes, Stack size 8 bytes, app.o(i.App_RunForegroundPhase))
-<BR><BR>[Stack]<UL><LI>Max Depth = 80<LI>Call Chain = App_RunForegroundPhase &rArr; AppForeground_HandleOutput &rArr; Out_Deal &rArr; Out_HandleRunningLoad &rArr; Out_UpdateDutyControl &rArr; BatVoltage &rArr; GetADCValue &rArr; adc_channel_config &rArr; __ARM_common_switch8
+<BR><BR>[Stack]<UL><LI>Max Depth = 76<LI>Call Chain = App_RunForegroundPhase &rArr; AppForeground_HandleOutput &rArr; Out_Deal &rArr; Out_HandleStartRequest &rArr; Out_StartLoad &rArr; Get_Bat_Leve_Map &rArr; __aeabi_idivmod &rArr; __aeabi_uidivmod
 </UL>
 <BR>[Calls]<UL><LI><a href="#[2d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AppForeground_HandleOutput
 <LI><a href="#[2b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AppForeground_HandleDisplay
@@ -1032,7 +1033,7 @@ Local Symbols
 </UL>
 <BR>[Called By]<UL><LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Out_UpdateDutyControl
 <LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Out_HandleStartRequest
-<LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Out_HandleRunningLoad
+<LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Out_HandleProtectionPhase
 <LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Out_CheckInitialHeat
 </UL>
 
@@ -1046,11 +1047,10 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Out_HandleStartRequest
 </UL>
 
-<P><STRONG><a name="[83]"></a>Out_HandleRunningLoad</STRONG> (Thumb, 102 bytes, Stack size 8 bytes, out.o(i.Out_HandleRunningLoad))
-<BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = Out_HandleRunningLoad &rArr; Out_UpdateDutyControl &rArr; BatVoltage &rArr; GetADCValue &rArr; adc_channel_config &rArr; __ARM_common_switch8
+<P><STRONG><a name="[83]"></a>Out_HandleProtectionPhase</STRONG> (Thumb, 92 bytes, Stack size 8 bytes, out.o(i.Out_HandleProtectionPhase))
+<BR><BR>[Stack]<UL><LI>Max Depth = 44<LI>Call Chain = Out_HandleProtectionPhase &rArr; Disp_SetWarningEvent &rArr; OutOffDeal &rArr; OUT_IO_ATUO_DIGA &rArr; LL_GPIO_SetPinMode
 </UL>
-<BR>[Calls]<UL><LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Out_UpdateDutyControl
-<LI><a href="#[57]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Disp_SetWarningEvent
+<BR>[Calls]<UL><LI><a href="#[57]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Disp_SetWarningEvent
 <LI><a href="#[4d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GetADCValue
 </UL>
 <BR>[Called By]<UL><LI><a href="#[2e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Out_Deal
@@ -1097,7 +1097,7 @@ Local Symbols
 <LI><a href="#[15]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_idivmod
 <LI><a href="#[16]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidivmod
 </UL>
-<BR>[Called By]<UL><LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Out_HandleRunningLoad
+<BR>[Called By]<UL><LI><a href="#[2e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Out_Deal
 </UL>
 
 <P><STRONG><a name="[58]"></a>Disp_SetWarningEvent</STRONG> (Thumb, 20 bytes, Stack size 8 bytes, portscan.o(i.Disp_SetWarningEvent))
