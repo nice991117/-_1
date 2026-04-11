@@ -1,0 +1,13 @@
+.\objects\app_foreground.o: ..\Src\app_foreground.c
+.\objects\app_foreground.o: ..\Inc\base_types.h
+.\objects\app_foreground.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\app_foreground.o: ..\User\Disp.h
+.\objects\app_foreground.o: ..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_gpio.h
+.\objects\app_foreground.o: ..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
+.\objects\app_foreground.o: ..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c001x4.h
+.\objects\app_foreground.o: ..\Drivers\CMSIS\Include\core_cm0plus.h
+.\objects\app_foreground.o: ..\Drivers\CMSIS\Include\core_cmInstr.h
+.\objects\app_foreground.o: ..\Drivers\CMSIS\Include\cmsis_armcc.h
+.\objects\app_foreground.o: ..\Drivers\CMSIS\Include\core_cmFunc.h
+.\objects\app_foreground.o: ..\Drivers\CMSIS\Device\MS32C0xx\Include\system_ms32c0xx.h
+.\objects\app_foreground.o: ..\User\out.h

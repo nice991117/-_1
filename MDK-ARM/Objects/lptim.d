@@ -2,7 +2,6 @@
 .\objects\lptim.o: ..\Inc\user.h
 .\objects\lptim.o: ..\Inc\base_types.h
 .\objects\lptim.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
-.\objects\lptim.o: ..\Inc\app_internal.h
 .\objects\lptim.o: ..\Inc\main.h
 .\objects\lptim.o: ..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_rcc.h
 .\objects\lptim.o: ..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h

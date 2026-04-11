@@ -2,7 +2,6 @@
 .\objects\adc.o: ..\Inc\user.h
 .\objects\adc.o: ..\Inc\base_types.h
 .\objects\adc.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
-.\objects\adc.o: ..\Inc\app_internal.h
 .\objects\adc.o: ..\Inc\main.h
 .\objects\adc.o: ..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_rcc.h
 .\objects\adc.o: ..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
