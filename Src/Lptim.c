@@ -5,20 +5,10 @@
 #define LPTIM_RESTART_DELAY_US          160U
 #define LPTIM_CLEAR_ARRMCF              (1U << 1)
 
-/**
-  * @brief  Error handling function
-  * @param  None
-  * @retval None
-  */
-void APP_ErrorHandler(void)
+static void Lptim_InitPeripheral(uint32_t prescaler)
 {
-  while (1)
-  {
-  }
-}
+  LL_LPTIM_InitTypeDef LPTIM_InitStruct = {0};
 
-static void Lptim_EnableClockSource(void)
-{
   LL_RCC_LSI_Enable();
   while(LL_RCC_LSI_IsReady() != 1)
   {
@@ -26,19 +16,14 @@ static void Lptim_EnableClockSource(void)
 
   LL_RCC_SetLPTIMClockSource(LL_RCC_LPTIM1_CLKSOURCE_LSI);
   LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_LPTIM1);
-}
-
-static void Lptim_InitPeripheral(uint32_t prescaler)
-{
-  LL_LPTIM_InitTypeDef LPTIM_InitStruct = {0};
-
-  Lptim_EnableClockSource();
 
   LPTIM_InitStruct.Prescaler = prescaler;
   LPTIM_InitStruct.UpdateMode = LL_LPTIM_UPDATE_MODE_IMMEDIATE;
   if(LL_LPTIM_Init(LPTIM, &LPTIM_InitStruct) != SUCCESS)
   {
-    APP_ErrorHandler();
+    while(1)
+    {
+    }
   }
 }
 

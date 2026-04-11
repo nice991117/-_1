@@ -59,7 +59,6 @@ extern "C" {
 /* Private defines -----------------------------------------------------------*/
 /* Exported variables prototypes ---------------------------------------------*/
 /* Exported functions prototypes ---------------------------------------------*/
-void APP_ErrorHandler(void);
 void  Set_Data_1(void);
 void  Set_Data_2(void);
 

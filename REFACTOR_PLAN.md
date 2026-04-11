@@ -139,6 +139,7 @@
 - Folded the `AppState_IsFaultDisplayActive()` helper into `Src/app_state.c` so state evaluation stays in one place without an extra local dispatch step.
 - Collapsed `app_hw` and `app_startup` into `Src/app.c`, removing two single-entry startup modules while preserving the existing init and power-restore order.
 - Folded `Deal_Data()` into the startup restore path in `Src/app.c` so retained-boot data is consumed directly at init time while `boot_data.c` keeps only retained storage and the remaining shared helpers.
+- Folded the single-use LPTIM clock-source helper and fail-stop handler into `Src/Lptim.c` peripheral init so low-power timer setup keeps the same behavior with less wrapper code.
 - Added `Src/boot_data.c` and `Inc/boot_data.h` to isolate retained startup data handling.
 - Added `Inc/base_types.h` as the shared base type definition layer.
 - Added `Inc/app_internal.h` so new framework modules no longer depend directly on `user.h`.
