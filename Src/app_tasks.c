@@ -10,39 +10,6 @@
 
 static volatile u8 g_app_pending_100ms_sync_ticks;
 
-static void AppTasks_Handle1ms(void)
-{
-  if(SysInfo._1ms_Flag)
-  {
-    SysInfo._1ms_Flag = 0;
-    LL_IWDG_ReloadCounter(IWDG);
-  }
-}
-
-static void AppTasks_Handle10ms(void)
-{
-  if(SysInfo._10ms_Flag)
-  {
-    SysInfo._10ms_Flag = 0;
-    DISP_Deal();
-    Port_Scan();
-  }
-}
-
-static void AppTasks_Handle100ms(void)
-{
-  if(SysInfo._100ms_Flag)
-  {
-    SysInfo._100ms_Flag = 0;
-    if(SysInfo.Sleep_Time)
-    {
-      SysInfo.Sleep_Time--;
-    }
-    Get_Bat_Leve();
-    Sleep();
-  }
-}
-
 void AppTasks_Init(void)
 {
   g_app_pending_100ms_sync_ticks = 0;
@@ -79,7 +46,27 @@ void AppTasks_RunTimingSync(void)
 
 void AppTasks_Run(void)
 {
-  AppTasks_Handle1ms();
-  AppTasks_Handle10ms();
-  AppTasks_Handle100ms();
+  if(SysInfo._1ms_Flag)
+  {
+    SysInfo._1ms_Flag = 0;
+    LL_IWDG_ReloadCounter(IWDG);
+  }
+
+  if(SysInfo._10ms_Flag)
+  {
+    SysInfo._10ms_Flag = 0;
+    DISP_Deal();
+    Port_Scan();
+  }
+
+  if(SysInfo._100ms_Flag)
+  {
+    SysInfo._100ms_Flag = 0;
+    if(SysInfo.Sleep_Time)
+    {
+      SysInfo.Sleep_Time--;
+    }
+    Get_Bat_Leve();
+    Sleep();
+  }
 }
