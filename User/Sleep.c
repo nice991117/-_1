@@ -182,36 +182,6 @@ __STATIC_INLINE void Sleep_UpdateUsbPresentFlag(u8 *usb_present_flag)
 }
 
 
-__STATIC_INLINE void Sleep_PrepareRuntimeTimersForStop(void)
-{
-  LL_TIM_DisableCounter(TIM1);
-  LL_TIM_DisableCounter(TIM14);
-
-  LL_TIM_ClearFlag_UPDATE(TIM1);
-  LL_TIM_DisableIT_UPDATE(TIM1);
-
-  LL_TIM_ClearFlag_UPDATE(TIM14);
-  LL_TIM_DisableIT_UPDATE(TIM14);
-
-  LL_APB1_GRP2_DisableClock(RCC_APBENR2_TIM1EN);
-  LL_APB1_GRP2_DisableClock(RCC_APBENR2_TIM14EN);
-}
-
-__STATIC_INLINE void Sleep_RestoreRuntimeTimers(void)
-{
-  LL_APB1_GRP2_EnableClock(RCC_APBENR2_TIM1EN);
-  LL_APB1_GRP2_EnableClock(RCC_APBENR2_TIM14EN);
-
-  LL_TIM_ClearFlag_UPDATE(TIM1);
-  LL_TIM_EnableIT_UPDATE(TIM1);
-
-  LL_TIM_ClearFlag_UPDATE(TIM14);
-  LL_TIM_EnableIT_UPDATE(TIM14);
-
-  LL_TIM_EnableCounter(TIM1);
-  LL_TIM_EnableCounter(TIM14);
-}
-
 __STATIC_INLINE void Sleep_CheckWakeInputsBeforeStop(void)
 {
   if(MIC_IO)
@@ -281,24 +251,19 @@ __STATIC_INLINE u8 Sleep_ShouldContinueLptimSleep(void)
   return 1;
 }
 
-__STATIC_INLINE void Sleep_ShutdownStopWakeSources(void)
-{
-  LL_IWDG_ReloadCounter(IWDG);
-  LL_LPTIM_ClearFLAG_ARRM(LPTIM);
-  LL_LPTIM_Disable(LPTIM);
-
-  LL_EXTI_DisableFallingTrig(SLEEP_WAKE_EXTI_LINES);
-  LL_EXTI_DisableRisingTrig(SLEEP_WAKE_EXTI_LINES);
-  LL_EXTI_DisableIT(SLEEP_WAKE_EXTI_LINES);
-  NVIC_DisableIRQ(EXTI0_1_IRQn);
-  NVIC_DisableIRQ(EXTI2_3_IRQn);
-  NVIC_DisableIRQ(EXTI4_15_IRQn);
-}
-
-
 static void enter_stop(void)
 {
-  Sleep_PrepareRuntimeTimersForStop();
+  LL_TIM_DisableCounter(TIM1);
+  LL_TIM_DisableCounter(TIM14);
+
+  LL_TIM_ClearFlag_UPDATE(TIM1);
+  LL_TIM_DisableIT_UPDATE(TIM1);
+
+  LL_TIM_ClearFlag_UPDATE(TIM14);
+  LL_TIM_DisableIT_UPDATE(TIM14);
+
+  LL_APB1_GRP2_DisableClock(RCC_APBENR2_TIM1EN);
+  LL_APB1_GRP2_DisableClock(RCC_APBENR2_TIM14EN);
 
   Sleep_Error = 0;
   LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_6, LL_GPIO_MODE_ANALOG);
@@ -331,8 +296,28 @@ static void enter_stop(void)
     } while(Sleep_ShouldContinueLptimSleep());
   }
 
-  Sleep_ShutdownStopWakeSources();
-  Sleep_RestoreRuntimeTimers();
+  LL_IWDG_ReloadCounter(IWDG);
+  LL_LPTIM_ClearFLAG_ARRM(LPTIM);
+  LL_LPTIM_Disable(LPTIM);
+
+  LL_EXTI_DisableFallingTrig(SLEEP_WAKE_EXTI_LINES);
+  LL_EXTI_DisableRisingTrig(SLEEP_WAKE_EXTI_LINES);
+  LL_EXTI_DisableIT(SLEEP_WAKE_EXTI_LINES);
+  NVIC_DisableIRQ(EXTI0_1_IRQn);
+  NVIC_DisableIRQ(EXTI2_3_IRQn);
+  NVIC_DisableIRQ(EXTI4_15_IRQn);
+
+  LL_APB1_GRP2_EnableClock(RCC_APBENR2_TIM1EN);
+  LL_APB1_GRP2_EnableClock(RCC_APBENR2_TIM14EN);
+
+  LL_TIM_ClearFlag_UPDATE(TIM1);
+  LL_TIM_EnableIT_UPDATE(TIM1);
+
+  LL_TIM_ClearFlag_UPDATE(TIM14);
+  LL_TIM_EnableIT_UPDATE(TIM14);
+
+  LL_TIM_EnableCounter(TIM1);
+  LL_TIM_EnableCounter(TIM14);
 }
 
 
