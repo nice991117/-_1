@@ -1,5 +1,3 @@
-#include "base_types.h"
-#include "main.h"
 #include "boot_data.h"
 #include "baterry.h"
 #include "out.h"
