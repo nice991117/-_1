@@ -1,4 +1,4 @@
-# Active Modules
+﻿# Active Modules
 
 ## Build Baseline
 - Build entry: `MDK-ARM/Project.uvprojx`
@@ -57,3 +57,4 @@
 - `80e3427`: consolidated battery level sync and charge-up actions.
 - `2e467af`: centralized system tick divider constants.
 - `2042bc2`: inlined display warning pre-processing helpers.
+
