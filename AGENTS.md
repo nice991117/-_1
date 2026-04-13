@@ -1,7 +1,7 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-This repository is a Keil MDK firmware project for the `MS32C001x4` target. Application code lives in `Src/` and `User/`, with shared headers in `Inc/`. Vendor and platform code is under `Drivers/` and should only be changed when updating the BSP or HAL. Keil project files are in `MDK-ARM/`; `MDK-ARM/Objects/` and `MDK-ARM/Listings/` are generated outputs such as `Project.axf`, `Project.hex`, and `Project.map`.
+This repository is a Keil MDK firmware project for the `MS32C001x4` target. Application code lives in `Src/` and `User/`, with shared headers in `Inc/`. Vendor and platform code is under `Drivers/` and should only be changed when updating the BSP or HAL. Archived or unused modules are kept in `legacy/unused-source/` rather than mixed back into active code. Keil project files are in `MDK-ARM/`; `MDK-ARM/Objects/` and `MDK-ARM/Listings/` are generated outputs such as `Project.axf`, `Project.hex`, and `Project.map`.
 
 ## Build, Test, and Development Commands
 Use Keil uVision/UV4 with the checked-in project file:
@@ -27,4 +27,4 @@ There is no automated unit-test suite in this repository. Every change should co
 Git history is sparse and uses short summary subjects. Keep commit titles short, specific, and focused on one change. Pull requests should describe the affected modules, the target hardware used for validation, and the manual test evidence. Include screenshots, scope captures, or logs when the change affects timing, display output, or board-level behavior.
 
 ## Generated Files
-Do not hand-edit `MDK-ARM/Objects/`, `MDK-ARM/Listings/`, or other generated IDE state unless the change intentionally updates build artifacts.
+Do not hand-edit `MDK-ARM/Objects/`, `MDK-ARM/Listings/`, or other generated IDE state unless the change intentionally updates build artifacts. Treat `Project.uvoptx` and `Project.uvguix.*` as local IDE state and avoid committing incidental changes from them.
