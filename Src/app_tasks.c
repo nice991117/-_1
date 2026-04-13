@@ -10,20 +10,6 @@
 
 static volatile u8 g_app_pending_100ms_sync_ticks;
 
-static u8 AppTasks_TakePending100msSyncTicks(void)
-{
-  u8 pending_ticks;
-  uint32_t primask_state;
-
-  primask_state = __get_PRIMASK();
-  __disable_irq();
-  pending_ticks = g_app_pending_100ms_sync_ticks;
-  g_app_pending_100ms_sync_ticks = 0;
-  __set_PRIMASK(primask_state);
-
-  return pending_ticks;
-}
-
 static void AppTasks_Handle1ms(void)
 {
   if(SysInfo._1ms_Flag)
@@ -43,20 +29,15 @@ static void AppTasks_Handle10ms(void)
   }
 }
 
-static void AppTasks_Update100msTiming(void)
-{
-  if(SysInfo.Sleep_Time)
-  {
-    SysInfo.Sleep_Time--;
-  }
-}
-
 static void AppTasks_Handle100ms(void)
 {
   if(SysInfo._100ms_Flag)
   {
     SysInfo._100ms_Flag = 0;
-    AppTasks_Update100msTiming();
+    if(SysInfo.Sleep_Time)
+    {
+      SysInfo.Sleep_Time--;
+    }
     Get_Bat_Leve();
     Sleep();
   }
@@ -81,8 +62,14 @@ void AppTasks_Queue100msSyncTick(void)
 void AppTasks_RunTimingSync(void)
 {
   u8 pending_ticks;
+  uint32_t primask_state;
 
-  pending_ticks = AppTasks_TakePending100msSyncTicks();
+  primask_state = __get_PRIMASK();
+  __disable_irq();
+  pending_ticks = g_app_pending_100ms_sync_ticks;
+  g_app_pending_100ms_sync_ticks = 0;
+  __set_PRIMASK(primask_state);
+
   while(pending_ticks)
   {
     Out_Update100msTick();
