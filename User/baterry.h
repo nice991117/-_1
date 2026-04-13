@@ -30,10 +30,6 @@ typedef  struct
 	 //u32   Bat_Out_Smok_Max_Last_Time;
 	 u8    Bat_Down_En;
 	
-	 u8    Percent_Level;
-	 u8    Percent_Level_Buff;
-	
-	
 	 u8    Ovp_En;
 	 u8    OvpOn_Cnt;
 	 u8    OvpOff_Cnt;
@@ -52,9 +48,6 @@ typedef  struct
 	 
 	 
 	 u8    Bat_Chrg_Up_OnlyFlg;
-	 u8    Usb_Half_Acre_Flag;
-
-	 u8    No_Bat_Chrg_Flag;
 
 }BatInfoTypedef;
 
