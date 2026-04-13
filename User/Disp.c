@@ -14,7 +14,7 @@ volatile Dispinfotypedef    Dispinfo;
 
 __STATIC_INLINE void Disp_RefreshActivityTimer(void)
 {
-  SysInfo.Sleep_Time = 30;
+  Sys_RefreshActivityTimer();
 }
 
 __STATIC_INLINE uint32_t Disp_GetUiMap(void)
@@ -593,7 +593,6 @@ void   Disp_Driver(void)
    }
  } 
 }
-
 
 
 

@@ -1,5 +1,6 @@
 #include "sys.h"
 
+#include "app_config.h"
 #include "main.h"
 #include "gpio.h"
 #include "adc.h"
@@ -40,6 +41,10 @@ void APP_SystemClockConfig(void)
 
 volatile SysInfoTypedef  SysInfo;
 
+void Sys_RefreshActivityTimer(void)
+{
+  SysInfo.Sleep_Time = APP_CFG_SYS_ACTIVITY_HOLD_TICKS;
+}
 
 
 
@@ -51,6 +56,5 @@ void   Sys_Init(void)
 		 adc_init();
 	   timer14_init();
 }
-
 
 

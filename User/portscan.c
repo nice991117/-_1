@@ -87,7 +87,7 @@ __STATIC_INLINE void Key_ChangeOutputModeIfNeeded(void)
 
 __STATIC_INLINE void PortScan_RefreshActivityTimer(void)
 {
-  SysInfo.Sleep_Time = 30;
+  Sys_RefreshActivityTimer();
 }
 
 __STATIC_INLINE void Usb_ResetChargeState(void)

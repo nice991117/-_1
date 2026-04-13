@@ -351,14 +351,13 @@ static void enter_stop(void)
 void   Sleep(void)
 {
 	 
-   if(BatInfo.Bat_Leve_Delay_Cnt || USBIN){SysInfo.Sleep_Time = 30;}
+   if(BatInfo.Bat_Leve_Delay_Cnt || USBIN){Sys_RefreshActivityTimer();}
 	 else if(!SysInfo.Sleep_Time)
 	 {
 			OutOffDeal();
 		  Dispinfo.Disp_Task = Idle;
 	    enter_stop();
 	    Sys_Init();
-	    SysInfo.Sleep_Time = 30;
+	    Sys_RefreshActivityTimer();
 	 }
 }
-

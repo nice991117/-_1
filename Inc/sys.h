@@ -29,6 +29,7 @@ extern volatile SysInfoTypedef  SysInfo;
 
 
 void APP_SystemClockConfig(void);
+void Sys_RefreshActivityTimer(void);
 
 void   Sys_Init(void);
 

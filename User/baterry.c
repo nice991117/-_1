@@ -47,7 +47,7 @@ BatInfoTypedef   BatInfo;
 
 __STATIC_INLINE void Bat_RefreshActivityTimer(void)
 {
-  SysInfo.Sleep_Time = 30;
+  Sys_RefreshActivityTimer();
 }
 
 __STATIC_INLINE u8 Bat_IsUsbChargeRising(void)
@@ -300,7 +300,6 @@ void   Get_Bat_Leve(void)
 			}
 	}
 }
-
 
 
 
