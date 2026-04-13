@@ -45,10 +45,6 @@ extern volatile ScanInfoTypedef ScanInfo;
 #define CLR_POWEROFF       (ScanInfo.PorsScan_Task &= 0XBF)
 #define POWER_STATE        (ScanInfo.PorsScan_Task & 0X40)
 
-#define SET_HIGHTHEATFLAG  (ScanInfo.PorsScan_Task |= 0X80)
-#define CLR_HIGHTHEATFLAG  (ScanInfo.PorsScan_Task &= 0X7F)
-#define HIGHTHEATFLAG      (ScanInfo.PorsScan_Task & 0X80)
-
 void Port_Scan(void);
 void Power_Rest_Scan(void);
 void Get_Usb_Ad(void);

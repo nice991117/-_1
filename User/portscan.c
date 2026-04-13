@@ -301,7 +301,6 @@ void  Heat_Scan(void)
           ScanInfo.Heat_En = 0;
           CLR_HEATIN;
 					//Heat_Short_flag = 0;
-					CLR_HIGHTHEATFLAG;
 					//Disp_HEAT_OUT_Even;
 				}
       }
