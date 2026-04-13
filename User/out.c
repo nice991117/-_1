@@ -101,7 +101,6 @@ __STATIC_INLINE void Out_StartLoad(void)
    Dispinfo.sys_Display_Oil_Cnt = 1;
    Dispinfo.Disp_Out_Data = 0;
    OutInfo.Bat_Low_Cnt = 0;
-   OutInfo.No_Heat_Cnt = 0;
    Get_Bat_Leve_Map();
    OutInfo.R_Mos1_Time = 0;
    SET_OUTLOAD;

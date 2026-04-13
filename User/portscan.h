@@ -41,10 +41,6 @@ extern volatile ScanInfoTypedef ScanInfo;
 #define CLR_HEATIN         (ScanInfo.PorsScan_Task &= 0XF7)
 #define HEATIN             (ScanInfo.PorsScan_Task & 0X08)
 
-#define SET_PREHEAT        (ScanInfo.PorsScan_Task |= 0X10)
-#define CLR_PREHEAT        (ScanInfo.PorsScan_Task &= 0XEF)
-#define PREHEAT            (ScanInfo.PorsScan_Task & 0X10)
-
 #define SET_POWERON        (ScanInfo.PorsScan_Task |= 0X40)
 #define CLR_POWEROFF       (ScanInfo.PorsScan_Task &= 0XBF)
 #define POWER_STATE        (ScanInfo.PorsScan_Task & 0X40)

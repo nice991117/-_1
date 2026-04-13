@@ -20,7 +20,6 @@ typedef struct
   uint16_t Out_Pwm_Duty_Temp;
   uint8_t Out1_Pwm_Duty;
   uint8_t Out_Pwm_Cycle;
-  uint8_t No_Heat_Cnt;
   uint8_t Out_Duty_Main_Deal_Flag;
   uint8_t Bat_Low_Cnt;
   uint16_t Out_Adc_Volt;
