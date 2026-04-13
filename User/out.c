@@ -33,10 +33,14 @@ __STATIC_INLINE void Out_PrepareStartState(void)
    Dispinfo.Disp_Task = Idle;
    CLR_OUTLOAD;
    Clr_Data();
-
-   Dispinfo.Disp_Task = 0;
    Dispinfo.No_Disp_State = 1;
    SEG_ALL_IN;
+}
+
+__STATIC_INLINE void Out_HandleBatteryLow(void)
+{
+   BatInfo.Bat_Leve = BatInfo.Bat_Leve_Last = 0;
+   Disp_Bat_Low;
 }
 
 __STATIC_INLINE u8 Out_CheckStartBattery(void)
@@ -44,8 +48,7 @@ __STATIC_INLINE u8 Out_CheckStartBattery(void)
    BatVoltage();
    if(BatInfo.Bat_Volt <= APP_CFG_OUT_START_BAT_LOW_MV || !BatInfo.Bat_Leve)
    {
-      BatInfo.Bat_Leve = BatInfo.Bat_Leve_Last = 0;
-      Disp_Bat_Low;
+      Out_HandleBatteryLow();
       return 0;
    }
 
@@ -190,8 +193,7 @@ __STATIC_INLINE u8 Out_UpdateDutyControl(void)
    if(OutInfo.Bat_Low_Cnt >= APP_CFG_OUT_RUN_BAT_LOW_TICKS)
    {
       OutInfo.Bat_Low_Cnt = 0;
-      BatInfo.Bat_Leve = BatInfo.Bat_Leve_Last = 0;
-      Disp_Bat_Low;
+      Out_HandleBatteryLow();
       return 0;
    }
 
