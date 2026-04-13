@@ -1,6 +1,5 @@
 #include "app_tasks.h"
 
-#include "base_types.h"
 #include "main.h"
 #include "baterry.h"
 #include "Disp.h"
