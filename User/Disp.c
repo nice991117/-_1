@@ -120,7 +120,7 @@ void Breath_En(void)
   Dispinfo.Breath_LM = 0;
   Dispinfo.Breath_Duty = 0;
   Dispinfo.Breath_Cycle = 0;
-  Dispinfo.Breath_Count = 50;
+  Dispinfo.Breath_Count = APP_CFG_DISP_BREATH_TICKS;
 	Dispinfo.Breath_Const = 0;
   Dispinfo.Breath_En = 1;
   Dispinfo.Disp_Data_1 = 0;
@@ -164,15 +164,15 @@ static void Get_OutGear_Data(void)
 
 static void  Get_OilDisp_Data(void)
 {
-	if(BatInfo.Oil_Time > 120000)
+	if(BatInfo.Oil_Time > APP_CFG_DISP_OIL_EMPTY_THRESHOLD)
 	{
 		Dispinfo.Disp_Oil_Data = 0;
 	}
-	else if(BatInfo.Oil_Time > 80000)
+	else if(BatInfo.Oil_Time > APP_CFG_DISP_OIL_HIGH_THRESHOLD)
 	{
 		Dispinfo.Disp_Oil_Data = c_bit_23;
 	}
-	else if(BatInfo.Oil_Time > 40000)
+	else if(BatInfo.Oil_Time > APP_CFG_DISP_OIL_MID_THRESHOLD)
 	{
 	  Dispinfo.Disp_Oil_Data = c_bit_22|c_bit_23;
 	}
@@ -208,7 +208,7 @@ void   Breath_Deal(void)
 									Dispinfo.Breath_LM = 0;
 									Dispinfo.Breath_Duty = 0;
 									Dispinfo.Breath_Num++;
-									if(Dispinfo.Breath_Num > 5)
+									if(Dispinfo.Breath_Num > APP_CFG_DISP_BREATH_SEG_MAX)
 									{
 										Dispinfo.Breath_Num = 1;
 										Dispinfo.Breath_LM = 1;
@@ -245,7 +245,7 @@ void   Breath_Deal(void)
 									Dispinfo.Breath_LM = 1;
 									Dispinfo.Breath_Duty = Dispinfo.Breath_Count;
 									Dispinfo.Breath_Num++;
-									if(Dispinfo.Breath_Num > 5)
+									if(Dispinfo.Breath_Num > APP_CFG_DISP_BREATH_SEG_MAX)
 									{
 										Dispinfo.Breath_Num = 1;
 										Dispinfo.Breath_LM = 0;
@@ -295,40 +295,40 @@ void   Disp_Waring_Deal(void)
 			{
 				case PowerOnFast:
 					   Dispinfo.Disp_Error_En = 1;
-             Set_Disp_Num(1,0,100,0,0);
+             Set_Disp_Num(1,0,APP_CFG_DISP_POWER_FAST_HIGH_TICKS,0,0);
 				break;
 				
 				case PowerOnReset:
 					   Dispinfo.Disp_Error_En = 1;
-             Set_Disp_Num(1,0,400,DISP_ALL,DISP_ALL);//					BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data
+             Set_Disp_Num(1,0,APP_CFG_DISP_POWER_RESET_HIGH_TICKS,DISP_ALL,DISP_ALL);//					BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data
 				break;
 				
 				case  LowVol:
 					    Dispinfo.Disp_Error_En = 1;
-				      Set_Disp_Num(10,25,50,Disp_GetUiMap(),DISP_ALL);
+				      Set_Disp_Num(10,APP_CFG_DISP_WARN_SHORT_LOW_TICKS,APP_CFG_DISP_WARN_SHORT_HIGH_TICKS,Disp_GetUiMap(),DISP_ALL);
 				break;
 				
 				case  SmokStop:
 					    Dispinfo.Disp_Error_En = 0;
-				      Set_Disp_Num(1,0,500,Dispinfo.Disp_Data,Dispinfo.Disp_Data_1);
+				      Set_Disp_Num(1,0,APP_CFG_DISP_SMOKSTOP_HIGH_TICKS,Dispinfo.Disp_Data,Dispinfo.Disp_Data_1);
 				break;
 				
 				
 				case  LowRes:  //短路  口味闪烁三次
 					    Dispinfo.Disp_Error_En = 1;
-				      Set_Disp_Num(3,25,50,DISP_ALL,DISP_ALL);
+				      Set_Disp_Num(3,APP_CFG_DISP_WARN_SHORT_LOW_TICKS,APP_CFG_DISP_WARN_SHORT_HIGH_TICKS,DISP_ALL,DISP_ALL);
 
 				break;
 							
 				case  OverTime:
 					    Dispinfo.Disp_Error_En = 1;
-				      Set_Disp_Num(2,25,50,Disp_GetUiMap(),DISP_ALL);
+				      Set_Disp_Num(2,APP_CFG_DISP_WARN_SHORT_LOW_TICKS,APP_CFG_DISP_WARN_SHORT_HIGH_TICKS,Disp_GetUiMap(),DISP_ALL);
         break;				
 				
 				
 				case  Dis_Ovp:
 				      Dispinfo.Disp_Error_En = 0;
-				      Set_Disp_Num(1,0,100,0,0);
+				      Set_Disp_Num(1,0,APP_CFG_DISP_OVP_HIGH_TICKS,0,0);
 				break;
 				
 				case  UsbIn:
@@ -338,22 +338,22 @@ void   Disp_Waring_Deal(void)
 				
 				case  UsbOut:
 					    Dispinfo.Disp_Error_En = 0;
-				      Set_Disp_Num(3,25,50,Disp_GetUiMap(),DISP_ALL);
+				      Set_Disp_Num(3,APP_CFG_DISP_WARN_SHORT_LOW_TICKS,APP_CFG_DISP_WARN_SHORT_HIGH_TICKS,Disp_GetUiMap(),DISP_ALL);
 				break;
 				
 				case  HighRes:
 					    Dispinfo.Disp_Error_En = 0;
-				      Set_Disp_Num(3,25,50,DISP_ALL,DISP_ALL);
+				      Set_Disp_Num(3,APP_CFG_DISP_WARN_SHORT_LOW_TICKS,APP_CFG_DISP_WARN_SHORT_HIGH_TICKS,DISP_ALL,DISP_ALL);
 				break;
 				
 			  case RL_In:
 			        Dispinfo.Disp_Error_En = 0;
-				      Set_Disp_Num(1,0,200,Disp_GetUiMap(),0);
+				      Set_Disp_Num(1,0,APP_CFG_DISP_RL_IN_HIGH_TICKS,Disp_GetUiMap(),0);
 			  break;
 			 
 			  case RL_Out:
 			  	    Dispinfo.Disp_Error_En = 0;
-			        Set_Disp_Num(1,0,50,0,0);
+			        Set_Disp_Num(1,0,APP_CFG_DISP_RL_OUT_HIGH_TICKS,0,0);
 			  break;
 				
 				
@@ -365,7 +365,7 @@ void   Disp_Waring_Deal(void)
 
         case Dis_Start:
               Dispinfo.Disp_Error_En = 0;
-				      Set_Disp_Num(1,0,500,Disp_GetUiMap(),DISP_ALL);
+				      Set_Disp_Num(1,0,APP_CFG_DISP_SMOKSTOP_HIGH_TICKS,Disp_GetUiMap(),DISP_ALL);
         break;
 			}
 	 }
@@ -413,7 +413,7 @@ void   DISP_Deal(void)
 		 { 
 			 if(Dispinfo.Disp_Task == PowerOnReset)
 			 {
-					if(Dispinfo.Disp_Time >= 200)
+					if(Dispinfo.Disp_Time >= APP_CFG_DISP_POWER_RESET_UI_TICKS)
 					{
 						Dispinfo.Disp_Data = Disp_GetUiMap();
 					}
@@ -593,7 +593,6 @@ void   Disp_Driver(void)
    }
  } 
 }
-
 
 
 

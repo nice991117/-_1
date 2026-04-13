@@ -35,6 +35,9 @@
 #define    MOS1_PORT            GPIOA
 #define    MOS1_PIN             LL_GPIO_PIN_5
 
+#define   HEAT_PORT            GPIOA
+#define   HEAT_PIN             LL_GPIO_PIN_6
+
 //#define    MOS2_PORT            GPIOC
 //#define    MOS2_PIN             LL_GPIO_PIN_1
 
@@ -47,7 +50,7 @@
 #define    CHRG_IO               LL_GPIO_IsInputPinSet(CHRG_PORT,CHRG_PIN)  
 #define    USB_IO                LL_GPIO_IsInputPinSet(USB_PORT,USB_PIN)  
 #define    KEY_IO                LL_GPIO_IsInputPinSet(KEY_PORT,KEY_PIN)  
-#define    HEAT_1_IO             LL_GPIO_IsInputPinSet(GPIOB,LL_GPIO_PIN_0)
+#define    HEAT_1_IO             LL_GPIO_IsInputPinSet(HEAT_PORT,HEAT_PIN)
 //#define    HEAT_2_IO             LL_GPIO_IsInputPinSet(GPIOB,LL_GPIO_PIN_6)
 
 
