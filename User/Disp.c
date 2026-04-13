@@ -121,51 +121,6 @@ void Breath_Disp(void)
 
 
 
-static void Get_OutGear_Data(void)
-{
-  if(Out_Mode >=10 )
-	{
-	  Dispinfo.Disp_OutGear_Data = _t_list_digit_list_d1[(Out_Mode%10)] | c_bit_7|c_bit_8;
-	}
-	else
-	{
-	  Dispinfo.Disp_OutGear_Data = _t_list_digit_list_d1[(Out_Mode%10)];
-	}
-  Dispinfo.Disp_OutGear_Data |= DISP_W_LOG;
-	
-	if(POWER_STATE)
-	{
-		Dispinfo.Disp_OutGear_Data &= ~DISP_LIGHT_LOG;
-	}
-	else
-	{
-		Dispinfo.Disp_OutGear_Data |= DISP_LIGHT_LOG;
-	}
-}
-
-static void  Get_OilDisp_Data(void)
-{
-	if(BatInfo.Oil_Time > APP_CFG_DISP_OIL_EMPTY_THRESHOLD)
-	{
-		Dispinfo.Disp_Oil_Data = 0;
-	}
-	else if(BatInfo.Oil_Time > APP_CFG_DISP_OIL_HIGH_THRESHOLD)
-	{
-		Dispinfo.Disp_Oil_Data = c_bit_23;
-	}
-	else if(BatInfo.Oil_Time > APP_CFG_DISP_OIL_MID_THRESHOLD)
-	{
-	  Dispinfo.Disp_Oil_Data = c_bit_22|c_bit_23;
-	}
-	else
-	{
-		Dispinfo.Disp_Oil_Data = c_bit_21|c_bit_22|c_bit_23;
-	}
-}
-
-
-
-
 #if 1
 void   Breath_Deal(void)
 {
@@ -267,9 +222,41 @@ void   Disp_Waring_Deal(void)
    if(Dispinfo.Disp_Warning_En)
 	 {
 	    Dispinfo.Disp_Warning_En = 0;
-		  Get_OutGear_Data();
+      if(Out_Mode >=10 )
+	    {
+	      Dispinfo.Disp_OutGear_Data = _t_list_digit_list_d1[(Out_Mode%10)] | c_bit_7|c_bit_8;
+	    }
+	    else
+	    {
+	      Dispinfo.Disp_OutGear_Data = _t_list_digit_list_d1[(Out_Mode%10)];
+	    }
+      Dispinfo.Disp_OutGear_Data |= DISP_W_LOG;
+	
+	    if(POWER_STATE)
+	    {
+		    Dispinfo.Disp_OutGear_Data &= ~DISP_LIGHT_LOG;
+	    }
+	    else
+	    {
+		    Dispinfo.Disp_OutGear_Data |= DISP_LIGHT_LOG;
+	    }
 		  Get_Bat_Leve_Map();
-      Get_OilDisp_Data();
+      if(BatInfo.Oil_Time > APP_CFG_DISP_OIL_EMPTY_THRESHOLD)
+	    {
+		    Dispinfo.Disp_Oil_Data = 0;
+	    }
+	    else if(BatInfo.Oil_Time > APP_CFG_DISP_OIL_HIGH_THRESHOLD)
+	    {
+		    Dispinfo.Disp_Oil_Data = c_bit_23;
+	    }
+	    else if(BatInfo.Oil_Time > APP_CFG_DISP_OIL_MID_THRESHOLD)
+	    {
+	      Dispinfo.Disp_Oil_Data = c_bit_22|c_bit_23;
+	    }
+	    else
+	    {
+		    Dispinfo.Disp_Oil_Data = c_bit_21|c_bit_22|c_bit_23;
+	    }
 		  switch(Dispinfo.Disp_Task)
 			{
 				case PowerOnFast:
@@ -579,4 +566,3 @@ void   Disp_Driver(void)
    }
  } 
 }
-
