@@ -1,10 +1,8 @@
 #include "Lptime.h"
 
+#include "app_config.h"
 #include "main.h"
 #include "ms32c001_ll_exti.h"
-
-#define LPTIM_SLEEP_AUTORELOAD          512U
-#define LPTIM_RESTART_DELAY_US          160U
 
 static void Lptim_InitPeripheral(uint32_t prescaler)
 {
@@ -38,14 +36,14 @@ void APP_ConfigLptim(void)
   NVIC_EnableIRQ(LPTIM1_IRQn);
   LL_LPTIM_EnableIT_ARRM(LPTIM);
   LL_LPTIM_Disable(LPTIM);
-  for(i = 0; i < LPTIM_RESTART_DELAY_US; i++)
+  for(i = 0; i < APP_CFG_LPTIM_RESTART_DELAY_US; i++)
   {
     __nop();__nop();__nop();__nop();__nop();__nop();__nop();__nop();
     __nop();__nop();__nop();__nop();__nop();__nop();__nop();__nop();
     __nop();__nop();__nop();__nop();__nop();__nop();__nop();__nop();
   }
   LL_LPTIM_Enable(LPTIM);
-  LL_LPTIM_SetAutoReload(LPTIM, LPTIM_SLEEP_AUTORELOAD);
+  LL_LPTIM_SetAutoReload(LPTIM, APP_CFG_LPTIM_SLEEP_AUTORELOAD);
   LL_LPTIM_StartCounter(LPTIM, LL_LPTIM_OPERATING_MODE_ONESHOT);
 }
 

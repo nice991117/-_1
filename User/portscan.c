@@ -2,22 +2,13 @@
 
 #include "Disp.h"
 #include "adc.h"
+#include "app_config.h"
 #include "baterry.h"
 #include "out.h"
 #include "sys.h"
 #include "typedef.h"
 
-
 volatile ScanInfoTypedef  ScanInfo;
-
-#define PORTSCAN_USB_PRESENT_MV       500U
-#define PORTSCAN_USB_DEBOUNCE_TICKS   10U
-#define PORTSCAN_KEY_DEBOUNCE_TICKS   2U
-#define PORTSCAN_KEY_LONG_TICKS       200U
-#define PORTSCAN_KEY_CLEAR_TICKS      30U
-#define PORTSCAN_KEY_RELEASE_TICKS    1U
-#define PORTSCAN_OUT_MODE_MAX         19U
-#define PORTSCAN_OUT_MODE_RESET       7U
 
 
 
@@ -45,7 +36,7 @@ void   Power_Rest_Scan(void)
 {
 		 //u8 i;
   	 Get_Usb_Ad();
-		 if(BatInfo.Usb_Ad_Volt > PORTSCAN_USB_PRESENT_MV)
+		 if(BatInfo.Usb_Ad_Volt > APP_CFG_PORTSCAN_USB_PRESENT_MV)
 		 {
 				ScanInfo.Usb_En = 1; 
 				SET_USBIN;
@@ -82,13 +73,13 @@ __STATIC_INLINE void Key_ChangeOutputModeIfNeeded(void)
 {
   if(Dispinfo.Disp_Task == Dis_Start && Need_Change_Flag)
   {
-    if(Out_Mode < PORTSCAN_OUT_MODE_MAX)
+    if(Out_Mode < APP_CFG_PORTSCAN_OUT_MODE_MAX)
     {
       Out_Mode++;
     }
     else
     {
-      Out_Mode = PORTSCAN_OUT_MODE_RESET;
+      Out_Mode = APP_CFG_PORTSCAN_OUT_MODE_RESET;
     }
     Disp_NowStar_Data;
   }
@@ -130,11 +121,11 @@ __STATIC_INLINE void Key_HandleReleaseConfirmed(void)
   ScanInfo.Key_En = 0;
   if(Need_Change_Flag)
   {
-    ScanInfo.Key_Clear_Cnt = PORTSCAN_KEY_CLEAR_TICKS;
+    ScanInfo.Key_Clear_Cnt = APP_CFG_PORTSCAN_KEY_CLEAR_TICKS;
   }
   else
   {
-    ScanInfo.Key_Clear_Cnt = PORTSCAN_KEY_RELEASE_TICKS;
+    ScanInfo.Key_Clear_Cnt = APP_CFG_PORTSCAN_KEY_RELEASE_TICKS;
   }
   ScanInfo.Key_Long_Cnt = 0;
   ScanInfo.Key_Long_Flag = 0;
@@ -144,7 +135,7 @@ __STATIC_INLINE void Key_HandleLongPress(void)
 {
   if(!ScanInfo.Key_Long_Flag)
   {
-    if(ScanInfo.Key_Long_Cnt < PORTSCAN_KEY_LONG_TICKS)
+    if(ScanInfo.Key_Long_Cnt < APP_CFG_PORTSCAN_KEY_LONG_TICKS)
     {
       ScanInfo.Key_Long_Cnt++;
     }
@@ -170,7 +161,7 @@ __STATIC_INLINE void Key_HandlePressedState(void)
 {
   if(KEY_IO)
   {
-    if(ScanInfo.Key_Up_Cnt < PORTSCAN_KEY_DEBOUNCE_TICKS)
+    if(ScanInfo.Key_Up_Cnt < APP_CFG_PORTSCAN_KEY_DEBOUNCE_TICKS)
     {
       ScanInfo.Key_Up_Cnt++;
     }
@@ -200,14 +191,14 @@ __STATIC_INLINE void Key_HandlePressConfirmed(void)
   {
     ScanInfo.Key_Num++;
   }
-  ScanInfo.Key_Clear_Cnt = PORTSCAN_KEY_CLEAR_TICKS;
+  ScanInfo.Key_Clear_Cnt = APP_CFG_PORTSCAN_KEY_CLEAR_TICKS;
 }
 
 __STATIC_INLINE void Key_HandleIdleState(void)
 {
   if(!KEY_IO)
   {
-    if(ScanInfo.Key_Down_Cnt < PORTSCAN_KEY_DEBOUNCE_TICKS)
+    if(ScanInfo.Key_Down_Cnt < APP_CFG_PORTSCAN_KEY_DEBOUNCE_TICKS)
     {
       ScanInfo.Key_Down_Cnt++;
     }
@@ -336,9 +327,9 @@ static void  Heat_Scan(void)
 
 __STATIC_INLINE void Usb_Scan_WhenConnected(void)
 {
-  if(BatInfo.Usb_Ad_Volt < PORTSCAN_USB_PRESENT_MV)
+  if(BatInfo.Usb_Ad_Volt < APP_CFG_PORTSCAN_USB_PRESENT_MV)
   {
-    if(ScanInfo.UsbOut_Delay_Cnt < PORTSCAN_USB_DEBOUNCE_TICKS)
+    if(ScanInfo.UsbOut_Delay_Cnt < APP_CFG_PORTSCAN_USB_DEBOUNCE_TICKS)
     {
       ScanInfo.UsbOut_Delay_Cnt++;
     }
@@ -359,9 +350,9 @@ __STATIC_INLINE void Usb_Scan_WhenConnected(void)
 
 __STATIC_INLINE void Usb_Scan_WhenDisconnected(void)
 {
-  if(BatInfo.Usb_Ad_Volt >= PORTSCAN_USB_PRESENT_MV)
+  if(BatInfo.Usb_Ad_Volt >= APP_CFG_PORTSCAN_USB_PRESENT_MV)
   {
-    if(ScanInfo.UsbIn_Delay_Cnt < PORTSCAN_USB_DEBOUNCE_TICKS)
+    if(ScanInfo.UsbIn_Delay_Cnt < APP_CFG_PORTSCAN_USB_DEBOUNCE_TICKS)
     {
       ScanInfo.UsbIn_Delay_Cnt++;
       PortScan_RefreshActivityTimer();
