@@ -25,25 +25,35 @@ typedef struct
 
 extern volatile ScanInfoTypedef ScanInfo;
 
-#define SET_OUTSTART       (ScanInfo.PorsScan_Task |= 0X01)
-#define CLR_OUTSTART       (ScanInfo.PorsScan_Task &= 0XFE)
-#define OUTSTART           (ScanInfo.PorsScan_Task & 0X01)
+#define PORTSCAN_TASK_OUTSTART   0x01U
+#define PORTSCAN_TASK_OUTLOAD    0x02U
+#define PORTSCAN_TASK_USBIN      0x04U
+#define PORTSCAN_TASK_HEATIN     0x08U
+#define PORTSCAN_TASK_POWERON    0x40U
 
-#define SET_OUTLOAD        (ScanInfo.PorsScan_Task |= 0X02)
-#define CLR_OUTLOAD        (ScanInfo.PorsScan_Task &= 0XFD)
-#define OUTLOAD            (ScanInfo.PorsScan_Task & 0X02)
+#define PORTSCAN_TASK_SET(mask)      (ScanInfo.PorsScan_Task |= (mask))
+#define PORTSCAN_TASK_CLEAR(mask)    (ScanInfo.PorsScan_Task &= (u8)(~(mask)))
+#define PORTSCAN_TASK_HAS(mask)      (ScanInfo.PorsScan_Task & (mask))
 
-#define SET_USBIN          (ScanInfo.PorsScan_Task |= 0X04)
-#define CLR_USBIN          (ScanInfo.PorsScan_Task &= 0XFB)
-#define USBIN              (ScanInfo.PorsScan_Task & 0X04)
+#define SET_OUTSTART       PORTSCAN_TASK_SET(PORTSCAN_TASK_OUTSTART)
+#define CLR_OUTSTART       PORTSCAN_TASK_CLEAR(PORTSCAN_TASK_OUTSTART)
+#define OUTSTART           PORTSCAN_TASK_HAS(PORTSCAN_TASK_OUTSTART)
 
-#define SET_HEATIN         (ScanInfo.PorsScan_Task |= 0X08)
-#define CLR_HEATIN         (ScanInfo.PorsScan_Task &= 0XF7)
-#define HEATIN             (ScanInfo.PorsScan_Task & 0X08)
+#define SET_OUTLOAD        PORTSCAN_TASK_SET(PORTSCAN_TASK_OUTLOAD)
+#define CLR_OUTLOAD        PORTSCAN_TASK_CLEAR(PORTSCAN_TASK_OUTLOAD)
+#define OUTLOAD            PORTSCAN_TASK_HAS(PORTSCAN_TASK_OUTLOAD)
 
-#define SET_POWERON        (ScanInfo.PorsScan_Task |= 0X40)
-#define CLR_POWEROFF       (ScanInfo.PorsScan_Task &= 0XBF)
-#define POWER_STATE        (ScanInfo.PorsScan_Task & 0X40)
+#define SET_USBIN          PORTSCAN_TASK_SET(PORTSCAN_TASK_USBIN)
+#define CLR_USBIN          PORTSCAN_TASK_CLEAR(PORTSCAN_TASK_USBIN)
+#define USBIN              PORTSCAN_TASK_HAS(PORTSCAN_TASK_USBIN)
+
+#define SET_HEATIN         PORTSCAN_TASK_SET(PORTSCAN_TASK_HEATIN)
+#define CLR_HEATIN         PORTSCAN_TASK_CLEAR(PORTSCAN_TASK_HEATIN)
+#define HEATIN             PORTSCAN_TASK_HAS(PORTSCAN_TASK_HEATIN)
+
+#define SET_POWERON        PORTSCAN_TASK_SET(PORTSCAN_TASK_POWERON)
+#define CLR_POWEROFF       PORTSCAN_TASK_CLEAR(PORTSCAN_TASK_POWERON)
+#define POWER_STATE        PORTSCAN_TASK_HAS(PORTSCAN_TASK_POWERON)
 
 void Port_Scan(void);
 void Power_Rest_Scan(void);

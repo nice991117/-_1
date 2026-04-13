@@ -266,7 +266,7 @@ static void  Mic_Scan(void)
 	{
 	   if(MIC_IO)
 		 {
-		   if(ScanInfo.Mic_En_Cnt < 2){ScanInfo.Mic_En_Cnt++;PortScan_RefreshActivityTimer();}
+		   if(ScanInfo.Mic_En_Cnt < APP_CFG_PORTSCAN_MIC_DEBOUNCE_TICKS){ScanInfo.Mic_En_Cnt++;PortScan_RefreshActivityTimer();}
 			 else
 			 {
 			    ScanInfo.Mic_En = 1;ScanInfo.Mic_En_Cnt = 0;
@@ -290,7 +290,7 @@ static void  Heat_Scan(void)
   {
       if (HEAT_1_IO)
       {
-				if(ScanInfo.Heat_Dis_Cnt < 3){ScanInfo.Heat_Dis_Cnt++;}
+				if(ScanInfo.Heat_Dis_Cnt < APP_CFG_PORTSCAN_HEAT_DEBOUNCE_TICKS){ScanInfo.Heat_Dis_Cnt++;}
 				else
 				{
 					ScanInfo.Heat_Dis_Cnt = 0;
@@ -309,7 +309,7 @@ static void  Heat_Scan(void)
   {
     if (!HEAT_1_IO)
     {
-      if (ScanInfo.Heat_En_Cnt < 3){ScanInfo.Heat_En_Cnt++;PortScan_RefreshActivityTimer();}
+      if (ScanInfo.Heat_En_Cnt < APP_CFG_PORTSCAN_HEAT_DEBOUNCE_TICKS){ScanInfo.Heat_En_Cnt++;PortScan_RefreshActivityTimer();}
       else
       { 
         ScanInfo.Heat_En = 1;
