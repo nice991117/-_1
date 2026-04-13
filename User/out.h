@@ -13,7 +13,6 @@
 extern volatile u8 R3_Ms;
 extern u8 Out_Mode; /* 1:left, 2:right, 3:dual */
 extern u8 Need_Change_Flag;
-extern uint8_t Out_Led_Disp_En;
 
 typedef struct
 {

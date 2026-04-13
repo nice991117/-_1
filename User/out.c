@@ -7,8 +7,6 @@ volatile u8   R3_Ms;
 u8   Out_Mode;
 u8   Need_Change_Flag;
 
-u8   Out_Led_Disp_En;
-
 #define OUT_START_ABORT      0U
 #define OUT_START_NO_LOAD    1U
 #define OUT_START_CAN_LOAD   2U
@@ -109,7 +107,6 @@ __STATIC_INLINE void Out_StartLoad(void)
    OutInfo.R_Mos1_Time = 0;
    OutInfo.R_Mos2_Time = 0;
    SET_OUTLOAD;
-   Out_Led_Disp_En = 0;
    OutInfo.Out_Mos_Interrup_Ctr_Flag = 1;
 }
 
