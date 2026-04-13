@@ -69,73 +69,6 @@ __STATIC_INLINE u8 Tim14_StepDivider(volatile u8 *counter, u8 limit)
   return 1;
 }
 
-__STATIC_INLINE void Tim14_UpdateOutputPwm(void)
-{
-  if(!OutInfo.Out_Mos_Interrup_Ctr_Flag)
-  {
-    return;
-  }
-
-  if(OutInfo.Out_Pwm_Cycle < APP_CFG_OUT_DUTY_MAX)
-  {
-    OutInfo.Out_Pwm_Cycle++;
-  }
-  else
-  {
-    OutInfo.Out_Pwm_Cycle = 0;
-  }
-
-  if(OutInfo.Out_Pwm_Cycle <= OutInfo.Out1_Pwm_Duty)
-  {
-    MOS1_ON;
-    if(OutInfo.R_Mos1_Time < APP_CFG_OUT_PWM_R_MOS_MAX_TICKS)
-    {
-      OutInfo.R_Mos1_Time++;
-    }
-  }
-  else
-  {
-    MOS1_OFF;
-    OutInfo.R_Mos1_Time = 0;
-  }
-
-  if(OutInfo.Out_Pwm_Cycle == APP_CFG_OUT_PWM_SAMPLE_CYCLE)
-  {
-    OutInfo.Out_Duty_Main_Deal_Flag = 1;
-  }
-}
-
-__STATIC_INLINE void Tim14_HandlePeriodicTicks(void)
-{
-  if(!Tim14_StepDivider(&SysInfo.Time_100us, APP_CFG_SYS_TICK_100US_DIV))
-  {
-    return;
-  }
-
-  Tim14_UpdateOutputPwm();
-
-  if(Tim14_StepDivider(&SysInfo.Time_1ms, APP_CFG_SYS_TICK_1MS_DIV))
-  {
-    SysInfo._1ms_Flag = 1;
-
-    if(R3_Ms)
-    {
-      R3_Ms--;
-    }
-
-    if(Tim14_StepDivider(&SysInfo.Time_10ms, APP_CFG_SYS_TICK_10MS_DIV))
-    {
-      SysInfo._10ms_Flag = 1;
-
-      if(Tim14_StepDivider(&SysInfo.Time_100ms, APP_CFG_SYS_TICK_100MS_DIV))
-      {
-        SysInfo._100ms_Flag = 1;
-        AppTasks_Queue100msSyncTick();
-      }
-    }
-  }
-}
-
 /* External variables --------------------------------------------------------*/
 
 /******************************************************************************/
@@ -213,7 +146,63 @@ void TIM14_IRQHandler(void)
     LL_TIM_ClearFlag_UPDATE(TIM14);
 		Breath_Deal();
 		Disp_Driver();
-		Tim14_HandlePeriodicTicks();
+
+    if(!Tim14_StepDivider(&SysInfo.Time_100us, APP_CFG_SYS_TICK_100US_DIV))
+    {
+      return;
+    }
+
+    if(OutInfo.Out_Mos_Interrup_Ctr_Flag)
+    {
+      if(OutInfo.Out_Pwm_Cycle < APP_CFG_OUT_DUTY_MAX)
+      {
+        OutInfo.Out_Pwm_Cycle++;
+      }
+      else
+      {
+        OutInfo.Out_Pwm_Cycle = 0;
+      }
+
+      if(OutInfo.Out_Pwm_Cycle <= OutInfo.Out1_Pwm_Duty)
+      {
+        MOS1_ON;
+        if(OutInfo.R_Mos1_Time < APP_CFG_OUT_PWM_R_MOS_MAX_TICKS)
+        {
+          OutInfo.R_Mos1_Time++;
+        }
+      }
+      else
+      {
+        MOS1_OFF;
+        OutInfo.R_Mos1_Time = 0;
+      }
+
+      if(OutInfo.Out_Pwm_Cycle == APP_CFG_OUT_PWM_SAMPLE_CYCLE)
+      {
+        OutInfo.Out_Duty_Main_Deal_Flag = 1;
+      }
+    }
+
+    if(Tim14_StepDivider(&SysInfo.Time_1ms, APP_CFG_SYS_TICK_1MS_DIV))
+    {
+      SysInfo._1ms_Flag = 1;
+
+      if(R3_Ms)
+      {
+        R3_Ms--;
+      }
+
+      if(Tim14_StepDivider(&SysInfo.Time_10ms, APP_CFG_SYS_TICK_10MS_DIV))
+      {
+        SysInfo._10ms_Flag = 1;
+
+        if(Tim14_StepDivider(&SysInfo.Time_100ms, APP_CFG_SYS_TICK_100MS_DIV))
+        {
+          SysInfo._100ms_Flag = 1;
+          AppTasks_Queue100msSyncTick();
+        }
+      }
+    }
   }
 }
 
