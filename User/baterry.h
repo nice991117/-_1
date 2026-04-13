@@ -62,19 +62,10 @@ extern const  u16 _t_list_digit_list_d1[];
 
 
 
-#define BAT_LEVE_0     3200
-#define BAT_LEVE_1     3650
-#define BAT_LEVE_2	   3700
-#define BAT_LEVE_3	   3760
-#define BAT_LEVE_4	   3880
 
 
 
 
-#define USB_BAT_LEVE_0 3300
-#define USB_BAT_LEVE_1 3750
-#define USB_BAT_LEVE_2 3950
-#define USB_BAT_LEVE_3 4120
 
 
 

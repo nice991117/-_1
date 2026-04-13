@@ -265,16 +265,6 @@ typedef   struct
 
 
 
-enum
-{
-  _0Yard = 0,
-	_1Yard,
-  _Other_Yard,
-
-};
-
-
-
 extern volatile Dispinfotypedef    Dispinfo;
 
 
@@ -306,15 +296,11 @@ void Disp_SetWarningEvent(uint8_t task);
 #define Disp_Power_Fast     Disp_SetWarningEvent(PowerOnFast)
 #define Disp_Power_Rest     Disp_SetWarningEvent(PowerOnReset)
 #define Disp_Bat_Low        Disp_SetWarningEvent(LowVol)
-#define Disp_No_Heat        Disp_SetWarningEvent(HighRes)
 #define Disp_Low_Heat       Disp_SetWarningEvent(LowRes)
 #define Disp_SmokOver       Disp_SetWarningEvent(OverTime)
 #define Disp_Ovp_EN         Disp_SetWarningEvent(Dis_Ovp)
-#define Disp_Usb_In         Disp_SetWarningEvent(UsbIn)
 #define Disp_Usb_Out        Disp_SetWarningEvent(UsbOut)
-#define Disp_Gear           Disp_SetWarningEvent(VoutGearSet)
 #define Disp_Smok_Stop      Disp_SetWarningEvent(SmokStop)
-#define Disp_PreheatOver    Disp_SetWarningEvent(PreheatStop)
 #define Disp_NowStar_Data   Disp_SetWarningEvent(Dis_Start)
 #define Disp_HEAT_IN_Even   Disp_SetWarningEvent(RL_In)
 #define Disp_HEAT_OUT_Even  Disp_SetWarningEvent(RL_Out)

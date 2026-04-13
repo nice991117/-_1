@@ -4,7 +4,6 @@
 
 volatile Dispinfotypedef    Dispinfo;
 
-#define   PREATH_PAOMA_MAX      11
 
 __STATIC_INLINE void Disp_RefreshActivityTimer(void)
 {
