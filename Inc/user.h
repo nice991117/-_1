@@ -1,6 +1,12 @@
 #ifndef _USER_H
 #define _USER_H
 
+/*
+ * Legacy compatibility umbrella header.
+ * New active modules should include only the concrete headers they use.
+ * Keep this file only for old code paths and staged migration.
+ */
+
 #include "base_types.h"
 #include "main.h"
 #include "app.h"
