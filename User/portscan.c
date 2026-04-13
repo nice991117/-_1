@@ -306,53 +306,6 @@ static void  Heat_Scan(void)
   }
 }
 
-__STATIC_INLINE void Usb_Scan_WhenConnected(void)
-{
-  if(BatInfo.Usb_Ad_Volt < APP_CFG_PORTSCAN_USB_PRESENT_MV)
-  {
-    if(ScanInfo.UsbOut_Delay_Cnt < APP_CFG_PORTSCAN_USB_DEBOUNCE_TICKS)
-    {
-      ScanInfo.UsbOut_Delay_Cnt++;
-    }
-    else
-    {
-      ScanInfo.UsbOut_Delay_Cnt = 0;
-      ScanInfo.Usb_En = 0;
-      CLR_USBIN;
-      Usb_ResetChargeState();
-      Disp_Usb_Out;
-    }
-  }
-  else
-  {
-    ScanInfo.UsbOut_Delay_Cnt = 0;
-  }
-}
-
-__STATIC_INLINE void Usb_Scan_WhenDisconnected(void)
-{
-  if(BatInfo.Usb_Ad_Volt >= APP_CFG_PORTSCAN_USB_PRESENT_MV)
-  {
-    if(ScanInfo.UsbIn_Delay_Cnt < APP_CFG_PORTSCAN_USB_DEBOUNCE_TICKS)
-    {
-      ScanInfo.UsbIn_Delay_Cnt++;
-      PortScan_RefreshActivityTimer();
-    }
-    else
-    {
-      ScanInfo.UsbIn_Delay_Cnt = 0;
-      ScanInfo.Usb_En = 1;
-      SET_USBIN;
-      Usb_ResetChargeState();
-      BatInfo.Charge_Disp_Flg = 1;
-    }
-  }
-  else
-  {
-    ScanInfo.UsbIn_Delay_Cnt = 0;
-  }
-}
-
 void  Port_Scan(void)
 {
   if(Dispinfo.Disp_Task == PowerOnFast ||
@@ -368,11 +321,48 @@ void  Port_Scan(void)
     Get_Usb_Ad();
     if(ScanInfo.Usb_En)
     {
-      Usb_Scan_WhenConnected();
+      if(BatInfo.Usb_Ad_Volt < APP_CFG_PORTSCAN_USB_PRESENT_MV)
+      {
+        if(ScanInfo.UsbOut_Delay_Cnt < APP_CFG_PORTSCAN_USB_DEBOUNCE_TICKS)
+        {
+          ScanInfo.UsbOut_Delay_Cnt++;
+        }
+        else
+        {
+          ScanInfo.UsbOut_Delay_Cnt = 0;
+          ScanInfo.Usb_En = 0;
+          CLR_USBIN;
+          Usb_ResetChargeState();
+          Disp_Usb_Out;
+        }
+      }
+      else
+      {
+        ScanInfo.UsbOut_Delay_Cnt = 0;
+      }
     }
     else
     {
-      Usb_Scan_WhenDisconnected();
+      if(BatInfo.Usb_Ad_Volt >= APP_CFG_PORTSCAN_USB_PRESENT_MV)
+      {
+        if(ScanInfo.UsbIn_Delay_Cnt < APP_CFG_PORTSCAN_USB_DEBOUNCE_TICKS)
+        {
+          ScanInfo.UsbIn_Delay_Cnt++;
+          PortScan_RefreshActivityTimer();
+        }
+        else
+        {
+          ScanInfo.UsbIn_Delay_Cnt = 0;
+          ScanInfo.Usb_En = 1;
+          SET_USBIN;
+          Usb_ResetChargeState();
+          BatInfo.Charge_Disp_Flg = 1;
+        }
+      }
+      else
+      {
+        ScanInfo.UsbIn_Delay_Cnt = 0;
+      }
     }
 }
 
