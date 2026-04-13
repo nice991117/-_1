@@ -1,6 +1,11 @@
 #include "portscan.h"
-#include "user.h"
 
+#include "Disp.h"
+#include "adc.h"
+#include "baterry.h"
+#include "out.h"
+#include "sys.h"
+#include "typedef.h"
 
 
 volatile ScanInfoTypedef  ScanInfo;
@@ -242,7 +247,7 @@ __STATIC_INLINE void Key_UpdateClearWindow(void)
   }
 }
 
-void Key_Scan(void)
+static void Key_Scan(void)
 {
   if(ScanInfo.Key_En)
   {
@@ -256,7 +261,7 @@ void Key_Scan(void)
   Key_UpdateClearWindow();
 }
 
-void  Mic_Scan(void)
+static void  Mic_Scan(void)
 {
   if(ScanInfo.Mic_En)
 	{
@@ -287,7 +292,7 @@ void  Mic_Scan(void)
 
 
 
-void  Heat_Scan(void)
+static void  Heat_Scan(void)
 {
 	//u8 i;
   if (ScanInfo.Heat_En)

@@ -1,6 +1,13 @@
 #include "out.h"
-#include "user.h"
 
+#include "Disp.h"
+#include "adc.h"
+#include "baterry.h"
+#include "boot_data.h"
+#include "gpio.h"
+#include "portscan.h"
+#include "sys.h"
+#include "typedef.h"
 
 volatile OutInfoTypedef    OutInfo;
 

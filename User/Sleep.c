@@ -1,7 +1,16 @@
 #include "sleep.h"
-#include "user.h"
 
+#include "Disp.h"
+#include "Lptime.h"
+#include "adc.h"
+#include "baterry.h"
+#include "main.h"
 #include "ms32c001_ll_bus.h"
+#include "ms32c001_ll_exti.h"
+#include "out.h"
+#include "portscan.h"
+#include "sys.h"
+#include "typedef.h"
 
 static u8 Sleep_Error;
 volatile u8 Wake_Interrupt_Flag= 0;
@@ -309,7 +318,7 @@ __STATIC_INLINE void Sleep_ShutdownStopWakeSources(void)
 }
 
 
-void enter_stop(void)
+static void enter_stop(void)
 {
   Sleep_PrepareRuntimeTimersForStop();
 
@@ -351,6 +360,5 @@ void   Sleep(void)
 	    SysInfo.Sleep_Time = 30;
 	 }
 }
-
 
 

@@ -1,5 +1,11 @@
 #include "Disp.h"
-#include "user.h"
+#include "baterry.h"
+#include "boot_data.h"
+#include "main.h"
+#include "out.h"
+#include "portscan.h"
+#include "sys.h"
+#include "typedef.h"
 
 
 volatile Dispinfotypedef    Dispinfo;
