@@ -18,6 +18,8 @@ volatile u8 Wake_Interrupt_Flag= 0;
 
 
 volatile uint8_t   Weak_Atuo_Flag;
+static u8 Sleep_UsbPresentBeforeStop;
+static u8 Sleep_UsbPresentAfterWake;
 
 
 #define SLEEP_WAKE_EXTI_LINES  (LL_EXTI_LINE_0 | LL_EXTI_LINE_1 | LL_EXTI_LINE_2 | LL_EXTI_LINE_3 | \
@@ -167,8 +169,17 @@ static void APP_EnterStop(void)
   LL_LPM_EnableSleep();
 }
 
-u8 usb_ad_bit_temp1 = 0;
-u8 usb_ad_bit_temp = 0;
+__STATIC_INLINE void Sleep_UpdateUsbPresentFlag(u8 *usb_present_flag)
+{
+  if(BatInfo.Usb_Ad_Volt >= APP_CFG_SLEEP_USB_PRESENT_MV)
+  {
+    *usb_present_flag = 1;
+  }
+  else
+  {
+    *usb_present_flag = 0;
+  }
+}
 
 
 __STATIC_INLINE void Sleep_PrepareRuntimeTimersForStop(void)
@@ -207,17 +218,13 @@ __STATIC_INLINE void Sleep_SampleUsbBeforeStop(void)
   Get_Usb_Ad();
   LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_6, LL_GPIO_MODE_INPUT);
 
-  if(BatInfo.Usb_Ad_Volt >= APP_CFG_SLEEP_USB_PRESENT_MV)
+  Sleep_UpdateUsbPresentFlag(&Sleep_UsbPresentBeforeStop);
+  if(Sleep_UsbPresentBeforeStop)
   {
     if(!USBIN)
     {
       Sleep_Error = 1;
     }
-    usb_ad_bit_temp = 1;
-  }
-  else
-  {
-    usb_ad_bit_temp = 0;
   }
 }
 
@@ -286,17 +293,9 @@ __STATIC_INLINE u8 Sleep_ShouldContinueLptimSleep(void)
   Wake_Interrupt_Flag = 0;
   Weak_Atuo_Flag = 0;
   Get_Usb_Ad();
+  Sleep_UpdateUsbPresentFlag(&Sleep_UsbPresentAfterWake);
 
-  if(BatInfo.Usb_Ad_Volt >= APP_CFG_SLEEP_USB_PRESENT_MV)
-  {
-    usb_ad_bit_temp1 = 1;
-  }
-  else
-  {
-    usb_ad_bit_temp1 = 0;
-  }
-
-  if(usb_ad_bit_temp != usb_ad_bit_temp1)
+  if(Sleep_UsbPresentBeforeStop != Sleep_UsbPresentAfterWake)
   {
     return 0;
   }
