@@ -27,7 +27,6 @@ typedef struct
   u8 Key_Long_Flag;
   u8 Usb_En;
   u8 Heat_En;
-  u8 Heat_En_2;
   u8 Heat_Dis_Cnt;
   u8 Heat_En_Cnt;
   u8 Led_Switch;
@@ -51,10 +50,6 @@ extern volatile ScanInfoTypedef ScanInfo;
 #define SET_HEATIN         (ScanInfo.PorsScan_Task |= 0X08)
 #define CLR_HEATIN         (ScanInfo.PorsScan_Task &= 0XF7)
 #define HEATIN             (ScanInfo.PorsScan_Task & 0X08)
-
-#define SET_HEATIN_2       (ScanInfo.PorsScan_Task |= 0X20)
-#define CLR_HEATIN_2       (ScanInfo.PorsScan_Task &= 0XDF)
-#define HEATIN_2           (ScanInfo.PorsScan_Task & 0X20)
 
 #define SET_PREHEAT        (ScanInfo.PorsScan_Task |= 0X10)
 #define CLR_PREHEAT        (ScanInfo.PorsScan_Task &= 0XEF)
