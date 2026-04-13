@@ -22,30 +22,11 @@ __STATIC_INLINE uint32_t Disp_GetUiMap(void)
   return BatInfo.Bat_Leve_Data | Dispinfo.Disp_OutGear_Data | Dispinfo.Disp_Oil_Data | DISP_UI_LOG;
 }
 
-__STATIC_INLINE uint32_t Disp_ApplyChargeBlinkMask(uint32_t display_data)
-{
-  if(BatInfo.Charge_Disp_Flg == 0)
-  {
-    display_data |= DISP_LIGHT_LOG;
-  }
-  else
-  {
-    display_data &= (~DISP_LIGHT_LOG);
-  }
-
-  return display_data;
-}
-
 __STATIC_INLINE void Disp_ClearOutput(void)
 {
   Dispinfo.Disp_Data = 0;
   Dispinfo.Disp_Data_1 = 0;
   Dispinfo.Disp_EN = 0;
-}
-
-__STATIC_INLINE void Disp_ToggleChargeDisplayFlag(void)
-{
-  BatInfo.Charge_Disp_Flg ^= 1;
 }
 
 void Disp_SetWarningEvent(uint8_t task)
@@ -471,12 +452,19 @@ void   DISP_Deal(void)
 					if(BatInfo.Usb_Paoma_Time < APP_CFG_DISP_USB_BLINK_TICKS)
           {
 					  BatInfo.Usb_Paoma_Time++;
-            Dispinfo.Disp_Usb_Data = Disp_ApplyChargeBlinkMask(Dispinfo.Disp_Usb_Data);
+            if(BatInfo.Charge_Disp_Flg == 0)
+            {
+              Dispinfo.Disp_Usb_Data |= DISP_LIGHT_LOG;
+            }
+            else
+            {
+              Dispinfo.Disp_Usb_Data &= (~DISP_LIGHT_LOG);
+            }
 					}
 					else
 					{
 					   BatInfo.Usb_Paoma_Time = 0;
-             Disp_ToggleChargeDisplayFlag();
+             BatInfo.Charge_Disp_Flg ^= 1;
 					}
 					Dispinfo.Disp_Data = Dispinfo.Disp_Usb_Data;
           Dispinfo.Disp_Data_1 = DISP_ALL;
@@ -591,5 +579,4 @@ void   Disp_Driver(void)
    }
  } 
 }
-
 
