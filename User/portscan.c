@@ -22,16 +22,6 @@ void    Get_Usb_Ad(void)
    BatInfo.Usb_Ad_Volt =  (u32)BatInfo.Bat_Volt*BatInfo.Usb_Ad_Volt>>12;
 }
 
-static void Out_Stop(void)
-{
-   if(OUTLOAD)
-	 {   	 
-		   Disp_Smok_Stop;
-	 }
-}
-
-
-
 void   Power_Rest_Scan(void)
 {
 		 //u8 i;
@@ -96,18 +86,6 @@ __STATIC_INLINE void Usb_ResetChargeState(void)
   BatInfo.Usb_Full_Flag_Cnt = 0;
   BatInfo.Bat_Leve_Cnt = 0;
   BatInfo.Ovp_En = 0;
-}
-
-__STATIC_INLINE u8 PortScan_IsDisplayBlockingInput(void)
-{
-  return (Dispinfo.Disp_Task == PowerOnFast ||
-          Dispinfo.Disp_Task == PowerOnReset ||
-          Dispinfo.Disp_Task == LowRes);
-}
-
-__STATIC_INLINE u8 PortScan_CanScanHeat(void)
-{
-  return ((!OUTSTART) && (!OUTLOAD));
 }
 
 __STATIC_INLINE void Key_HandleReleaseConfirmed(void)
@@ -259,7 +237,10 @@ static void  Mic_Scan(void)
 	   if(!MIC_IO)
 		 {  
 			  ScanInfo.Mic_En = 0;
-		    Out_Stop();
+		    if(OUTLOAD)
+		    {
+		      Disp_Smok_Stop;
+		    }
 		 }
 	}
 	else
@@ -372,36 +353,27 @@ __STATIC_INLINE void Usb_Scan_WhenDisconnected(void)
   }
 }
 
-__STATIC_INLINE void Usb_Scan(void)
-{
-  Get_Usb_Ad();
-
-  if(ScanInfo.Usb_En)
-  {
-    Usb_Scan_WhenConnected();
-  }
-  else
-  {
-    Usb_Scan_WhenDisconnected();
-  }
-}
-
-
-
-
-
 void  Port_Scan(void)
 {
-  if(PortScan_IsDisplayBlockingInput()){return;}
+  if(Dispinfo.Disp_Task == PowerOnFast ||
+     Dispinfo.Disp_Task == PowerOnReset ||
+     Dispinfo.Disp_Task == LowRes){return;}
     Mic_Scan();
     Key_Scan();
-		if(PortScan_CanScanHeat())
+		if((!OUTSTART) && (!OUTLOAD))
 		{
 			Heat_Scan();
 		}
 
-
-    Usb_Scan();
+    Get_Usb_Ad();
+    if(ScanInfo.Usb_En)
+    {
+      Usb_Scan_WhenConnected();
+    }
+    else
+    {
+      Usb_Scan_WhenDisconnected();
+    }
 }
 
 
