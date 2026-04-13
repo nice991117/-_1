@@ -1,6 +1,7 @@
 #include "Lptime.h"
 
-#include "user.h"
+#include "main.h"
+#include "ms32c001_ll_exti.h"
 
 #define LPTIM_SLEEP_AUTORELOAD          512U
 #define LPTIM_RESTART_DELAY_US          160U
