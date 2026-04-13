@@ -154,67 +154,6 @@ void adc_disable(void)
 {
     LL_ADC_Disable(ADC1);
 }
-//多通道
-void adc_channels_config(uint8_t *channel,uint8_t num)
-{
-    ADC1->CHSELR=0;
-    for(uint8_t i=0; i<num; i++)
-	{
-			switch (*(channel+i))
-    {
-    case 0:
-        ADC_0_GPIO;
-        LL_ADC_REG_SetSequencerChAdd(ADC1, LL_ADC_CHANNEL_0);
-        break;
-    case 1:
-        ADC_1_GPIO;
-        LL_ADC_REG_SetSequencerChAdd(ADC1, LL_ADC_CHANNEL_1);
-        break;
-    case 2:
-        ADC_2_GPIO;
-        LL_ADC_REG_SetSequencerChAdd(ADC1, LL_ADC_CHANNEL_2);
-        break;
-    case 3:
-        ADC_3_GPIO;
-        LL_ADC_REG_SetSequencerChAdd(ADC1, LL_ADC_CHANNEL_3);
-        break;
-    case 4:
-        ADC_4_GPIO;
-        LL_ADC_REG_SetSequencerChAdd(ADC1, LL_ADC_CHANNEL_4);
-        break;
-    case 5:
-        ADC_5_GPIO;
-        LL_ADC_REG_SetSequencerChAdd(ADC1, LL_ADC_CHANNEL_5);
-        break;
-    case 6:
-        ADC_6_GPIO;
-        LL_ADC_REG_SetSequencerChAdd(ADC1, LL_ADC_CHANNEL_6);
-        break;
-    case 7:
-        ADC_7_GPIO;
-        LL_ADC_REG_SetSequencerChAdd(ADC1, LL_ADC_CHANNEL_7);
-        break;
-    default:
-        break;
-    }
-	}       
-}
-//获取AD值
-uint16_t adc_dr(void)
-{
-    uint16_t dr=0;
-    while(!LL_ADC_IsActiveFlag_EOC(ADC1));
-    LL_ADC_ClearFlag_EOC(ADC1);
-    dr=	LL_ADC_REG_ReadConversionData12(ADC1);
-    return dr;
-}
-//选择通道12，通过1.2V反推VCC
-uint16_t adc_vcc(void)
-{
-    uint16_t vcc=0;
-    vcc=adc_dr();
-    return __LL_ADC_CALC_VREFANALOG_VOLTAGE(vcc,LL_ADC_RESOLUTION_12B);
-}
 uint16_t GetADCValue(uint32_t ADC_Channel)//
 {
 	uint16_t return_adValue=0;

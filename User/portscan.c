@@ -26,7 +26,7 @@ void    Get_Usb_Ad(void)
    BatInfo.Usb_Ad_Volt =  (u32)BatInfo.Bat_Volt*BatInfo.Usb_Ad_Volt>>12;
 }
 
-void   Out_Stop(void)
+static void Out_Stop(void)
 {
    if(OUTLOAD)
 	 {   	 

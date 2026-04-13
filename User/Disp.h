@@ -316,7 +316,6 @@ extern volatile Ledinfotypedef     Ledinfo;
 
 
 
-void  Set_Disp_Num(uint8_t num,uint16_t low,uint16_t hig,uint32_t map,uint32_t map_1);
 //void  Set_Breath_Led_Num(uint8_t num,uint8_t lm,uint8_t count,uint8_t map);
 void   Breath_Deal(void);
 void Breath_En(void);
@@ -330,7 +329,6 @@ void   Disp_Driver(void);
 
 void   Disp_Waring_Deal(void);
 
-void   Get_OutGear_Data(void);
 
 
 void Disp_SetWarningEvent(uint8_t task);

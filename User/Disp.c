@@ -96,7 +96,7 @@ static const u32 Disp_Dis_Bre1_Paoma_List[] =
 };
 
 
-void  Set_Disp_Num(uint8_t num,uint16_t low,uint16_t hig,uint32_t map,uint32_t map_1)
+static void Set_Disp_Num(uint8_t num,uint16_t low,uint16_t hig,uint32_t map,uint32_t map_1)
 {  
 	Dispinfo.Disp_Num  = num;
 	Dispinfo.Disp_Time = 0;
@@ -137,7 +137,7 @@ void Breath_Disp(void)
 
 
 
-void   Get_OutGear_Data(void)
+static void Get_OutGear_Data(void)
 {
   if(Out_Mode >=10 )
 	{
@@ -589,7 +589,6 @@ void   Disp_Driver(void)
    }
  } 
 }
-
 
 
 
