@@ -38,4 +38,4 @@
 - Earlier thin framework slices such as `app_foreground`, `app_hw`, `app_startup`, and the unused `app_state` cache have been collapsed or removed after their orchestration value dropped below their code-size and maintenance cost.
 - The temporary `app_internal.h` boundary has also been collapsed back into `user.h` after it stopped providing useful separation.
 - The active framework keeps only meaningful orchestration layers; business logic still lives in the existing `User/` modules until each module is refactored internally.
-- Keil-generated files already tracked by Git may still appear modified after builds. `.gitignore` only prevents new untracked generated files.
+- Keil-generated files under `MDK-ARM/Objects/` and `MDK-ARM/Listings/` plus local IDE state such as `Project.uvoptx` and `Project.uvguix.*` are now ignored and no longer part of normal source-history review.

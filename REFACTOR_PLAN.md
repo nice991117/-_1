@@ -94,7 +94,7 @@
 
 ## 5. 当前下一步
 下一步继续推进“阶段 2：清理代码源头”，重点处理：
-- 决定是否将已被 Git 跟踪的 `MDK-ARM/Objects/`、`MDK-ARM/Listings/`、本地 IDE 状态文件移出版本管理
+- 已将 `MDK-ARM/Objects/`、`MDK-ARM/Listings/`、本地 IDE 状态文件移出版本管理，只保留源码与工程配置主线
 - 准备进入阶段 3，开始梳理模块边界与主循环职责
 
 ## Phase 3 Progress
@@ -149,6 +149,7 @@
 - Narrowed the active ADC interface surface by keeping single-file helpers private and dropping stale header exports that are no longer used outside `adc.c`.
 - Archived the unused legacy `Inc/Scan.h` header so the active scan interface is represented by `User/portscan.h` only.
 - Archived the unused empty `Inc/data.h` header so the active include surface no longer carries a no-op legacy file.
+- Stopped tracking `MDK-ARM/Objects/`, `MDK-ARM/Listings/`, `Project.uvoptx`, and `Project.uvguix.*` so generated outputs and local IDE state no longer pollute normal source review.
 - Kept the unused retained byte at `0x200005F4` in place but made it private to `boot_data.c`, preserving SRAM layout while removing an unnecessary public export.
 - Added `Src/boot_data.c` and `Inc/boot_data.h` to isolate retained startup data handling.
 - Added `Inc/base_types.h` as the shared base type definition layer.
