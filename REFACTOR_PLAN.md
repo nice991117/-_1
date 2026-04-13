@@ -148,6 +148,7 @@
 - Collapsed the now-redundant `app_internal.h` include bridge back into `user.h` so the active code keeps one fewer header indirection.
 - Narrowed the active ADC interface surface by keeping single-file helpers private and dropping stale header exports that are no longer used outside `adc.c`.
 - Archived the unused legacy `Inc/Scan.h` header so the active scan interface is represented by `User/portscan.h` only.
+- Archived the unused empty `Inc/data.h` header so the active include surface no longer carries a no-op legacy file.
 - Kept the unused retained byte at `0x200005F4` in place but made it private to `boot_data.c`, preserving SRAM layout while removing an unnecessary public export.
 - Added `Src/boot_data.c` and `Inc/boot_data.h` to isolate retained startup data handling.
 - Added `Inc/base_types.h` as the shared base type definition layer.

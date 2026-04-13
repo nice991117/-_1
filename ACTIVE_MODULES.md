@@ -32,6 +32,7 @@
 - Archived files are not part of the Keil target and should not be edited for active fixes.
 - The unused flash helper pair `User/FLASH.c` and `User/FLASH.h` has been archived there as well.
 - The unused legacy scan header `Inc/Scan.h` has also been archived because the active build uses `User/portscan.h`.
+- The empty legacy header `Inc/data.h` has been archived as well because it is no longer referenced by the active build.
 
 ## Refactor Notes
 - Earlier thin framework slices such as `app_foreground`, `app_hw`, `app_startup`, and the unused `app_state` cache have been collapsed or removed after their orchestration value dropped below their code-size and maintenance cost.
