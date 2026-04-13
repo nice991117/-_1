@@ -332,7 +332,6 @@ void   Disp_Waring_Deal(void);
 
 void   Get_OutGear_Data(void);
 
-void OutOffDeal(void);
 
 void Disp_SetWarningEvent(uint8_t task);
 
