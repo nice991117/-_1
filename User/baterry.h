@@ -1,6 +1,8 @@
 #ifndef _BATERRY_H
 #define _BATERRY_H
 
+#include "base_types.h"
+
 typedef  struct
 {
   

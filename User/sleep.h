@@ -1,6 +1,10 @@
 #ifndef _SLEEP_H
 #define _SLEEP_H
 
+#include <stdint.h>
+
+#include "base_types.h"
+
 
 
 
