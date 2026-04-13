@@ -30,7 +30,15 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "ms32c001_it.h"
-#include "user.h"
+
+#include "Disp.h"
+#include "app_tasks.h"
+#include "main.h"
+#include "ms32c001_ll_exti.h"
+#include "out.h"
+#include "sleep.h"
+#include "sys.h"
+#include "typedef.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* Private typedef -----------------------------------------------------------*/

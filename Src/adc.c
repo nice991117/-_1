@@ -1,5 +1,8 @@
 #include "adc.h"
-#include "user.h"
+
+#include "delay.h"
+#include "gpio.h"
+#include "main.h"
 
 
 
@@ -185,6 +188,4 @@ uint16_t GetADCValue(uint32_t ADC_Channel)//
 	
 	return return_adValue;
 }
-
-
 

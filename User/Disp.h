@@ -205,8 +205,6 @@ typedef enum{
     PowerOnFast,
     PowerOnReset,
     PowerOff,
-    PowerOn,
-    HeatShort,
     LowVol,
     LowRes,
     HighRes,
@@ -216,9 +214,6 @@ typedef enum{
     RL_In,
     RL_Out,
     SmokStop,
-    PreheatStop,
-    VoutGearSet,
-    Dis_Bat,
     Dis_Ovp,
     Dis_Start,
 }EmRunEvent;
