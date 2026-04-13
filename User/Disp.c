@@ -52,54 +52,7 @@ void Disp_SetWarningEvent(uint8_t task)
 
 
 
-const u32   Smoke_Paoma_List[] = 
-{ 
-	0x00,
-	c_bit_28,
-	c_bit_28|c_bit_27,
-	c_bit_28|c_bit_27|c_bit_26,
-	c_bit_28|c_bit_27|c_bit_26|c_bit_25,
-  c_bit_28|c_bit_27|c_bit_26|c_bit_25|c_bit_24,
-  c_bit_27|c_bit_26|c_bit_25|c_bit_24,
-  c_bit_26|c_bit_25|c_bit_24,
-  c_bit_25|c_bit_24,
-  c_bit_24,
-};
-
-
-const u32   Oil_Paoma_List[] = 
-{ 
-	0X00,
-	c_bit_21|c_bit_20,
-	c_bit_21|c_bit_20|c_bit_23|c_bit_19|c_bit_22,
-	c_bit_21|c_bit_20|c_bit_23|c_bit_19|c_bit_22|c_bit_18|c_bit_17,
-	c_bit_21|c_bit_20|c_bit_23|c_bit_19|c_bit_22|c_bit_18|c_bit_17,
-  c_bit_21|c_bit_20|c_bit_23|c_bit_19|c_bit_22|c_bit_18|c_bit_17,
-  c_bit_21|c_bit_20|c_bit_23|c_bit_19|c_bit_22|c_bit_18|c_bit_17,
-  c_bit_21|c_bit_20|c_bit_23|c_bit_19|c_bit_22,
-  c_bit_21|c_bit_20,
-  c_bit_21,
-};
-
-
-
-const u32   Oil_Paoma_1_List[] = 
-{ 
-  c_bit_11|c_bit_12|c_bit_13|c_bit_14|c_bit_15|c_bit_16|c_bit_17|c_bit_18|c_bit_19|c_bit_20,
-	c_bit_11|c_bit_12|c_bit_13|c_bit_14|c_bit_15|c_bit_16|c_bit_17|c_bit_18|c_bit_19|c_bit_20,
-	c_bit_11|c_bit_12|c_bit_13|c_bit_14|c_bit_15|c_bit_16|c_bit_17|c_bit_18|c_bit_19,
-	c_bit_11|c_bit_12|c_bit_13|c_bit_14|c_bit_15|c_bit_16|c_bit_17|c_bit_18,
-	c_bit_11|c_bit_12|c_bit_13|c_bit_14|c_bit_15|c_bit_16|c_bit_17,
-	c_bit_11|c_bit_12|c_bit_13|c_bit_14|c_bit_15|c_bit_16,
-	c_bit_11|c_bit_12|c_bit_13|c_bit_14|c_bit_15,
-  c_bit_11|c_bit_12|c_bit_13|c_bit_14,
-  c_bit_11|c_bit_12|c_bit_13,
-  c_bit_11|c_bit_12,
-  c_bit_11,
-  0X00,
-};
-
-const u32  Disp_Bre_Paoma_List[]=
+static const u32 Disp_Bre_Paoma_List[] =
 {
 	0,
 	c_bit_4,
@@ -110,7 +63,7 @@ const u32  Disp_Bre_Paoma_List[]=
 };
 
 
-const u32  Disp_Dis_Bre_Paoma_List[]=
+static const u32 Disp_Dis_Bre_Paoma_List[] =
 {
 	0xFFFFFFFFul,
 	0xFFFFFFEFul,
@@ -120,7 +73,7 @@ const u32  Disp_Dis_Bre_Paoma_List[]=
   0xFFFFFEFEul,
 };
 
-const u32  Disp_Bre1_Paoma_List[]=
+static const u32 Disp_Bre1_Paoma_List[] =
 {
 	0,
 	c_bit_13,
@@ -131,7 +84,7 @@ const u32  Disp_Bre1_Paoma_List[]=
 };
 
 
-const u32  Disp_Dis_Bre1_Paoma_List[]=
+static const u32 Disp_Dis_Bre1_Paoma_List[] =
 {
 	0xFFFFFFFFul,
 	0xFFFFDFFFul,
@@ -140,23 +93,6 @@ const u32  Disp_Dis_Bre1_Paoma_List[]=
 	0xFFFEFBFFul,
 	0xFFFEFBFFul,
 };
-
-
-const  u32 Battery_Level[]=
-{
-		0,
-		c_bit_11,
-		c_bit_11|c_bit_12,
-		c_bit_11|c_bit_12|c_bit_13,
-		c_bit_11|c_bit_12|c_bit_13|c_bit_14,
-		c_bit_11|c_bit_12|c_bit_13|c_bit_14|c_bit_15,
-		c_bit_11|c_bit_12|c_bit_13|c_bit_14|c_bit_15|c_bit_16,
-		c_bit_11|c_bit_12|c_bit_13|c_bit_14|c_bit_15|c_bit_16|c_bit_17,
-		c_bit_11|c_bit_12|c_bit_13|c_bit_14|c_bit_15|c_bit_16|c_bit_17|c_bit_18,
-		c_bit_11|c_bit_12|c_bit_13|c_bit_14|c_bit_15|c_bit_16|c_bit_17|c_bit_18|c_bit_19,
-};
-
-
 
 
 void  Set_Disp_Num(uint8_t num,uint16_t low,uint16_t hig,uint32_t map,uint32_t map_1)

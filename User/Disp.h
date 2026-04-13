@@ -332,11 +332,6 @@ void   Disp_Waring_Deal(void);
 
 void   Get_OutGear_Data(void);
 
-extern const u32   Smoke_Paoma_1_List[];
-extern const u32   Smoke_Paoma_List[];
-extern const u32   Oil_Paoma_List[];
-extern const u32   Oil_Paoma_1_List[];
-extern const u32   Battery_Level[];
 void OutOffDeal(void);
 
 void Disp_SetWarningEvent(uint8_t task);
