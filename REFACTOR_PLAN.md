@@ -146,6 +146,7 @@
 - Removed dead display/output/power interfaces such as `Disp_SetEvent`, `Set_Breath_Num`, `Get_Out_Volt`, `option_init`, and stale header-only declarations so the exported surface matches the active firmware path more closely.
 - Removed the unused `FLASH.c` module from the active Keil target and archived its source so dead flash test helpers no longer participate in the default build.
 - Collapsed the now-redundant `app_internal.h` include bridge back into `user.h` so the active code keeps one fewer header indirection.
+- Kept the unused retained byte at `0x200005F4` in place but made it private to `boot_data.c`, preserving SRAM layout while removing an unnecessary public export.
 - Added `Src/boot_data.c` and `Inc/boot_data.h` to isolate retained startup data handling.
 - Added `Inc/base_types.h` as the shared base type definition layer.
 - Reduced `Src/main.c` to `App_Init()` + `App_Run()`.
