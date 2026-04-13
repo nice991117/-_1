@@ -5,9 +5,6 @@
 
 #include "base_types.h"
 
-#define DUTY_MAX_VOLT 100
-#define DUTY_MIN_VOLT 40
-
 extern volatile u8 R3_Ms;
 extern u8 Out_Mode; /* 1:left, 2:right, 3:dual */
 extern u8 Need_Change_Flag;

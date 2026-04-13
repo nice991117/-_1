@@ -206,7 +206,7 @@ void   Get_Bat_Leve(void)
 			BatInfo.Bat_Leve_Delay_Cnt = 25;
 		  if(BatInfo.Bat_Leve > 1)
 			{
-		    if(BatInfo.Bat_Outloading_DowmTime < BAT_DOWM_MAXTIME){BatInfo.Bat_Outloading_DowmTime++;}
+		    if(BatInfo.Bat_Outloading_DowmTime < APP_CFG_BAT_OUTLOAD_DOWN_MAXTIME){BatInfo.Bat_Outloading_DowmTime++;}
 		    else
 		    {
 		    	BatInfo.Bat_Outloading_DowmTime = 0;

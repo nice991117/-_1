@@ -68,13 +68,6 @@ extern const  u16 _t_list_digit_list_d1[];
 
 
 
-
-
-
-#define BAT_DOWM_MAXTIME  50
-
-
-
 #endif
 
 

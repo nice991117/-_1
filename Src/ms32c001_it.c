@@ -32,6 +32,7 @@
 #include "ms32c001_it.h"
 
 #include "Disp.h"
+#include "app_config.h"
 #include "app_tasks.h"
 #include "main.h"
 #include "ms32c001_ll_exti.h"
@@ -75,7 +76,7 @@ __STATIC_INLINE void Tim14_UpdateOutputPwm(void)
     return;
   }
 
-  if(OutInfo.Out_Pwm_Cycle < DUTY_MAX_VOLT)
+  if(OutInfo.Out_Pwm_Cycle < APP_CFG_OUT_DUTY_MAX)
   {
     OutInfo.Out_Pwm_Cycle++;
   }

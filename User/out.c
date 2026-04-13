@@ -2,6 +2,7 @@
 
 #include "Disp.h"
 #include "adc.h"
+#include "app_config.h"
 #include "baterry.h"
 #include "boot_data.h"
 #include "gpio.h"
@@ -90,7 +91,7 @@ __STATIC_INLINE void Out_StartLoad(void)
 {
    OutInfo.Smok_Time = 80;
    OutInfo.Out_Pwm_Cycle = 0;
-   OutInfo.Out1_Pwm_Duty = DUTY_MAX_VOLT;
+   OutInfo.Out1_Pwm_Duty = APP_CFG_OUT_DUTY_MAX;
    MOS1_ON;
 
    if(Out_Mode == 0)
@@ -202,17 +203,17 @@ __STATIC_INLINE u8 Out_UpdateDutyControl(void)
    {
       OutInfo.Out_Pwm_Duty_Temp = (u32)OutInfo.Set_Out_Volt * 100ul / OutInfo.Out1_Volt;
 
-      if(OutInfo.Out_Pwm_Duty_Temp >= DUTY_MAX_VOLT)
+      if(OutInfo.Out_Pwm_Duty_Temp >= APP_CFG_OUT_DUTY_MAX)
       {
-         OutInfo.Out1_Pwm_Duty = DUTY_MAX_VOLT;
+         OutInfo.Out1_Pwm_Duty = APP_CFG_OUT_DUTY_MAX;
       }
-      else if(OutInfo.Out_Pwm_Duty_Temp <= DUTY_MIN_VOLT)
+      else if(OutInfo.Out_Pwm_Duty_Temp <= APP_CFG_OUT_DUTY_MIN)
       {
-         OutInfo.Out1_Pwm_Duty = DUTY_MIN_VOLT;
+         OutInfo.Out1_Pwm_Duty = APP_CFG_OUT_DUTY_MIN;
       }
       else
       {
-         OutInfo.Out1_Pwm_Duty = ((OutInfo.Out_Pwm_Duty_Temp * OutInfo.Out_Pwm_Duty_Temp) / DUTY_MAX_VOLT);
+         OutInfo.Out1_Pwm_Duty = ((OutInfo.Out_Pwm_Duty_Temp * OutInfo.Out_Pwm_Duty_Temp) / APP_CFG_OUT_DUTY_MAX);
       }
    }
 
