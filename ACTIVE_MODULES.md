@@ -1,41 +1,49 @@
 # Active Modules
 
-## Build Entry
-- Keil project: `MDK-ARM/Project.uvprojx`
+## Build Baseline
+- Build entry: `MDK-ARM/Project.uvprojx`
 - Target: `Project`
-- Command-line build:
-  - `C:\Keil_v5\UV4\UV4.exe -b MDK-ARM\Project.uvprojx -t Project`
+- Verified command:
+  - `C:\Keil_v5\UV4\UV4.exe -r MDK-ARM\Project.uvprojx -t Project`
+- Latest verified result:
+  - `0 Error(s), 0 Warning(s)`
+  - `Code=13912 RO-data=848 RW-data=16 ZI-data=1180`
 
-## Source Layout
+## Active Source Layout
 ### `Src/`
-- `main.c`: minimal MCU entry; calls `App_Init()` then `App_Run()`.
-- `app.c`: top-level application init and run orchestration, including startup recovery and foreground dispatch.
-- `app_tasks.c`: periodic task dispatch for 1 ms, 10 ms, and 100 ms work.
-- `boot_data.c`: retained boot data handling.
+- `main.c`: minimal MCU entry, calls `App_Init()` then `App_Run()`.
+- `app.c`: startup restore and main foreground orchestration.
+- `app_tasks.c`: 1 ms / 10 ms / 100 ms service dispatch.
+- `boot_data.c`: retained SRAM boot data access.
 - `gpio.c`, `adc.c`, `pwr.c`, `time.c`, `Lptim.c`, `delay.c`: low-level drivers and timing helpers.
-- `ms32c001_it.c`: interrupt handlers.
+- `ms32c001_it.c`: IRQ handlers and timer tick fan-out.
 
 ### `User/`
-- `out.c`: output/load control.
-- `Disp.c`: display state, warning UI, and segment scan logic.
-- `portscan.c`: key, microphone, USB, and load-detect scanning.
-- `baterry.c`: battery voltage, level, and charge handling.
-- `Sleep.c`: sleep entry and wakeup configuration.
+- `out.c`: output start, protection, duty control, and stop handling.
+- `Disp.c`: warning UI, charge display, and segment scan driver.
+- `portscan.c`: key, microphone, USB, and heat/load scan logic.
+- `baterry.c`: battery voltage, level, and charge-state processing.
+- `Sleep.c`: stop entry, wake-source setup, and wake recovery.
 
 ### `Inc/`
-- `app.h`: public application entry.
-- `base_types.h`: shared fixed-width aliases such as `u8`, `u16`, and `u32`.
-- Legacy public headers remain here when they participate in the current build.
+- Public headers for the active modules above.
+- `user.h` is now a legacy compatibility umbrella header and should not be used by new active modules.
 
-## Archived Code
-- Duplicate or inactive implementations are stored under `legacy/unused-source/`.
-- Archived files are not part of the Keil target and should not be edited for active fixes.
-- The unused flash helper pair `User/FLASH.c` and `User/FLASH.h` has been archived there as well.
-- The unused legacy scan header `Inc/Scan.h` has also been archived because the active build uses `User/portscan.h`.
-- The empty legacy header `Inc/data.h` has been archived as well because it is no longer referenced by the active build.
+## Current Architecture Notes
+- Active code is split into three coarse layers:
+  - hardware and IRQ base in `Src/`
+  - product behavior in `User/`
+  - cross-module contracts in `Inc/`
+- The active build no longer depends on `user.h` from any `.c` file under `Src/` or `User/`.
+- Several file-local helpers were tightened to `static` to reduce exported surface without changing behavior.
+- Display dead events and other zero-reference dead code have been removed where verified safe.
 
-## Refactor Notes
-- Earlier thin framework slices such as `app_foreground`, `app_hw`, `app_startup`, and the unused `app_state` cache have been collapsed or removed after their orchestration value dropped below their code-size and maintenance cost.
-- The temporary `app_internal.h` boundary has also been collapsed back into `user.h` after it stopped providing useful separation.
-- The active framework keeps only meaningful orchestration layers; business logic still lives in the existing `User/` modules until each module is refactored internally.
-- Keil-generated files under `MDK-ARM/Objects/` and `MDK-ARM/Listings/` plus local IDE state such as `Project.uvoptx` and `Project.uvguix.*` are now ignored and no longer part of normal source-history review.
+## Archived / Inactive Code
+- Historical or duplicate implementations live under `legacy/unused-source/`.
+- Archived code is not part of the active Keil target and should not be used as the source of truth.
+
+## Recent Refactor Checkpoints
+- `be72f12`: removed dead display events and narrowed low-level includes.
+- `c71f0b7`: reduced exported internal symbols in display and sleep modules.
+- `9790447`: removed active `.c -> user.h` umbrella-header dependency.
+- `0eb405f`: marked `Inc/user.h` as a compatibility-only umbrella header.
