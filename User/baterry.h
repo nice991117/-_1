@@ -16,9 +16,6 @@ typedef  struct
 	 u16   Bat_force_up_Cnt;
    u32   Bat_Leve_Data;	
 	 u8    Bat_Leve_Delay_Cnt;
-	 u16   Bat_ChargeIc_Up_Cnt;
-   u16   Bat_Charge_Up_Cnt;
-   u16   Bat_Charge_Error_Up_Cnt;
 	
 	 u16   Bat_Outloading_DowmTime;
 	 //u32   Bat_Out_Smok_Max_Time;
@@ -33,7 +30,6 @@ typedef  struct
 	
 	 u8    Usb_Full_Flag;
 	 u16    Usb_Full_Flag_Cnt;
-	 u8    Usb_Led_Twinkle_Cnt;
 	 u8    Usb_Paoma_Time;
    u8    Charge_Disp_Flg;
 	 u16   Usb_Disp_Full_Cnt;

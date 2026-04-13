@@ -97,10 +97,6 @@ __STATIC_INLINE void Usb_ResetChargeState(void)
 {
   BatInfo.Usb_Full_Flag = 0;
   BatInfo.Usb_Full_Flag_Cnt = 0;
-  BatInfo.Usb_Led_Twinkle_Cnt = 0;
-  BatInfo.Bat_ChargeIc_Up_Cnt = 0;
-  BatInfo.Bat_Charge_Up_Cnt = 0;
-  BatInfo.Bat_Charge_Error_Up_Cnt = 0;
   BatInfo.Bat_Leve_Cnt = 0;
   BatInfo.Ovp_En = 0;
 }
