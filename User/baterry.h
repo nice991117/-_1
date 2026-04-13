@@ -9,9 +9,7 @@ typedef  struct
 	 u16   Bat_Volt;
 	 u16   adc_value;
    u16   test_value_1v2;
-   u8    Bat_Low_Lock;
 	 u8    Bat_Leve;  
-   u8    Oil_Leve;
    u32   Oil_Time;
 	 u8    Bat_Leve_Last; 
    u16    Bat_Leve_Cnt;
@@ -23,8 +21,6 @@ typedef  struct
    u16   Bat_Charge_Error_Up_Cnt;
 	
 	 u16   Bat_Outloading_DowmTime;
-	
-	 u32   Bat_Mos_On_Time;   
 	 //u32   Bat_Out_Smok_Max_Time;
 	 //u32   Bat_Out_Smok_Max_Last_Time;
 	 u8    Bat_Down_En;
@@ -38,11 +34,8 @@ typedef  struct
 	 u8    Usb_Full_Flag;
 	 u16    Usb_Full_Flag_Cnt;
 	 u8    Usb_Led_Twinkle_Cnt;
-	 u8    Usb_Paoma_Cnt;
 	 u8    Usb_Paoma_Time;
    u8    Charge_Disp_Flg;
-	 u16   Usb_Disp_Long_Cnt;
-	 
 	 u16   Usb_Disp_Full_Cnt;
 	 
 	 
