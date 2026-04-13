@@ -38,8 +38,6 @@ const  u16 _t_list_digit_list_d1[]=
 
 BatInfoTypedef   BatInfo;
 
-volatile uint32_t Vref12_Buf;
-
 __STATIC_INLINE void Bat_RefreshActivityTimer(void)
 {
   SysInfo.Sleep_Time = 30;
@@ -66,9 +64,11 @@ __STATIC_INLINE void Bat_CommitLevelAfterDelay(u16 limit)
 
 void    Check_Ver12_Volt(void)
 {
+  uint32_t vref12_buf;
+
   //	BatInfo.test_value_1v2 = Adc_CalBatRef();
-	Vref12_Buf=(READ_REG(*((uint32_t *)(UID_BASE + 0x20U))));
-	BatInfo.test_value_1v2=((Vref12_Buf>>28)*1000)+(((Vref12_Buf>>24)&0x0f)*100)+(((Vref12_Buf>>20)&0x0f)*10)+((Vref12_Buf>>16)&0x0f);
+	vref12_buf=(READ_REG(*((uint32_t *)(UID_BASE + 0x20U))));
+	BatInfo.test_value_1v2=((vref12_buf>>28)*1000)+(((vref12_buf>>24)&0x0f)*100)+(((vref12_buf>>20)&0x0f)*10)+((vref12_buf>>16)&0x0f);
 	if((BatInfo.test_value_1v2>1250)||(BatInfo.test_value_1v2<1150))
 	{
 		BatInfo.test_value_1v2=1200;

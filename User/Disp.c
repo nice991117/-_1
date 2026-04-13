@@ -499,7 +499,7 @@ void   DISP_Deal(void)
 
 
 
-u8   Disp_Cycle_Cnt;
+static u8 Disp_Cycle_Cnt;
 
 
 

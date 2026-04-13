@@ -12,8 +12,6 @@
 
 //#define vref_int        (*(uint8_t *)(HAL_VREF_INT))        //存放参考电压整数部分
 //#define vref_dec        (*(uint8_t *)(HAL_VREF_DEC))        //存放参考电压小数部分
-float vref;               //参考电压值
-uint16_t	vref_LDO;
 
 static uint8_t Bcd2ToByte(uint8_t Value)
 {
@@ -26,6 +24,8 @@ static uint8_t Bcd2ToByte(uint8_t Value)
 uint16_t Adc_CalBatRef(void)
 {
 	uint8_t data_vref_int,data_vref_dec;
+	float vref;
+	uint16_t vref_LDO;
 
     data_vref_int = Bcd2ToByte(HAL_VREF_INT);
     data_vref_dec = Bcd2ToByte(HAL_VREF_DEC);

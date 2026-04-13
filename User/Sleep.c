@@ -3,11 +3,9 @@
 
 #include "ms32c001_ll_bus.h"
 
-u8 Sleep_Error;
+static u8 Sleep_Error;
 volatile u8 Wake_Interrupt_Flag= 0;
 
-
-u16   Atuo_Poweroff_Time;
 
 volatile uint8_t   Weak_Atuo_Flag;
 
@@ -216,7 +214,6 @@ __STATIC_INLINE void Sleep_SampleUsbBeforeStop(void)
 __STATIC_INLINE void Sleep_ResetWakeState(void)
 {
   Wake_Interrupt_Flag = 0;
-  Atuo_Poweroff_Time = 0;
   Weak_Atuo_Flag = 0;
 }
 
