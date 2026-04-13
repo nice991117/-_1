@@ -8,15 +8,13 @@
 typedef   struct
 {
 
-  u8   Sleep_Time;
+	u8   Sleep_Time;
 	u8   Time_100us;
   u8   Time_1ms;
-	u8   Time_2ms;
 	u8   Time_10ms;
 	u8   Time_100ms;
 	
 	u8   _1ms_Flag;
-	u8   _2ms_Flag;
 	u8   _10ms_Flag;
 	u8   _100ms_Flag;
 

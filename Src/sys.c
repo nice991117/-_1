@@ -1,6 +1,9 @@
 #include "sys.h"
 
-#include "user.h"
+#include "main.h"
+#include "gpio.h"
+#include "adc.h"
+#include "time.h"
 
 
 
