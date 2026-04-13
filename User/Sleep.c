@@ -112,7 +112,7 @@ __STATIC_INLINE void Sleep_InitWakeSources(void)
 
 
 
-void   Sleep_Gpio(void)
+static void   Sleep_Gpio(void)
 {
   LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_ALL);
 
@@ -142,7 +142,7 @@ void   Sleep_Gpio(void)
   * @param  无
   * @retval 无
   */
-void APP_EnterStop(void)
+static void APP_EnterStop(void)
 {
   /* Enable PWR clock */
   LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_PWR);

@@ -155,7 +155,7 @@ static void Get_OutGear_Data(void)
 	}
 }
 
-void  Get_OilDisp_Data(void)
+static void  Get_OilDisp_Data(void)
 {
 	if(BatInfo.Oil_Time > 120000)
 	{
