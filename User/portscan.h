@@ -9,19 +9,11 @@ typedef struct
   u8 Key_Num;
   u8 Key_Up_Cnt;
   u8 Key_Down_Cnt;
-  u32 Gear_Data_Map;
   u8 Mic_En_Cnt;
-  u8 Mic_Dis_Cnt;
-  u8 Key_En_Cnt;
-  u8 Key_Dis_Cnt;
   u8 Key_Clear_Cnt;
   u16 Key_Long_Cnt;
   u8 UsbIn_Delay_Cnt;
-  u8 HeatIn_Delay_Cnt;
   u8 UsbOut_Delay_Cnt;
-  u8 HeatOut_Delay_Cnt;
-  u8 Mic_Num;
-  u8 Clr_Mic_Num_Cnt;
   u8 Mic_En;
   u8 Key_En;
   u8 Key_Long_Flag;
@@ -29,8 +21,6 @@ typedef struct
   u8 Heat_En;
   u8 Heat_Dis_Cnt;
   u8 Heat_En_Cnt;
-  u8 Led_Switch;
-  u16 Led_Switch_Time;
 } ScanInfoTypedef;
 
 extern volatile ScanInfoTypedef ScanInfo;
