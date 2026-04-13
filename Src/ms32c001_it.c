@@ -107,14 +107,14 @@ __STATIC_INLINE void Tim14_UpdateOutputPwm(void)
 
 __STATIC_INLINE void Tim14_HandlePeriodicTicks(void)
 {
-  if(!Tim14_StepDivider(&SysInfo.Time_100us, 1))
+  if(!Tim14_StepDivider(&SysInfo.Time_100us, APP_CFG_SYS_TICK_100US_DIV))
   {
     return;
   }
 
   Tim14_UpdateOutputPwm();
 
-  if(Tim14_StepDivider(&SysInfo.Time_1ms, 10))
+  if(Tim14_StepDivider(&SysInfo.Time_1ms, APP_CFG_SYS_TICK_1MS_DIV))
   {
     SysInfo._1ms_Flag = 1;
 
@@ -123,11 +123,11 @@ __STATIC_INLINE void Tim14_HandlePeriodicTicks(void)
       R3_Ms--;
     }
 
-    if(Tim14_StepDivider(&SysInfo.Time_10ms, 10))
+    if(Tim14_StepDivider(&SysInfo.Time_10ms, APP_CFG_SYS_TICK_10MS_DIV))
     {
       SysInfo._10ms_Flag = 1;
 
-      if(Tim14_StepDivider(&SysInfo.Time_100ms, 10))
+      if(Tim14_StepDivider(&SysInfo.Time_100ms, APP_CFG_SYS_TICK_100MS_DIV))
       {
         SysInfo._100ms_Flag = 1;
         AppTasks_Queue100msSyncTick();

@@ -10,6 +10,10 @@
 #define APP_CFG_LPTIM_SLEEP_AUTORELOAD        512U
 #define APP_CFG_LPTIM_RESTART_DELAY_US        160U
 #define APP_CFG_SYS_ACTIVITY_HOLD_TICKS       30U
+#define APP_CFG_SYS_TICK_100US_DIV            1U
+#define APP_CFG_SYS_TICK_1MS_DIV              10U
+#define APP_CFG_SYS_TICK_10MS_DIV             10U
+#define APP_CFG_SYS_TICK_100MS_DIV            10U
 
 #define APP_CFG_OUT_DUTY_MAX                  100U
 #define APP_CFG_OUT_DUTY_MIN                  40U
