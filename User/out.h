@@ -27,9 +27,7 @@ typedef struct
   uint16_t Out1_Volt;
   uint8_t Smok_Time;
   uint16_t Set_Out_Volt;
-  uint8_t Short_Volt;
   uint8_t R_Mos1_Time;
-  uint8_t R_Mos2_Time;
 } OutInfoTypedef;
 
 extern volatile OutInfoTypedef OutInfo;

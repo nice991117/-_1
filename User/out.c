@@ -49,7 +49,6 @@ __STATIC_INLINE void Out_ConfigureStartOutput(void)
    Smok_Start_Bat_Leve_Deal();
    Set_Data();
    OUT_IO_DIGA_ATUO();
-   OutInfo.Short_Volt = 1;
 }
 
 __STATIC_INLINE u8 Out_CheckInitialHeat(void)
@@ -105,7 +104,6 @@ __STATIC_INLINE void Out_StartLoad(void)
    OutInfo.No_Heat_Cnt = 0;
    Get_Bat_Leve_Map();
    OutInfo.R_Mos1_Time = 0;
-   OutInfo.R_Mos2_Time = 0;
    SET_OUTLOAD;
    OutInfo.Out_Mos_Interrup_Ctr_Flag = 1;
 }
