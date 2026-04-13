@@ -23,6 +23,8 @@ static const u16 bat_thresholds[] = {
 };
 
 #define MAX_BAT_LEVEL (sizeof(bat_thresholds)/sizeof(bat_thresholds[0]))
+#define BAT_THRESHOLD_SEARCH_MIN_INDEX  1U
+#define BAT_THRESHOLD_SEARCH_MAX_INDEX  (APP_CFG_BAT_LEVEL_MAX - 1U)
 
 //static inline u8 bat_min(u8 a, u8 b) {
 //    return (a < b) ? a : b;
@@ -67,6 +69,17 @@ __STATIC_INLINE void Bat_CommitLevelAfterDelay(u16 limit)
     BatInfo.Bat_Leve = BatInfo.Bat_Leve_Last;
     BatInfo.Bat_Chrg_Up_OnlyFlg = 0;
   }
+}
+
+__STATIC_INLINE void Bat_SyncLevelNow(void)
+{
+  BatInfo.Bat_Leve = BatInfo.Bat_Leve_Last;
+}
+
+__STATIC_INLINE void Bat_RequestLevelUp(void)
+{
+  BatInfo.Bat_Leve_Last++;
+  BatInfo.Bat_Chrg_Up_OnlyFlg = 1;
 }
 
 void    Check_Ver12_Volt(void)
@@ -151,8 +164,8 @@ void Get_Power_Rest_BatLeve(void)
 //          break;
 //        }
 //      }
-			  uint8_t low = 1;
-        uint8_t high = 98;
+			  uint8_t low = BAT_THRESHOLD_SEARCH_MIN_INDEX;
+        uint8_t high = BAT_THRESHOLD_SEARCH_MAX_INDEX;
         
         while(low <= high) {
             uint8_t mid = (low + high) / 2;
@@ -164,7 +177,7 @@ void Get_Power_Rest_BatLeve(void)
         }
         BatInfo.Bat_Leve_Last = low;
     }
-    BatInfo.Bat_Leve=BatInfo.Bat_Leve_Last;
+    Bat_SyncLevelNow();
 }
 
 
@@ -190,7 +203,7 @@ void     Smok_Start_Bat_Leve_Deal(void)
 							}
             }
           }
-          BatInfo.Bat_Leve = BatInfo.Bat_Leve_Last;
+          Bat_SyncLevelNow();
 			}
 }
 
@@ -233,8 +246,7 @@ void   Get_Bat_Leve(void)
 				{
 					if(BatInfo.Bat_Chrg_Up_OnlyFlg == 0)
           {
-             BatInfo.Bat_Leve_Last++;
-             BatInfo.Bat_Chrg_Up_OnlyFlg = 1;
+             Bat_RequestLevelUp();
           }
 				}
 				if(BatInfo.Bat_Leve < APP_CFG_BAT_LEVEL_MAX)
@@ -243,16 +255,14 @@ void   Get_Bat_Leve(void)
           {
            if (BatInfo.Bat_Volt >= bat_thresholds[BatInfo.Bat_Leve] + APP_CFG_BAT_CHARGE_STEP_HYST_MV)
            {
-             BatInfo.Bat_Leve_Last++;
-             BatInfo.Bat_Chrg_Up_OnlyFlg = 1;
+             Bat_RequestLevelUp();
            }
 					 else
 					 {
 					    if(++BatInfo.Bat_force_up_Cnt > APP_CFG_BAT_FORCE_UP_TICKS)
 							{
 									BatInfo.Bat_force_up_Cnt = 0;
-                  BatInfo.Bat_Leve_Last++;
-                  BatInfo.Bat_Chrg_Up_OnlyFlg = 1;								
+                  Bat_RequestLevelUp();
 							}
 					 }
           }
@@ -300,7 +310,6 @@ void   Get_Bat_Leve(void)
 			}
 	}
 }
-
 
 
 
