@@ -14,7 +14,7 @@
 float vref;               //参考电压值
 uint16_t	vref_LDO;
 
-uint8_t Bcd2ToByte(uint8_t Value)
+static uint8_t Bcd2ToByte(uint8_t Value)
 {
     uint32_t tmp = 0U;
 
@@ -92,7 +92,7 @@ void adc_init(void)
 }
 
 
-void adc_enable(void)
+static void adc_enable(void)
 {
     //使能ADC
     LL_ADC_Enable(ADC1);
@@ -100,7 +100,7 @@ void adc_enable(void)
 }
 
 //单通道，配置通道前不能使能ADC
-void adc_channel_config(uint8_t channel)
+static void adc_channel_config(uint8_t channel)
 {
     switch (channel)
     {
@@ -149,10 +149,6 @@ void adc_channel_config(uint8_t channel)
 
 }
 //开启转换
-void adc_start(void)
-{
-    LL_ADC_REG_StartConversion(ADC1);
-}
 void adc_disable(void)
 {
     LL_ADC_Disable(ADC1);
