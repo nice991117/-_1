@@ -52,7 +52,7 @@ __STATIC_INLINE void Bat_RefreshActivityTimer(void)
 
 __STATIC_INLINE u8 Bat_IsUsbChargeRising(void)
 {
-  return (CHRG_IO && BatInfo.Bat_Leve < 99);
+  return (CHRG_IO && BatInfo.Bat_Leve < APP_CFG_BAT_LEVEL_MAX);
 }
 
 __STATIC_INLINE void Bat_CommitLevelAfterDelay(u16 limit)
@@ -76,9 +76,9 @@ void    Check_Ver12_Volt(void)
   //	BatInfo.test_value_1v2 = Adc_CalBatRef();
 	vref12_buf=(READ_REG(*((uint32_t *)(UID_BASE + 0x20U))));
 	BatInfo.test_value_1v2=((vref12_buf>>28)*1000)+(((vref12_buf>>24)&0x0f)*100)+(((vref12_buf>>20)&0x0f)*10)+((vref12_buf>>16)&0x0f);
-	if((BatInfo.test_value_1v2>1250)||(BatInfo.test_value_1v2<1150))
+	if((BatInfo.test_value_1v2 > APP_CFG_BAT_VREF_MAX_MV) || (BatInfo.test_value_1v2 < APP_CFG_BAT_VREF_MIN_MV))
 	{
-		BatInfo.test_value_1v2=1200;
+		BatInfo.test_value_1v2 = APP_CFG_BAT_VREF_DEFAULT_MV;
 	}
 }
 
@@ -133,13 +133,13 @@ void Get_Power_Rest_BatLeve(void)
 {
   //u8	Temp = 1;
 		BatVoltage();
-    if(BatInfo.Bat_Volt <= 3300)
+    if(BatInfo.Bat_Volt <= APP_CFG_BAT_REST_EMPTY_MV)
     {
       BatInfo.Bat_Leve_Last = 0;
     }/* 边界保护 */
-    else if(BatInfo.Bat_Volt >= 4100)
+    else if(BatInfo.Bat_Volt >= APP_CFG_BAT_REST_FULL_MV)
     {
-      BatInfo.Bat_Leve_Last = 99;
+      BatInfo.Bat_Leve_Last = APP_CFG_BAT_LEVEL_MAX;
     }
     else
     {
@@ -204,7 +204,7 @@ void   Get_Bat_Leve(void)
 {
    if(OUTLOAD)
 	 {    
-			BatInfo.Bat_Leve_Delay_Cnt = 25;
+			BatInfo.Bat_Leve_Delay_Cnt = APP_CFG_BAT_OUTLOAD_DELAY_TICKS;
 		  if(BatInfo.Bat_Leve > 1)
 			{
 		    if(BatInfo.Bat_Outloading_DowmTime < APP_CFG_BAT_OUTLOAD_DOWN_MAXTIME){BatInfo.Bat_Outloading_DowmTime++;}
@@ -237,18 +237,18 @@ void   Get_Bat_Leve(void)
              BatInfo.Bat_Chrg_Up_OnlyFlg = 1;
           }
 				}
-				if(BatInfo.Bat_Leve < 99)
+				if(BatInfo.Bat_Leve < APP_CFG_BAT_LEVEL_MAX)
 				{
           if(BatInfo.Bat_Chrg_Up_OnlyFlg == 0)
           {
-           if (BatInfo.Bat_Volt >= bat_thresholds[BatInfo.Bat_Leve] + 50)
+           if (BatInfo.Bat_Volt >= bat_thresholds[BatInfo.Bat_Leve] + APP_CFG_BAT_CHARGE_STEP_HYST_MV)
            {
              BatInfo.Bat_Leve_Last++;
              BatInfo.Bat_Chrg_Up_OnlyFlg = 1;
            }
 					 else
 					 {
-					    if(++BatInfo.Bat_force_up_Cnt >30000)
+					    if(++BatInfo.Bat_force_up_Cnt > APP_CFG_BAT_FORCE_UP_TICKS)
 							{
 									BatInfo.Bat_force_up_Cnt = 0;
                   BatInfo.Bat_Leve_Last++;
@@ -272,11 +272,11 @@ void   Get_Bat_Leve(void)
 				{
 					if(Bat_IsUsbChargeRising())
 					{
-            Bat_CommitLevelAfterDelay(50);//5s
+            Bat_CommitLevelAfterDelay(APP_CFG_BAT_COMMIT_FAST_TICKS);//5s
 					}
 					else
 					{
-            Bat_CommitLevelAfterDelay(365);//36.5s
+            Bat_CommitLevelAfterDelay(APP_CFG_BAT_COMMIT_SLOW_TICKS);//36.5s
 				  }
 				}
 				else

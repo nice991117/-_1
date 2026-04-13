@@ -12,8 +12,27 @@
 
 #define APP_CFG_OUT_DUTY_MAX                  100U
 #define APP_CFG_OUT_DUTY_MIN                  40U
+#define APP_CFG_OUT_SMOKE_TIME_TICKS          80U
+#define APP_CFG_OUT_START_BAT_LOW_MV          3300U
+#define APP_CFG_OUT_START_LOAD_ADC_MIN        3820U
+#define APP_CFG_OUT_TARGET_MV_ECO             2950U
+#define APP_CFG_OUT_TARGET_MV_BOOST           3150U
+#define APP_CFG_OUT_RUN_LOAD_ADC_MIN          3200U
+#define APP_CFG_OUT_RUN_BAT_LOW_MV            2800U
+#define APP_CFG_OUT_RUN_BAT_LOW_TICKS         5U
 
 #define APP_CFG_BAT_OUTLOAD_DOWN_MAXTIME      50U
+#define APP_CFG_BAT_LEVEL_MAX                 99U
+#define APP_CFG_BAT_REST_EMPTY_MV             3300U
+#define APP_CFG_BAT_REST_FULL_MV              4100U
+#define APP_CFG_BAT_VREF_MIN_MV               1150U
+#define APP_CFG_BAT_VREF_MAX_MV               1250U
+#define APP_CFG_BAT_VREF_DEFAULT_MV           1200U
+#define APP_CFG_BAT_OUTLOAD_DELAY_TICKS       25U
+#define APP_CFG_BAT_CHARGE_STEP_HYST_MV       50U
+#define APP_CFG_BAT_FORCE_UP_TICKS            30000U
+#define APP_CFG_BAT_COMMIT_FAST_TICKS         50U
+#define APP_CFG_BAT_COMMIT_SLOW_TICKS         365U
 
 #define APP_CFG_SLEEP_USB_PRESENT_MV          300U
 

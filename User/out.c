@@ -42,7 +42,7 @@ __STATIC_INLINE void Out_PrepareStartState(void)
 __STATIC_INLINE u8 Out_CheckStartBattery(void)
 {
    BatVoltage();
-   if(BatInfo.Bat_Volt <= 3300 || !BatInfo.Bat_Leve)
+   if(BatInfo.Bat_Volt <= APP_CFG_OUT_START_BAT_LOW_MV || !BatInfo.Bat_Leve)
    {
       BatInfo.Bat_Leve = BatInfo.Bat_Leve_Last = 0;
       Disp_Bat_Low;
@@ -68,7 +68,7 @@ __STATIC_INLINE u8 Out_CheckInitialHeat(void)
    while(R3_Ms && wait_guard--)
    {
       OutInfo.Out_Adc_Volt = GetADCValue(OUT1_CHANNEL);
-      if(OutInfo.Out_Adc_Volt <= 3820)
+      if(OutInfo.Out_Adc_Volt <= APP_CFG_OUT_START_LOAD_ADC_MIN)
       {
          Disp_Low_Heat;
          MOS1_OFF;
@@ -89,18 +89,18 @@ __STATIC_INLINE u8 Out_CheckInitialHeat(void)
 
 __STATIC_INLINE void Out_StartLoad(void)
 {
-   OutInfo.Smok_Time = 80;
+   OutInfo.Smok_Time = APP_CFG_OUT_SMOKE_TIME_TICKS;
    OutInfo.Out_Pwm_Cycle = 0;
    OutInfo.Out1_Pwm_Duty = APP_CFG_OUT_DUTY_MAX;
    MOS1_ON;
 
    if(Out_Mode == 0)
    {
-      OutInfo.Set_Out_Volt = 2950;
+      OutInfo.Set_Out_Volt = APP_CFG_OUT_TARGET_MV_ECO;
    }
    else
    {
-      OutInfo.Set_Out_Volt = 3150;
+      OutInfo.Set_Out_Volt = APP_CFG_OUT_TARGET_MV_BOOST;
    }
 
    Breath_En();
@@ -149,7 +149,7 @@ __STATIC_INLINE u8 Out_CheckRunningHeat(void)
    if(OutInfo.R_Mos1_Time > 1)
    {
       OutInfo.Out_Adc_Volt = GetADCValue(OUT1_CHANNEL);
-      if((OutInfo.R_Mos1_Time > 1) && (OutInfo.Out_Adc_Volt < 3200))
+      if((OutInfo.R_Mos1_Time > 1) && (OutInfo.Out_Adc_Volt < APP_CFG_OUT_RUN_LOAD_ADC_MIN))
       {
          Disp_Low_Heat;
          return 0;
@@ -182,12 +182,12 @@ __STATIC_INLINE u8 Out_UpdateDutyControl(void)
    SEG_ALL_IN;
    BatVoltage();
 
-   if(BatInfo.Bat_Volt <= 2800)
+   if(BatInfo.Bat_Volt <= APP_CFG_OUT_RUN_BAT_LOW_MV)
    {
       OutInfo.Bat_Low_Cnt++;
    }
 
-   if(OutInfo.Bat_Low_Cnt >= 5)
+   if(OutInfo.Bat_Low_Cnt >= APP_CFG_OUT_RUN_BAT_LOW_TICKS)
    {
       OutInfo.Bat_Low_Cnt = 0;
       BatInfo.Bat_Leve = BatInfo.Bat_Leve_Last = 0;
