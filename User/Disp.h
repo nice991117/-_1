@@ -258,13 +258,6 @@ typedef   struct
 	uint32_t   Breath_Data;
   uint32_t   Breath_Dis_Data;
 	
-	uint8_t    Breath1_En;
-	uint8_t    Breath1_Count;
-	uint8_t    Breath1_Cycle;
-	uint8_t    Breath1_Duty;
-	uint16_t    Breath1_LM;
-	uint8_t    Breath1_Num;
-	
 
 	
 }Dispinfotypedef;

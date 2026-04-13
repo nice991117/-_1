@@ -130,7 +130,6 @@ void Breath_En(void)
 void Breath_Disp(void)
 {
   Dispinfo.Breath_Num = 0;Dispinfo.Breath_LM = 0;Dispinfo.Breath_Duty = 0;Dispinfo.Breath_Count = 0;Dispinfo.Breath_En = 0;
-	Dispinfo.Breath1_Num = 0;Dispinfo.Breath1_LM = 0;Dispinfo.Breath1_Cycle = 0;Dispinfo.Breath1_Count = 0;Dispinfo.Breath1_En = 0;
 }
 
 
@@ -587,7 +586,6 @@ void   Disp_Driver(void)
    }
  } 
 }
-
 
 
 
