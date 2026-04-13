@@ -1,4 +1,3 @@
-#include "base_types.h"
 #include "app.h"
 #include "app_tasks.h"
 #include "main.h"
