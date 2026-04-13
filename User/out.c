@@ -20,7 +20,6 @@ __STATIC_INLINE u8 Out_IsStartBlocked(void)
 __STATIC_INLINE void Out_PrepareStartState(void)
 {
    OutInfo.Out_Mos_Interrup_Ctr_Flag = 0;
-   Ledinfo.Led_Num = 0;
    Dispinfo.Disp_Num = 0;
    MOS1_OFF;
    Dispinfo.Disp_Task = Idle;
@@ -97,10 +96,6 @@ __STATIC_INLINE void Out_StartLoad(void)
    }
 
    Breath_En();
-   Dispinfo.sys_led_display_isr_cnt = 1;
-   Dispinfo.sys_Display_Cnt = 1;
-   Dispinfo.sys_Display_Oil_Cnt = 1;
-   Dispinfo.Disp_Out_Data = 0;
    OutInfo.Bat_Low_Cnt = 0;
    Get_Bat_Leve_Map();
    OutInfo.R_Mos1_Time = 0;

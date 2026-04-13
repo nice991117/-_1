@@ -228,15 +228,9 @@ typedef enum{
 
 typedef   struct 
 {
-	uint8_t   No_Disp_En;
 	uint8_t   No_Disp_State;
 	uint8_t   Disp_EN;
-  uint8_t   Disp_Breath_En;
-	uint8_t   Disp_Dis;
 	uint8_t   Disp_offset;
-  uint8_t   sys_led_display_isr_cnt;
-  uint8_t   sys_Display_Cnt;
-  uint8_t   sys_Display_Oil_Cnt;
   
 //	u32   Disp_Data1;
 	
@@ -247,7 +241,6 @@ typedef   struct
 	uint16_t   Disp_High_Time;
 	uint32_t   Disp_Data;
   uint32_t   Disp_Data_1;
-	uint32_t   Disp_Out_Data;
 	uint32_t   Disp_OutGear_Data;
 	uint8_t    Disp_Warning_En;  //浜伅璀﹀憡浣胯兘
 	uint8_t    Disp_Error_En;    //鏄剧ず鎶ヨ浣胯�?	
@@ -270,35 +263,13 @@ typedef   struct
 	uint8_t    Breath1_Cycle;
 	uint8_t    Breath1_Duty;
 	uint16_t    Breath1_LM;
-	uint16_t    Breath1_Const;//甯镐寒鏃堕棿
 	uint8_t    Breath1_Num;
 	
-	uint32_t   Breath1_Data;
-  uint32_t   Breath1_Dis_Data;
 
 	
 }Dispinfotypedef;
 
 
-typedef   struct 
-{	
-	uint8_t    Led_Num;
-  uint16_t   Led_Low;
-  uint16_t   Led_Hig;
-  uint16_t   Led_Time;
-  uint8_t    Led_Map;
-
-  uint8_t    Led_Gear_Data;
-	
-  uint8_t    Led_Breath_Num;
-  uint8_t    Led_Breath_En;
-  uint8_t    Led_Breath_Cycle;
-  uint8_t    Led_Breath_Count;
-  uint8_t    Led_Breath_Duty;
-  uint8_t    Led_Breath_Lm;
-  uint8_t    Led_Breath_Map;
-	
-}Ledinfotypedef;
 
 
 enum
@@ -312,7 +283,6 @@ enum
 
 
 extern volatile Dispinfotypedef    Dispinfo;
-extern volatile Ledinfotypedef     Ledinfo;
 
 
 

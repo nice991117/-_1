@@ -4,8 +4,6 @@
 
 volatile Dispinfotypedef    Dispinfo;
 
-volatile Ledinfotypedef     Ledinfo;
-
 #define   PREATH_PAOMA_MAX      11
 
 __STATIC_INLINE void Disp_RefreshActivityTimer(void)
@@ -589,7 +587,6 @@ void   Disp_Driver(void)
    }
  } 
 }
-
 
 
 
