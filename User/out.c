@@ -61,10 +61,10 @@ __STATIC_INLINE void Out_ConfigureStartOutput(void)
 
 __STATIC_INLINE u8 Out_CheckInitialHeat(void)
 {
-   u32 wait_guard = 50000U;
+   u32 wait_guard = APP_CFG_OUT_START_WAIT_GUARD;
 
    MOS1_ON;
-   R3_Ms = 2;
+   R3_Ms = APP_CFG_OUT_START_SETTLE_TICKS;
    while(R3_Ms && wait_guard--)
    {
       OutInfo.Out_Adc_Volt = GetADCValue(OUT1_CHANNEL);
@@ -146,10 +146,10 @@ __STATIC_INLINE u8 Out_HandleStartRequest(void)
 
 __STATIC_INLINE u8 Out_CheckRunningHeat(void)
 {
-   if(OutInfo.R_Mos1_Time > 1)
+   if(OutInfo.R_Mos1_Time > APP_CFG_OUT_RUN_R_MOS_VALID_TICKS)
    {
       OutInfo.Out_Adc_Volt = GetADCValue(OUT1_CHANNEL);
-      if((OutInfo.R_Mos1_Time > 1) && (OutInfo.Out_Adc_Volt < APP_CFG_OUT_RUN_LOAD_ADC_MIN))
+      if((OutInfo.R_Mos1_Time > APP_CFG_OUT_RUN_R_MOS_VALID_TICKS) && (OutInfo.Out_Adc_Volt < APP_CFG_OUT_RUN_LOAD_ADC_MIN))
       {
          Disp_Low_Heat;
          return 0;
@@ -199,7 +199,7 @@ __STATIC_INLINE u8 Out_UpdateDutyControl(void)
    Dispinfo.No_Disp_State = 0;
    OutInfo.Out1_Volt = (u32)OutInfo.Out_Adc_Volt * BatInfo.Bat_Volt >> 12;
 
-   if(OutInfo.Out1_Volt >= 2000)
+   if(OutInfo.Out1_Volt >= APP_CFG_OUT_VOLT_CONTROL_MIN_MV)
    {
       OutInfo.Out_Pwm_Duty_Temp = (u32)OutInfo.Set_Out_Volt * 100ul / OutInfo.Out1_Volt;
 

@@ -88,7 +88,7 @@ __STATIC_INLINE void Tim14_UpdateOutputPwm(void)
   if(OutInfo.Out_Pwm_Cycle <= OutInfo.Out1_Pwm_Duty)
   {
     MOS1_ON;
-    if(OutInfo.R_Mos1_Time < 10)
+    if(OutInfo.R_Mos1_Time < APP_CFG_OUT_PWM_R_MOS_MAX_TICKS)
     {
       OutInfo.R_Mos1_Time++;
     }
@@ -99,7 +99,7 @@ __STATIC_INLINE void Tim14_UpdateOutputPwm(void)
     OutInfo.R_Mos1_Time = 0;
   }
 
-  if(OutInfo.Out_Pwm_Cycle == 20)
+  if(OutInfo.Out_Pwm_Cycle == APP_CFG_OUT_PWM_SAMPLE_CYCLE)
   {
     OutInfo.Out_Duty_Main_Deal_Flag = 1;
   }

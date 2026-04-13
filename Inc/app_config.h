@@ -14,6 +14,8 @@
 #define APP_CFG_OUT_DUTY_MAX                  100U
 #define APP_CFG_OUT_DUTY_MIN                  40U
 #define APP_CFG_OUT_SMOKE_TIME_TICKS          80U
+#define APP_CFG_OUT_START_SETTLE_TICKS        2U
+#define APP_CFG_OUT_START_WAIT_GUARD          50000U
 #define APP_CFG_OUT_START_BAT_LOW_MV          3300U
 #define APP_CFG_OUT_START_LOAD_ADC_MIN        3820U
 #define APP_CFG_OUT_TARGET_MV_ECO             2950U
@@ -21,6 +23,10 @@
 #define APP_CFG_OUT_RUN_LOAD_ADC_MIN          3200U
 #define APP_CFG_OUT_RUN_BAT_LOW_MV            2800U
 #define APP_CFG_OUT_RUN_BAT_LOW_TICKS         5U
+#define APP_CFG_OUT_RUN_R_MOS_VALID_TICKS     1U
+#define APP_CFG_OUT_PWM_R_MOS_MAX_TICKS       10U
+#define APP_CFG_OUT_PWM_SAMPLE_CYCLE          20U
+#define APP_CFG_OUT_VOLT_CONTROL_MIN_MV       2000U
 
 #define APP_CFG_BAT_OUTLOAD_DOWN_MAXTIME      50U
 #define APP_CFG_BAT_LEVEL_MAX                 99U
