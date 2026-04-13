@@ -207,10 +207,6 @@ void   Get_Bat_Leve(void)
 //		    	BatInfo.Bat_Leve_Last--;
 //		    	BatInfo.Bat_Leve = BatInfo.Bat_Leve_Last;
 		    }
-				if(BatInfo.Bat_Outloading_DowmTime == BAT_DOWM_MINTIME)
-				{
-				  BatInfo.git  = 1;	
-				}
 		  }
 			return; 
 	 }
