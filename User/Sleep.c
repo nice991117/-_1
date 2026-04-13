@@ -217,40 +217,6 @@ __STATIC_INLINE void Sleep_CheckWakeInputsBeforeStop(void)
   }
 }
 
-__STATIC_INLINE void Sleep_RunLptimStopCycle(void)
-{
-  adc_disable();
-  LL_IWDG_ReloadCounter(IWDG);
-  APP_ConfigLptim();
-  LL_LPTIM_ClearFLAG_ARRM(LPTIM);
-
-  APP_EnterStop();
-
-  LL_LPTIM_ClearFLAG_ARRM(LPTIM);
-  LL_IWDG_ReloadCounter(IWDG);
-  LL_LPM_EnableSleep();
-}
-
-__STATIC_INLINE u8 Sleep_ShouldContinueLptimSleep(void)
-{
-  if(Wake_Interrupt_Flag || !Weak_Atuo_Flag)
-  {
-    return 0;
-  }
-
-  Wake_Interrupt_Flag = 0;
-  Weak_Atuo_Flag = 0;
-  Get_Usb_Ad();
-  Sleep_UpdateUsbPresentFlag(&Sleep_UsbPresentAfterWake);
-
-  if(Sleep_UsbPresentBeforeStop != Sleep_UsbPresentAfterWake)
-  {
-    return 0;
-  }
-
-  return 1;
-}
-
 static void enter_stop(void)
 {
   LL_TIM_DisableCounter(TIM1);
@@ -292,8 +258,27 @@ static void enter_stop(void)
   {
     do
     {
-      Sleep_RunLptimStopCycle();
-    } while(Sleep_ShouldContinueLptimSleep());
+      adc_disable();
+      LL_IWDG_ReloadCounter(IWDG);
+      APP_ConfigLptim();
+      LL_LPTIM_ClearFLAG_ARRM(LPTIM);
+
+      APP_EnterStop();
+
+      LL_LPTIM_ClearFLAG_ARRM(LPTIM);
+      LL_IWDG_ReloadCounter(IWDG);
+      LL_LPM_EnableSleep();
+
+      if(Wake_Interrupt_Flag || !Weak_Atuo_Flag)
+      {
+        break;
+      }
+
+      Wake_Interrupt_Flag = 0;
+      Weak_Atuo_Flag = 0;
+      Get_Usb_Ad();
+      Sleep_UpdateUsbPresentFlag(&Sleep_UsbPresentAfterWake);
+    } while(Sleep_UsbPresentBeforeStop == Sleep_UsbPresentAfterWake);
   }
 
   LL_IWDG_ReloadCounter(IWDG);
