@@ -1,3 +1,5 @@
+#include "Lptime.h"
+
 #include "user.h"
 
 #define LPTIM_SLEEP_AUTORELOAD          512U
