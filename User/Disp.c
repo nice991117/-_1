@@ -204,7 +204,6 @@ void   Breath_Deal(void)
 						{
 								if(Dispinfo.Breath_Num)
 								{
-									Dispinfo.Breath_LM = 1;
 									Dispinfo.Breath_LM = 0;
 									Dispinfo.Breath_Duty = 0;
 									Dispinfo.Breath_Num++;
@@ -241,7 +240,6 @@ void   Breath_Deal(void)
 								
 								if(Dispinfo.Breath_Num)
 								{
-									Dispinfo.Breath_LM = 0;
 									Dispinfo.Breath_LM = 1;
 									Dispinfo.Breath_Duty = Dispinfo.Breath_Count;
 									Dispinfo.Breath_Num++;
@@ -593,6 +591,5 @@ void   Disp_Driver(void)
    }
  } 
 }
-
 
 
