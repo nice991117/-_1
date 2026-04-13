@@ -1,3 +1,4 @@
+#include "baterry.h"
 #include "user.h"
 
 // 电池电压阈值表（示例值，需根据实际校准）

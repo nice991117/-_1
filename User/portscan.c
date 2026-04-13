@@ -1,3 +1,4 @@
+#include "portscan.h"
 #include "user.h"
 
 
