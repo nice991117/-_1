@@ -154,21 +154,6 @@ static void   Sleep_Gpio(void)
   * @param  无
   * @retval 无
   */
-static void APP_EnterStop(void)
-{
-  /* Enable PWR clock */
-  LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_PWR);
-  /* STOP mode with low power regulator ON */
-  LL_PWR_SetLprMode(LL_PWR_LPR_MODE_LPR);
-  /* SRAM retention voltage aligned with digital LDO output */
-  LL_PWR_SetStopModeSramVoltCtrl(LL_PWR_SRAM_RETENTION_VOLT_CTRL_LDO);
-  /* Enter DeepSleep mode */
-  LL_LPM_EnableDeepSleep();
-  /* Request Wait For interrupt */
-  __WFI();
-  LL_LPM_EnableSleep();
-}
-
 __STATIC_INLINE void Sleep_UpdateUsbPresentFlag(u8 *usb_present_flag)
 {
   if(BatInfo.Usb_Ad_Volt >= APP_CFG_SLEEP_USB_PRESENT_MV)
@@ -181,41 +166,6 @@ __STATIC_INLINE void Sleep_UpdateUsbPresentFlag(u8 *usb_present_flag)
   }
 }
 
-
-__STATIC_INLINE void Sleep_CheckWakeInputsBeforeStop(void)
-{
-  if(MIC_IO)
-  {
-    if(!ScanInfo.Mic_En)
-    {
-      Sleep_Error = 1;
-    }
-  }
-
-  if(!KEY_IO)
-  {
-    if(!ScanInfo.Key_En)
-    {
-      Sleep_Error = 1;
-    }
-  }
-
-  if(!CHRG_IO)
-  {
-    if(!USBIN)
-    {
-      Sleep_Error = 1;
-    }
-  }
-
-  if(!HEAT_1_IO)
-  {
-    if(!ScanInfo.Heat_En)
-    {
-      Sleep_Error = 1;
-    }
-  }
-}
 
 static void enter_stop(void)
 {
@@ -250,7 +200,37 @@ static void enter_stop(void)
   Sleep_Gpio();
   Wake_Interrupt_Flag = 0;
   Weak_Atuo_Flag = 0;
-  Sleep_CheckWakeInputsBeforeStop();
+  if(MIC_IO)
+  {
+    if(!ScanInfo.Mic_En)
+    {
+      Sleep_Error = 1;
+    }
+  }
+
+  if(!KEY_IO)
+  {
+    if(!ScanInfo.Key_En)
+    {
+      Sleep_Error = 1;
+    }
+  }
+
+  if(!CHRG_IO)
+  {
+    if(!USBIN)
+    {
+      Sleep_Error = 1;
+    }
+  }
+
+  if(!HEAT_1_IO)
+  {
+    if(!ScanInfo.Heat_En)
+    {
+      Sleep_Error = 1;
+    }
+  }
 
   CLEAR_BIT(SysTick->CTRL, SysTick_CTRL_TICKINT_Msk);
 
@@ -263,7 +243,12 @@ static void enter_stop(void)
       APP_ConfigLptim();
       LL_LPTIM_ClearFLAG_ARRM(LPTIM);
 
-      APP_EnterStop();
+      LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_PWR);
+      LL_PWR_SetLprMode(LL_PWR_LPR_MODE_LPR);
+      LL_PWR_SetStopModeSramVoltCtrl(LL_PWR_SRAM_RETENTION_VOLT_CTRL_LDO);
+      LL_LPM_EnableDeepSleep();
+      __WFI();
+      LL_LPM_EnableSleep();
 
       LL_LPTIM_ClearFLAG_ARRM(LPTIM);
       LL_IWDG_ReloadCounter(IWDG);
