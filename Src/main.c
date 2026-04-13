@@ -1,6 +1,5 @@
 #include <stdint.h>
 
-#include "main.h"
 #include "app.h"
 
 int main(void)
