@@ -2,6 +2,7 @@
 
 #include "Disp.h"
 #include "adc.h"
+#include "app_config.h"
 #include "main.h"
 #include "portscan.h"
 #include "sys.h"
@@ -299,7 +300,6 @@ void   Get_Bat_Leve(void)
 			}
 	}
 }
-
 
 
 

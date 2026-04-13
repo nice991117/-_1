@@ -1,6 +1,7 @@
 #include "Disp.h"
 #include "baterry.h"
 #include "boot_data.h"
+#include "app_config.h"
 #include "main.h"
 #include "out.h"
 #include "portscan.h"
@@ -425,11 +426,11 @@ void   DISP_Deal(void)
 		Disp_RefreshActivityTimer();
 	  if(!BatInfo.Ovp_En)
     {
-      if (BatInfo.Usb_Ad_Volt >= 1150)
+      if (BatInfo.Usb_Ad_Volt >= APP_CFG_DISP_USB_OVP_ENTER_MV)
       {
         if (CHRG_IO)
         {
-          if (++BatInfo.OvpOn_Cnt >= 50)
+          if (++BatInfo.OvpOn_Cnt >= APP_CFG_DISP_USB_OVP_DEBOUNCE_TICKS)
           {
             BatInfo.OvpOn_Cnt = 0;
             BatInfo.Ovp_En = 1;
@@ -441,9 +442,9 @@ void   DISP_Deal(void)
     }
     else
     {
-      if (!CHRG_IO || BatInfo.Usb_Ad_Volt < 1000)
+      if (!CHRG_IO || BatInfo.Usb_Ad_Volt < APP_CFG_DISP_USB_OVP_EXIT_MV)
       {
-        if (++BatInfo.OvpOff_Cnt >= 50)
+        if (++BatInfo.OvpOff_Cnt >= APP_CFG_DISP_USB_OVP_DEBOUNCE_TICKS)
         {
           BatInfo.OvpOff_Cnt = 0;
           BatInfo.Ovp_En = 0;
@@ -456,19 +457,20 @@ void   DISP_Deal(void)
      Get_Bat_Leve_Map();
 		 if(!BatInfo.Usb_Full_Flag)
 		 {
-				  if((Bat_Leve >= 9 && BatInfo.Bat_Volt >= 4100)||(Bat_Leve >= 9 && CHRG_IO))
+				  if((Bat_Leve >= APP_CFG_DISP_USB_FULL_LEVEL && BatInfo.Bat_Volt >= APP_CFG_DISP_USB_FULL_MV)||
+				     (Bat_Leve >= APP_CFG_DISP_USB_FULL_LEVEL && CHRG_IO))
 					{
-						if(++BatInfo.Usb_Full_Flag_Cnt >3000)
+						if(++BatInfo.Usb_Full_Flag_Cnt > APP_CFG_DISP_USB_FULL_DELAY_TICKS)
 						{
 							BatInfo.Usb_Full_Flag_Cnt= 0;
 							
 							BatInfo.Usb_Full_Flag = 1;
-							BatInfo.Usb_Disp_Full_Cnt = 500;
+							BatInfo.Usb_Disp_Full_Cnt = APP_CFG_DISP_USB_FULL_HOLD_TICKS;
 							return;
 						}
 					}
 					Dispinfo.Disp_Usb_Data = BatInfo.Bat_Leve_Data|Dispinfo.Disp_OutGear_Data|Dispinfo.Disp_Oil_Data;
-					if(BatInfo.Usb_Paoma_Time < 50)
+					if(BatInfo.Usb_Paoma_Time < APP_CFG_DISP_USB_BLINK_TICKS)
           {
 					  BatInfo.Usb_Paoma_Time++;
             Dispinfo.Disp_Usb_Data = Disp_ApplyChargeBlinkMask(Dispinfo.Disp_Usb_Data);
@@ -591,7 +593,6 @@ void   Disp_Driver(void)
    }
  } 
 }
-
 
 
 

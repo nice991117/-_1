@@ -3,6 +3,7 @@
 #include "Disp.h"
 #include "Lptime.h"
 #include "adc.h"
+#include "app_config.h"
 #include "baterry.h"
 #include "main.h"
 #include "ms32c001_ll_bus.h"
@@ -206,7 +207,7 @@ __STATIC_INLINE void Sleep_SampleUsbBeforeStop(void)
   Get_Usb_Ad();
   LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_6, LL_GPIO_MODE_INPUT);
 
-  if(BatInfo.Usb_Ad_Volt >= 300)
+  if(BatInfo.Usb_Ad_Volt >= APP_CFG_SLEEP_USB_PRESENT_MV)
   {
     if(!USBIN)
     {
@@ -286,7 +287,7 @@ __STATIC_INLINE u8 Sleep_ShouldContinueLptimSleep(void)
   Weak_Atuo_Flag = 0;
   Get_Usb_Ad();
 
-  if(BatInfo.Usb_Ad_Volt >= 300)
+  if(BatInfo.Usb_Ad_Volt >= APP_CFG_SLEEP_USB_PRESENT_MV)
   {
     usb_ad_bit_temp1 = 1;
   }
@@ -360,5 +361,4 @@ void   Sleep(void)
 	    SysInfo.Sleep_Time = 30;
 	 }
 }
-
 
