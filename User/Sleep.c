@@ -212,28 +212,6 @@ __STATIC_INLINE void Sleep_RestoreRuntimeTimers(void)
   LL_TIM_EnableCounter(TIM14);
 }
 
-__STATIC_INLINE void Sleep_SampleUsbBeforeStop(void)
-{
-  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_6, LL_GPIO_MODE_ANALOG);
-  Get_Usb_Ad();
-  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_6, LL_GPIO_MODE_INPUT);
-
-  Sleep_UpdateUsbPresentFlag(&Sleep_UsbPresentBeforeStop);
-  if(Sleep_UsbPresentBeforeStop)
-  {
-    if(!USBIN)
-    {
-      Sleep_Error = 1;
-    }
-  }
-}
-
-__STATIC_INLINE void Sleep_ResetWakeState(void)
-{
-  Wake_Interrupt_Flag = 0;
-  Weak_Atuo_Flag = 0;
-}
-
 __STATIC_INLINE void Sleep_CheckWakeInputsBeforeStop(void)
 {
   if(MIC_IO)
@@ -323,12 +301,24 @@ static void enter_stop(void)
   Sleep_PrepareRuntimeTimersForStop();
 
   Sleep_Error = 0;
-  Sleep_SampleUsbBeforeStop();
+  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_6, LL_GPIO_MODE_ANALOG);
+  Get_Usb_Ad();
+  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_6, LL_GPIO_MODE_INPUT);
+
+  Sleep_UpdateUsbPresentFlag(&Sleep_UsbPresentBeforeStop);
+  if(Sleep_UsbPresentBeforeStop)
+  {
+    if(!USBIN)
+    {
+      Sleep_Error = 1;
+    }
+  }
   adc_disable();
   LL_IWDG_ReloadCounter(IWDG);
 
   Sleep_Gpio();
-  Sleep_ResetWakeState();
+  Wake_Interrupt_Flag = 0;
+  Weak_Atuo_Flag = 0;
   Sleep_CheckWakeInputsBeforeStop();
 
   CLEAR_BIT(SysTick->CTRL, SysTick_CTRL_TICKINT_Msk);
